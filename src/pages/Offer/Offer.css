@@ -1,0 +1,139 @@
+/* ============================================================
+   Offer Page — Pharmacy Special Offers
+   Scoped styling for the Offers Hero and Header Layouts.
+   Reuses cards, modal, and grid styling from Shop.css.
+   ============================================================ */
+
+.offer-page {
+  --op-blue: #1b6fc9;
+  --op-blue-dark: #124e8f;
+  --op-bg: #f4f7fb;
+  --op-surface: #ffffff;
+  --op-border: #e7ecf3;
+  --op-text: #16233a;
+  --op-text-muted: #64748b;
+  --op-radius-md: 16px;
+  --op-shadow-card: 0 1px 2px rgba(16, 32, 60, 0.04), 0 8px 24px rgba(16, 32, 60, 0.06);
+
+  background: var(--op-bg);
+  color: var(--op-text);
+  font-family: var(--font-family);
+}
+
+.offer-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--op-blue-dark) 0%, var(--op-blue) 55%, #2a8fd6 100%);
+  padding-block: 72px 88px;
+  padding-inline: 24px;
+  text-align: center;
+  color: #fff;
+}
+
+.offer-hero__pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.9) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 85%);
+}
+
+.offer-hero__inner {
+  position: relative;
+  max-width: 720px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.offer-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 8px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.offer-hero__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-block-start: 4px;
+  margin-inline: 0;
+}
+
+.offer-hero__title-text {
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.offer-hero__subtitle {
+  max-width: 480px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+  margin-inline: auto;
+}
+
+.offer-products {
+  padding-block-end: 96px;
+  padding-inline: 24px;
+}
+
+.offer-products__inner {
+  max-width: 1280px;
+  margin-inline: auto;
+  margin-block-start: -48px;
+}
+
+.offer-products__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  background: var(--op-surface);
+  border: 1px solid var(--op-border);
+  border-radius: var(--op-radius-md);
+  padding-block: 20px;
+  padding-inline: 24px;
+  margin-block-end: 24px;
+  box-shadow: var(--op-shadow-card);
+  margin-top: 64px;
+}
+
+.offer-products__head h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.offer-products__count {
+  font-size: 14px;
+  color: var(--op-text-muted);
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .offer-products__inner {
+    margin-block-start: -24px;
+  }
+
+  .offer-products__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding-inline: 16px;
+  }
+}

@@ -1,0 +1,405 @@
+/* ==========================================================================
+   Card.css - Premium Shopping Cart Styling (CSS Logical Properties / RTL)
+   ========================================================================== */
+
+/* Cart Layout Grid */
+.cart-layout-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1.2fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* 1. CART ITEMS COLUMN */
+.cart-items-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cart-header-actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block-end: 16px;
+  border-block-end: 1px solid var(--border-light);
+}
+
+.cart-items-count {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cart-clear-all-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  border: 1px solid var(--border);
+  padding-block: 8px;
+  padding-inline: 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.cart-clear-all-btn:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+  background-color: rgba(220, 38, 38, 0.02);
+  transform: translateY(-1px);
+}
+
+/* Cart Items Container List */
+.cart-items-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Cart Item Card */
+.cart-item-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.cart-item-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Item Image wrapper */
+.cart-item-image-wrapper {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  border-radius: var(--radius-md);
+  background-color: #ffffff;
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  flex-shrink: 0;
+}
+
+.cart-item-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.cart-item-discount-badge {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-start: 6px;
+  background-color: var(--danger);
+  color: var(--text-white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding-block: 2px;
+  padding-inline: 6px;
+  border-radius: var(--radius-sm);
+}
+
+/* Item Details */
+.cart-item-details-pane {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+}
+
+.cart-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  margin-block-end: 6px;
+}
+
+.cart-item-brand {
+  color: var(--primary);
+}
+
+.cart-item-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-block-end: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cart-item-size-badge {
+  display: inline-flex;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background-color: var(--background);
+  padding-block: 4px;
+  padding-inline: 10px;
+  border-radius: var(--radius-sm);
+  margin-block-end: 12px;
+  border: 1px solid var(--border-light);
+}
+
+.cart-item-subtotal-display {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.cart-item-subtotal-display strong {
+  color: var(--primary);
+  font-size: 0.95rem;
+}
+
+/* Quantity controls wrapper */
+.cart-item-quantity-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 12px;
+}
+
+.quantity-controls-box {
+  display: flex;
+  align-items: center;
+  background-color: var(--background);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.quantity-control-btn {
+  background-color: transparent;
+  border: none;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.quantity-control-btn:hover {
+  background-color: var(--surface-hover);
+  color: var(--primary);
+}
+
+.quantity-display-value {
+  padding-inline: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  min-width: 24px;
+  text-align: center;
+}
+
+.cart-item-pricing-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.cart-item-price-each {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cart-item-old-price-each {
+  font-size: 0.85rem;
+  text-decoration: line-through;
+  color: var(--text-light);
+}
+
+/* Item Remove button */
+.cart-item-remove-btn {
+  background-color: transparent;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: var(--radius-round);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+
+.cart-item-remove-btn:hover {
+  color: var(--danger);
+  background-color: rgba(220, 38, 38, 0.05);
+}
+
+/* 2. SUMMARY COLUMN */
+.cart-summary-column {
+  position: sticky;
+  inset-block-start: 100px;
+  z-index: 10;
+}
+
+.cart-summary-sticky-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-block-end: 20px;
+  text-align: start;
+}
+
+.summary-lines-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.summary-line-label {
+  font-weight: 500;
+}
+
+.summary-line-val {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.summary-line.savings {
+  padding-block: 10px;
+  background-color: rgba(34, 197, 94, 0.05);
+  border-radius: var(--radius-sm);
+  padding-inline: 12px;
+}
+
+.discount-green {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.shipping-free-badge {
+  background-color: rgba(34, 197, 94, 0.08);
+  color: var(--success);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding-block: 4px;
+  padding-inline: 8px;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+}
+
+.grand-total-line {
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 16px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.grand-total-price {
+  color: var(--primary);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.summary-action-buttons-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-block-start: 24px;
+}
+
+.summary-checkout-btn {
+  width: 100%;
+  padding-block: 14px;
+  font-size: 0.95rem;
+  border-radius: var(--radius-md);
+}
+
+.summary-continue-shopping-btn {
+  width: 100%;
+  padding-block: 13px;
+  font-size: 0.95rem;
+  border-radius: var(--radius-md);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .cart-layout-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .cart-summary-column {
+    position: relative;
+    inset-block-start: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .cart-item-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .cart-item-image-wrapper {
+    width: 100%;
+    height: 120px;
+  }
+  .cart-item-quantity-wrapper {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: 0;
+    padding-block-start: 12px;
+    border-block-start: 1px dashed var(--border-light);
+  }
+  .cart-item-pricing-box {
+    align-items: flex-end;
+  }
+  .cart-item-remove-btn {
+    position: absolute;
+    inset-block-start: 12px;
+    inset-inline-end: 12px;
+  }
+}

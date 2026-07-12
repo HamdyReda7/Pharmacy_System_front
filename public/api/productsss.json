@@ -1,0 +1,2713 @@
+{
+  "success": true,
+  "message": "Products loaded successfully",
+  "total": 25,
+  "categories_count": 5,
+  "data": [
+    {
+      "id": 1,
+      "slug": "panadol-extra-tablets-500mg",
+      "sku": "PH-01-0001",
+      "barcode": "6221000000037",
+      "name": {
+        "en": "Panadol Extra Tablets 500mg",
+        "ar": "أقراص بانادول إكسترا 500 ملجم"
+      },
+      "brand": "Panadol",
+      "category": {
+        "id": 1,
+        "slug": "medicine",
+        "name": {
+          "en": "Medicine",
+          "ar": "الأدوية"
+        }
+      },
+      "subcategory": {
+        "en": "Pain Relief",
+        "ar": "مسكنات الألم"
+      },
+      "description": {
+        "en": "Panadol Extra combines paracetamol and caffeine to provide fast, effective relief from headaches, migraines, muscular aches, and fever. Its enhanced formula works quickly to target pain at the source.",
+        "ar": "يجمع بانادول إكسترا بين الباراسيتامول والكافيين لتخفيف سريع وفعال للصداع والشقيقة وآلام العضلات والحمى. يعمل التركيب المعزز بسرعة لاستهداف الألم من مصدره."
+      },
+      "short_description": {
+        "en": "Fast-acting pain and fever relief with paracetamol and caffeine.",
+        "ar": "تخفيف سريع للألم والحمى بالباراسيتامول والكافيين."
+      },
+      "price": 25,
+      "old_price": 35,
+      "discount_percentage": 29,
+      "currency": "EGP",
+      "rating": 3.8,
+      "reviews_count": 12,
+      "stock": 15,
+      "in_stock": true,
+      "is_offer": true,
+      "is_featured": true,
+      "thumbnail": "https://images.unsplash.com/photo-1584308972272-9e4e7685e80f?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1584308972272-9e4e7685e80f?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1584308972272-9e4e7685e80f?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1584308972272-9e4e7685e80f?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1584308972272-9e4e7685e80f?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "12 tablets",
+        "24 tablets",
+        "48 tablets"
+      ],
+      "country": "United Kingdom",
+      "usage": {
+        "en": "Adults: Take 1-2 tablets every 4-6 hours as needed. Do not exceed 8 tablets in 24 hours.",
+        "ar": "البالغون: تناول قرص إلى قرصين كل 4-6 ساعات حسب الحاجة. لا تتجاوز 8 أقراص خلال 24 ساعة."
+      },
+      "benefits": {
+        "en": [
+          "Relieves headache and migraine",
+          "Reduces fever quickly",
+          "Eases muscular aches",
+          "Fast absorption formula"
+        ],
+        "ar": [
+          "يخفف الصداع والشقيقة",
+          "يخفض الحرارة بسرعة",
+          "يهدئ آلام العضلات",
+          "تركيبة سريعة الامتصاص"
+        ]
+      },
+      "warnings": {
+        "en": "Do not use with other paracetamol-containing products. Consult a doctor if pregnant or breastfeeding. Not suitable for children under 12.",
+        "ar": "لا تستخدم مع منتجات أخرى تحتوي على الباراسيتامول. استشر الطبيب في حالة الحمل أو الرضاعة. غير مناسب للأطفال أقل من 12 عامًا."
+      },
+      "storage": {
+        "en": "Store below 25°C in a dry place, away from direct sunlight.",
+        "ar": "يُحفظ في درجة حرارة أقل من 25 مئوية في مكان جاف بعيدًا عن أشعة الشمس المباشرة."
+      },
+      "specifications": {
+        "Active Ingredient": "Paracetamol 500mg / Caffeine 65mg",
+        "Form": "Film-coated Tablets",
+        "Prescription": "Not Required"
+      },
+      "seo": {
+        "title": {
+          "en": "Panadol Extra Tablets 500mg | Buy Online - Pharmacy Store",
+          "ar": "أقراص بانادول إكسترا 500 ملجم | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Fast-acting pain and fever relief with paracetamol and caffeine.",
+          "ar": "تخفيف سريع للألم والحمى بالباراسيتامول والكافيين."
+        },
+        "keywords": [
+          "Panadol Extra Tablets 500mg",
+          "Panadol",
+          "Medicine",
+          "Pain Relief",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "antinal-capsules-200mg",
+      "sku": "PH-01-0002",
+      "barcode": "6221000000074",
+      "name": {
+        "en": "Antinal Capsules 200mg",
+        "ar": "كبسولات أنتينال 200 ملجم"
+      },
+      "brand": "Amoun Pharma",
+      "category": {
+        "id": 1,
+        "slug": "medicine",
+        "name": {
+          "en": "Medicine",
+          "ar": "الأدوية"
+        }
+      },
+      "subcategory": {
+        "en": "Digestive Health",
+        "ar": "صحة الجهاز الهضمي"
+      },
+      "description": {
+        "en": "Antinal is an antidiarrheal medication used to treat acute and chronic diarrhea caused by bacterial or parasitic infections. It restores normal intestinal flora balance effectively.",
+        "ar": "أنتينال دواء مضاد للإسهال يُستخدم لعلاج الإسهال الحاد والمزمن الناتج عن عدوى بكتيرية أو طفيلية. يعيد التوازن الطبيعي لبكتيريا الأمعاء بفعالية."
+      },
+      "short_description": {
+        "en": "Effective treatment for acute and chronic diarrhea.",
+        "ar": "علاج فعال للإسهال الحاد والمزمن."
+      },
+      "price": 45,
+      "old_price": null,
+      "discount_percentage": 0,
+      "currency": "EGP",
+      "rating": 4.1,
+      "reviews_count": 25,
+      "stock": 22,
+      "in_stock": true,
+      "is_offer": false,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1550572017-edd951b55104?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1550572017-edd951b55104?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1550572017-edd951b55104?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1550572017-edd951b55104?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1550572017-edd951b55104?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "20 capsules",
+        "40 capsules"
+      ],
+      "country": "Egypt",
+      "usage": {
+        "en": "Adults: 2 capsules 3 times daily after meals for 5 days, or as directed by physician.",
+        "ar": "البالغون: كبسولتان 3 مرات يوميًا بعد الأكل لمدة 5 أيام، أو حسب توجيهات الطبيب."
+      },
+      "benefits": {
+        "en": [
+          "Treats bacterial diarrhea",
+          "Restores gut flora",
+          "Reduces abdominal cramps",
+          "Fast symptom relief"
+        ],
+        "ar": [
+          "يعالج الإسهال البكتيري",
+          "يعيد توازن البكتيريا المعوية",
+          "يقلل تقلصات البطن",
+          "تخفيف سريع للأعراض"
+        ]
+      },
+      "warnings": {
+        "en": "Consult a doctor before use in children under 6. Discontinue if allergic reaction occurs.",
+        "ar": "استشر الطبيب قبل الاستخدام للأطفال أقل من 6 سنوات. أوقف الاستخدام عند حدوث حساسية."
+      },
+      "storage": {
+        "en": "Store in a cool dry place below 30°C.",
+        "ar": "يُحفظ في مكان بارد وجاف أقل من 30 درجة مئوية."
+      },
+      "specifications": {
+        "Active Ingredient": "Nifuroxazide 200mg",
+        "Form": "Capsules",
+        "Prescription": "Not Required"
+      },
+      "seo": {
+        "title": {
+          "en": "Antinal Capsules 200mg | Buy Online - Pharmacy Store",
+          "ar": "كبسولات أنتينال 200 ملجم | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Effective treatment for acute and chronic diarrhea.",
+          "ar": "علاج فعال للإسهال الحاد والمزمن."
+        },
+        "keywords": [
+          "Antinal Capsules 200mg",
+          "Amoun Pharma",
+          "Medicine",
+          "Digestive Health",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "comtrex-cold-&-flu-tablets",
+      "sku": "PH-01-0003",
+      "barcode": "6221000000111",
+      "name": {
+        "en": "Comtrex Cold & Flu Tablets",
+        "ar": "أقراص كومتركس للبرد والإنفلونزا"
+      },
+      "brand": "GSK",
+      "category": {
+        "id": 1,
+        "slug": "medicine",
+        "name": {
+          "en": "Medicine",
+          "ar": "الأدوية"
+        }
+      },
+      "subcategory": {
+        "en": "Cold & Flu",
+        "ar": "البرد والإنفلونزا"
+      },
+      "description": {
+        "en": "Comtrex provides multi-symptom relief from cold and flu including nasal congestion, sore throat, cough, headache, and fever, allowing you to get back to your day.",
+        "ar": "يوفر كومتركس تخفيفًا متعدد الأعراض للبرد والإنفلونزا بما في ذلك احتقان الأنف والتهاب الحلق والسعال والصداع والحمى، ليعيدك إلى يومك بسرعة."
+      },
+      "short_description": {
+        "en": "Multi-symptom relief for cold and flu.",
+        "ar": "تخفيف متعدد الأعراض للبرد والإنفلونزا."
+      },
+      "price": 60,
+      "old_price": 85,
+      "discount_percentage": 29,
+      "currency": "EGP",
+      "rating": 4.4,
+      "reviews_count": 38,
+      "stock": 29,
+      "in_stock": true,
+      "is_offer": true,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "16 tablets",
+        "24 tablets"
+      ],
+      "country": "United States",
+      "usage": {
+        "en": "Adults and children over 12: 2 tablets every 6 hours, not exceeding 8 tablets in 24 hours.",
+        "ar": "البالغون والأطفال فوق 12 عامًا: قرصان كل 6 ساعات، بحد أقصى 8 أقراص خلال 24 ساعة."
+      },
+      "benefits": {
+        "en": [
+          "Relieves nasal congestion",
+          "Soothes sore throat",
+          "Reduces fever",
+          "Eases body aches"
+        ],
+        "ar": [
+          "يخفف احتقان الأنف",
+          "يهدئ التهاب الحلق",
+          "يخفض الحرارة",
+          "يخفف آلام الجسم"
+        ]
+      },
+      "warnings": {
+        "en": "May cause drowsiness. Avoid driving or operating machinery. Not for children under 12.",
+        "ar": "قد يسبب النعاس. تجنب القيادة أو تشغيل الآلات. غير مخصص للأطفال أقل من 12 عامًا."
+      },
+      "storage": {
+        "en": "Store below 25°C away from moisture.",
+        "ar": "يُحفظ في درجة حرارة أقل من 25 مئوية بعيدًا عن الرطوبة."
+      },
+      "specifications": {
+        "Active Ingredient": "Paracetamol/Phenylephrine/Chlorpheniramine",
+        "Form": "Tablets",
+        "Prescription": "Not Required"
+      },
+      "seo": {
+        "title": {
+          "en": "Comtrex Cold & Flu Tablets | Buy Online - Pharmacy Store",
+          "ar": "أقراص كومتركس للبرد والإنفلونزا | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Multi-symptom relief for cold and flu.",
+          "ar": "تخفيف متعدد الأعراض للبرد والإنفلونزا."
+        },
+        "keywords": [
+          "Comtrex Cold & Flu Tablets",
+          "GSK",
+          "Medicine",
+          "Cold & Flu",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "zyrtec-allergy-tablets-10mg",
+      "sku": "PH-01-0004",
+      "barcode": "6221000000148",
+      "name": {
+        "en": "Zyrtec Allergy Tablets 10mg",
+        "ar": "أقراص زيرتك للحساسية 10 ملجم"
+      },
+      "brand": "Zyrtec",
+      "category": {
+        "id": 1,
+        "slug": "medicine",
+        "name": {
+          "en": "Medicine",
+          "ar": "الأدوية"
+        }
+      },
+      "subcategory": {
+        "en": "Allergy Relief",
+        "ar": "علاج الحساسية"
+      },
+      "description": {
+        "en": "Zyrtec offers 24-hour relief from allergy symptoms such as sneezing, runny nose, itchy eyes, and skin irritation with a non-drowsy antihistamine formula.",
+        "ar": "يوفر زيرتك تخفيفًا لمدة 24 ساعة من أعراض الحساسية مثل العطس وسيلان الأنف وحكة العين وتهيج الجلد بتركيبة مضادة للهيستامين لا تسبب النعاس."
+      },
+      "short_description": {
+        "en": "24-hour non-drowsy allergy relief.",
+        "ar": "تخفيف الحساسية لمدة 24 ساعة دون نعاس."
+      },
+      "price": 70,
+      "old_price": null,
+      "discount_percentage": 0,
+      "currency": "EGP",
+      "rating": 4.6,
+      "reviews_count": 51,
+      "stock": 36,
+      "in_stock": true,
+      "is_offer": false,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "7 tablets",
+        "14 tablets",
+        "30 tablets"
+      ],
+      "country": "Germany",
+      "usage": {
+        "en": "Adults: 1 tablet once daily with water.",
+        "ar": "البالغون: قرص واحد مرة يوميًا مع الماء."
+      },
+      "benefits": {
+        "en": [
+          "Relieves sneezing and itching",
+          "Non-drowsy formula",
+          "24-hour protection",
+          "Fast onset of action"
+        ],
+        "ar": [
+          "يخفف العطس والحكة",
+          "تركيبة لا تسبب النعاس",
+          "حماية لمدة 24 ساعة",
+          "بداية مفعول سريعة"
+        ]
+      },
+      "warnings": {
+        "en": "Use with caution in patients with kidney impairment. Consult doctor if pregnant.",
+        "ar": "يُستخدم بحذر لمرضى الفشل الكلوي. استشيري الطبيب في حالة الحمل."
+      },
+      "storage": {
+        "en": "Store at room temperature away from light.",
+        "ar": "يُحفظ في درجة حرارة الغرفة بعيدًا عن الضوء."
+      },
+      "specifications": {
+        "Active Ingredient": "Cetirizine HCl 10mg",
+        "Form": "Film-coated Tablets",
+        "Prescription": "Not Required"
+      },
+      "seo": {
+        "title": {
+          "en": "Zyrtec Allergy Tablets 10mg | Buy Online - Pharmacy Store",
+          "ar": "أقراص زيرتك للحساسية 10 ملجم | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "24-hour non-drowsy allergy relief.",
+          "ar": "تخفيف الحساسية لمدة 24 ساعة دون نعاس."
+        },
+        "keywords": [
+          "Zyrtec Allergy Tablets 10mg",
+          "Zyrtec",
+          "Medicine",
+          "Allergy Relief",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "gaviscon-double-action-liquid",
+      "sku": "PH-01-0005",
+      "barcode": "6221000000185",
+      "name": {
+        "en": "Gaviscon Double Action Liquid",
+        "ar": "شراب جافيسكون مزدوج المفعول"
+      },
+      "brand": "Reckitt",
+      "category": {
+        "id": 1,
+        "slug": "medicine",
+        "name": {
+          "en": "Medicine",
+          "ar": "الأدوية"
+        }
+      },
+      "subcategory": {
+        "en": "Digestive Health",
+        "ar": "صحة الجهاز الهضمي"
+      },
+      "description": {
+        "en": "Gaviscon Double Action forms a protective barrier over stomach contents to relieve heartburn and indigestion, providing fast and long-lasting relief.",
+        "ar": "يشكل جافيسكون مزدوج المفعول حاجزًا واقيًا فوق محتويات المعدة لتخفيف حرقة المعدة وعسر الهضم، ويوفر راحة سريعة وطويلة الأمد."
+      },
+      "short_description": {
+        "en": "Fast relief from heartburn and indigestion.",
+        "ar": "تخفيف سريع لحرقة المعدة وعسر الهضم."
+      },
+      "price": 55,
+      "old_price": 75,
+      "discount_percentage": 27,
+      "currency": "EGP",
+      "rating": 4.9,
+      "reviews_count": 64,
+      "stock": 43,
+      "in_stock": true,
+      "is_offer": true,
+      "is_featured": true,
+      "thumbnail": "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "150ml",
+        "300ml"
+      ],
+      "country": "United Kingdom",
+      "usage": {
+        "en": "Adults: 10-20ml after meals and at bedtime, up to 4 times daily.",
+        "ar": "البالغون: 10-20 مل بعد الوجبات وعند النوم، حتى 4 مرات يوميًا."
+      },
+      "benefits": {
+        "en": [
+          "Relieves heartburn fast",
+          "Soothes acid reflux",
+          "Long-lasting protective barrier",
+          "Pleasant mint flavor"
+        ],
+        "ar": [
+          "يخفف حرقة المعدة بسرعة",
+          "يهدئ ارتجاع الحمض",
+          "حاجز واقٍ طويل الأمد",
+          "نكهة نعناع لطيفة"
+        ]
+      },
+      "warnings": {
+        "en": "Consult a doctor if symptoms persist beyond 7 days. Contains sodium; caution for low-sodium diets.",
+        "ar": "استشر الطبيب إذا استمرت الأعراض أكثر من 7 أيام. يحتوي على الصوديوم؛ يُحذر في الأنظمة قليلة الصوديوم."
+      },
+      "storage": {
+        "en": "Store below 25°C. Do not freeze.",
+        "ar": "يُحفظ في درجة حرارة أقل من 25 مئوية. لا يُجمّد."
+      },
+      "specifications": {
+        "Active Ingredient": "Sodium Alginate / Calcium Carbonate",
+        "Form": "Oral Suspension",
+        "Prescription": "Not Required"
+      },
+      "seo": {
+        "title": {
+          "en": "Gaviscon Double Action Liquid | Buy Online - Pharmacy Store",
+          "ar": "شراب جافيسكون مزدوج المفعول | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Fast relief from heartburn and indigestion.",
+          "ar": "تخفيف سريع لحرقة المعدة وعسر الهضم."
+        },
+        "keywords": [
+          "Gaviscon Double Action Liquid",
+          "Reckitt",
+          "Medicine",
+          "Digestive Health",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "vitamin-c-1000mg-effervescent",
+      "sku": "PH-02-0006",
+      "barcode": "6221000000222",
+      "name": {
+        "en": "Vitamin C 1000mg Effervescent",
+        "ar": "فيتامين سي 1000 ملجم فوار"
+      },
+      "brand": "Redoxon",
+      "category": {
+        "id": 2,
+        "slug": "vitamins-supplements",
+        "name": {
+          "en": "Vitamins & Supplements",
+          "ar": "الفيتامينات والمكملات"
+        }
+      },
+      "subcategory": {
+        "en": "Immune Support",
+        "ar": "دعم المناعة"
+      },
+      "description": {
+        "en": "A high-strength effervescent vitamin C supplement that supports the immune system, promotes collagen formation, and reduces tiredness and fatigue.",
+        "ar": "مكمل فيتامين سي فوار عالي التركيز يدعم جهاز المناعة، ويعزز تكوين الكولاجين، ويقلل من التعب والإرهاق."
+      },
+      "short_description": {
+        "en": "High-strength effervescent vitamin C for immune support.",
+        "ar": "فيتامين سي فوار عالي التركيز لدعم المناعة."
+      },
+      "price": 90,
+      "old_price": 120,
+      "discount_percentage": 25,
+      "currency": "EGP",
+      "rating": 3.8,
+      "reviews_count": 77,
+      "stock": 50,
+      "in_stock": true,
+      "is_offer": true,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1616671276441-2f2c277b8bf6?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1616671276441-2f2c277b8bf6?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1616671276441-2f2c277b8bf6?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1616671276441-2f2c277b8bf6?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1616671276441-2f2c277b8bf6?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "10 tablets",
+        "20 tablets"
+      ],
+      "country": "Switzerland",
+      "usage": {
+        "en": "Dissolve 1 tablet in a glass of water once daily.",
+        "ar": "أذب قرصًا واحدًا في كوب ماء مرة واحدة يوميًا."
+      },
+      "benefits": {
+        "en": [
+          "Boosts immune system",
+          "Supports collagen production",
+          "Reduces fatigue",
+          "Antioxidant protection"
+        ],
+        "ar": [
+          "يعزز جهاز المناعة",
+          "يدعم إنتاج الكولاجين",
+          "يقلل التعب",
+          "حماية مضادة للأكسدة"
+        ]
+      },
+      "warnings": {
+        "en": "Contains phenylalanine source. Do not exceed recommended daily dose.",
+        "ar": "يحتوي على مصدر للفينيل ألانين. لا تتجاوز الجرعة اليومية الموصى بها."
+      },
+      "storage": {
+        "en": "Store in a dry place below 25°C, keep tube tightly closed.",
+        "ar": "يُحفظ في مكان جاف أقل من 25 مئوية، ويُغلق الأنبوب بإحكام."
+      },
+      "specifications": {
+        "Active Ingredient": "Ascorbic Acid 1000mg",
+        "Form": "Effervescent Tablets",
+        "Prescription": "Not Required"
+      },
+      "seo": {
+        "title": {
+          "en": "Vitamin C 1000mg Effervescent | Buy Online - Pharmacy Store",
+          "ar": "فيتامين سي 1000 ملجم فوار | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "High-strength effervescent vitamin C for immune support.",
+          "ar": "فيتامين سي فوار عالي التركيز لدعم المناعة."
+        },
+        "keywords": [
+          "Vitamin C 1000mg Effervescent",
+          "Redoxon",
+          "Vitamins & Supplements",
+          "Immune Support",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "vitamin-d3-2000-iu-softgels",
+      "sku": "PH-02-0007",
+      "barcode": "6221000000259",
+      "name": {
+        "en": "Vitamin D3 2000 IU Softgels",
+        "ar": "فيتامين د3 2000 وحدة كبسولات هلامية"
+      },
+      "brand": "Nature Made",
+      "category": {
+        "id": 2,
+        "slug": "vitamins-supplements",
+        "name": {
+          "en": "Vitamins & Supplements",
+          "ar": "الفيتامينات والمكملات"
+        }
+      },
+      "subcategory": {
+        "en": "Bone Health",
+        "ar": "صحة العظام"
+      },
+      "description": {
+        "en": "Vitamin D3 softgels support strong bones and teeth, healthy muscle function, and a balanced immune system, especially important for those with limited sun exposure.",
+        "ar": "كبسولات فيتامين د3 الهلامية تدعم قوة العظام والأسنان ووظيفة العضلات الصحية وجهاز مناعة متوازن، مهمة خاصة لمن لديهم تعرض محدود للشمس."
+      },
+      "short_description": {
+        "en": "Supports strong bones and immune balance.",
+        "ar": "يدعم قوة العظام وتوازن المناعة."
+      },
+      "price": 130,
+      "old_price": null,
+      "discount_percentage": 0,
+      "currency": "EGP",
+      "rating": 4.1,
+      "reviews_count": 90,
+      "stock": 57,
+      "in_stock": true,
+      "is_offer": false,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1550572017-9dc84f7f0e8b?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1550572017-9dc84f7f0e8b?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1550572017-9dc84f7f0e8b?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1550572017-9dc84f7f0e8b?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1550572017-9dc84f7f0e8b?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "30 softgels",
+        "60 softgels",
+        "90 softgels"
+      ],
+      "country": "United States",
+      "usage": {
+        "en": "Take 1 softgel daily with a meal.",
+        "ar": "تناول كبسولة واحدة يوميًا مع الطعام."
+      },
+      "benefits": {
+        "en": [
+          "Strengthens bones and teeth",
+          "Supports muscle function",
+          "Enhances calcium absorption",
+          "Supports immune health"
+        ],
+        "ar": [
+          "يقوي العظام والأسنان",
+          "يدعم وظيفة العضلات",
+          "يعزز امتصاص الكالسيوم",
+          "يدعم صحة المناعة"
+        ]
+      },
+      "warnings": {
+        "en": "Consult a doctor before use if on blood thinners or with kidney disease.",
+        "ar": "استشر الطبيب قبل الاستخدام إذا كنت تتناول مميعات الدم أو تعاني من مرض كلوي."
+      },
+      "storage": {
+        "en": "Store in a cool dry place away from sunlight.",
+        "ar": "يُحفظ في مكان بارد وجاف بعيدًا عن أشعة الشمس."
+      },
+      "specifications": {
+        "Active Ingredient": "Cholecalciferol 2000 IU",
+        "Form": "Softgel Capsules",
+        "Prescription": "Not Required"
+      },
+      "seo": {
+        "title": {
+          "en": "Vitamin D3 2000 IU Softgels | Buy Online - Pharmacy Store",
+          "ar": "فيتامين د3 2000 وحدة كبسولات هلامية | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Supports strong bones and immune balance.",
+          "ar": "يدعم قوة العظام وتوازن المناعة."
+        },
+        "keywords": [
+          "Vitamin D3 2000 IU Softgels",
+          "Nature Made",
+          "Vitamins & Supplements",
+          "Bone Health",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        6,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "omega-3-fish-oil-1000mg",
+      "sku": "PH-02-0008",
+      "barcode": "6221000000296",
+      "name": {
+        "en": "Omega-3 Fish Oil 1000mg",
+        "ar": "زيت السمك أوميغا 3 1000 ملجم"
+      },
+      "brand": "Nordic Naturals",
+      "category": {
+        "id": 2,
+        "slug": "vitamins-supplements",
+        "name": {
+          "en": "Vitamins & Supplements",
+          "ar": "الفيتامينات والمكملات"
+        }
+      },
+      "subcategory": {
+        "en": "Omega & Heart Health",
+        "ar": "أوميغا وصحة القلب"
+      },
+      "description": {
+        "en": "Premium fish oil capsules rich in EPA and DHA that support cardiovascular health, brain function, and healthy joints with a purified, sustainably sourced formula.",
+        "ar": "كبسولات زيت سمك فاخرة غنية بـ EPA و DHA تدعم صحة القلب ووظائف الدماغ والمفاصل السليمة بتركيبة نقية ومستدامة المصدر."
+      },
+      "short_description": {
+        "en": "Premium omega-3 for heart, brain, and joint health.",
+        "ar": "أوميغا 3 فاخر لصحة القلب والدماغ والمفاصل."
+      },
+      "price": 175,
+      "old_price": null,
+      "discount_percentage": 0,
+      "currency": "EGP",
+      "rating": 4.4,
+      "reviews_count": 103,
+      "stock": 64,
+      "in_stock": true,
+      "is_offer": false,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "60 capsules",
+        "120 capsules"
+      ],
+      "country": "Norway",
+      "usage": {
+        "en": "Take 2 softgel capsules daily with food.",
+        "ar": "تناول كبسولتين هلاميتين يوميًا مع الطعام."
+      },
+      "benefits": {
+        "en": [
+          "Supports heart health",
+          "Enhances brain function",
+          "Reduces joint inflammation",
+          "Rich in EPA & DHA"
+        ],
+        "ar": [
+          "يدعم صحة القلب",
+          "يعزز وظائف الدماغ",
+          "يقلل التهاب المفاصل",
+          "غني بـ EPA و DHA"
+        ]
+      },
+      "warnings": {
+        "en": "Consult a doctor if taking anticoagulant medication. May cause mild fishy aftertaste.",
+        "ar": "استشر الطبيب إذا كنت تتناول أدوية مميعة للدم. قد يسبب طعمًا خفيفًا للسمك."
+      },
+      "storage": {
+        "en": "Store in a cool place, refrigeration recommended after opening.",
+        "ar": "يُحفظ في مكان بارد، ويُفضل التبريد بعد الفتح."
+      },
+      "specifications": {
+        "Active Ingredient": "Fish Oil (EPA 180mg/DHA 120mg)",
+        "Form": "Softgel Capsules",
+        "Prescription": "Not Required"
+      },
+      "seo": {
+        "title": {
+          "en": "Omega-3 Fish Oil 1000mg | Buy Online - Pharmacy Store",
+          "ar": "زيت السمك أوميغا 3 1000 ملجم | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Premium omega-3 for heart, brain, and joint health.",
+          "ar": "أوميغا 3 فاخر لصحة القلب والدماغ والمفاصل."
+        },
+        "keywords": [
+          "Omega-3 Fish Oil 1000mg",
+          "Nordic Naturals",
+          "Vitamins & Supplements",
+          "Omega & Heart Health",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        6,
+        7,
+        9,
+        10
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "centrum-adult-multivitamin",
+      "sku": "PH-02-0009",
+      "barcode": "6221000000333",
+      "name": {
+        "en": "Centrum Adult Multivitamin",
+        "ar": "سنتروم فيتامينات متعددة للبالغين"
+      },
+      "brand": "Centrum",
+      "category": {
+        "id": 2,
+        "slug": "vitamins-supplements",
+        "name": {
+          "en": "Vitamins & Supplements",
+          "ar": "الفيتامينات والمكملات"
+        }
+      },
+      "subcategory": {
+        "en": "Multivitamins",
+        "ar": "الفيتامينات المتعددة"
+      },
+      "description": {
+        "en": "A complete multivitamin formula with 24 essential nutrients to support energy, immunity, and overall health for adults with busy lifestyles.",
+        "ar": "تركيبة فيتامينات متعددة كاملة تحتوي على 24 عنصرًا غذائيًا أساسيًا لدعم الطاقة والمناعة والصحة العامة للبالغين ذوي الحياة المزدحمة."
+      },
+      "short_description": {
+        "en": "Complete daily multivitamin with 24 nutrients.",
+        "ar": "فيتامينات متعددة يومية كاملة تحتوي على 24 عنصرًا غذائيًا."
+      },
+      "price": 210,
+      "old_price": 260,
+      "discount_percentage": 19,
+      "currency": "EGP",
+      "rating": 4.6,
+      "reviews_count": 116,
+      "stock": 71,
+      "in_stock": true,
+      "is_offer": true,
+      "is_featured": true,
+      "thumbnail": "https://images.unsplash.com/photo-1550572017-edd951b55104?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1550572017-edd951b55104?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1550572017-edd951b55104?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1550572017-edd951b55104?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1550572017-edd951b55104?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "30 tablets",
+        "60 tablets",
+        "100 tablets"
+      ],
+      "country": "United States",
+      "usage": {
+        "en": "Take 1 tablet daily with a meal and water.",
+        "ar": "تناول قرصًا واحدًا يوميًا مع وجبة وماء."
+      },
+      "benefits": {
+        "en": [
+          "Supports daily energy levels",
+          "Boosts immune function",
+          "Fills nutritional gaps",
+          "Supports eye and heart health"
+        ],
+        "ar": [
+          "يدعم مستويات الطاقة اليومية",
+          "يعزز وظيفة المناعة",
+          "يسد الفجوات الغذائية",
+          "يدعم صحة العين والقلب"
+        ]
+      },
+      "warnings": {
+        "en": "Keep out of reach of children. Do not exceed the stated dose.",
+        "ar": "يُحفظ بعيدًا عن متناول الأطفال. لا تتجاوز الجرعة المحددة."
+      },
+      "storage": {
+        "en": "Store in a dry place below 30°C.",
+        "ar": "يُحفظ في مكان جاف أقل من 30 درجة مئوية."
+      },
+      "specifications": {
+        "Active Ingredient": "Multivitamin & Mineral Complex",
+        "Form": "Tablets",
+        "Prescription": "Not Required"
+      },
+      "seo": {
+        "title": {
+          "en": "Centrum Adult Multivitamin | Buy Online - Pharmacy Store",
+          "ar": "سنتروم فيتامينات متعددة للبالغين | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Complete daily multivitamin with 24 nutrients.",
+          "ar": "فيتامينات متعددة يومية كاملة تحتوي على 24 عنصرًا غذائيًا."
+        },
+        "keywords": [
+          "Centrum Adult Multivitamin",
+          "Centrum",
+          "Vitamins & Supplements",
+          "Multivitamins",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        6,
+        7,
+        8,
+        10
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "magnesium-glycinate-400mg",
+      "sku": "PH-02-0010",
+      "barcode": "6221000000370",
+      "name": {
+        "en": "Magnesium Glycinate 400mg",
+        "ar": "مغنيسيوم غليسينات 400 ملجم"
+      },
+      "brand": "Solgar",
+      "category": {
+        "id": 2,
+        "slug": "vitamins-supplements",
+        "name": {
+          "en": "Vitamins & Supplements",
+          "ar": "الفيتامينات والمكملات"
+        }
+      },
+      "subcategory": {
+        "en": "Joint & Muscle Support",
+        "ar": "دعم المفاصل والعضلات"
+      },
+      "description": {
+        "en": "A highly bioavailable form of magnesium that supports muscle relaxation, nerve function, and restful sleep without the digestive discomfort of other forms.",
+        "ar": "شكل عالي التوافر الحيوي من المغنيسيوم يدعم استرخاء العضلات ووظيفة الأعصاب والنوم الهادئ دون إزعاج هضمي مقارنة بالأشكال الأخرى."
+      },
+      "short_description": {
+        "en": "Highly absorbable magnesium for muscles and sleep.",
+        "ar": "مغنيسيوم عالي الامتصاص للعضلات والنوم."
+      },
+      "price": 145,
+      "old_price": null,
+      "discount_percentage": 0,
+      "currency": "EGP",
+      "rating": 4.9,
+      "reviews_count": 129,
+      "stock": 78,
+      "in_stock": true,
+      "is_offer": false,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "60 capsules",
+        "120 capsules"
+      ],
+      "country": "United States",
+      "usage": {
+        "en": "Take 2 capsules daily, preferably in the evening.",
+        "ar": "تناول كبسولتين يوميًا، يفضل في المساء."
+      },
+      "benefits": {
+        "en": [
+          "Eases muscle tension",
+          "Supports restful sleep",
+          "Aids nerve function",
+          "Gentle on digestion"
+        ],
+        "ar": [
+          "يخفف توتر العضلات",
+          "يدعم النوم الهادئ",
+          "يساعد وظيفة الأعصاب",
+          "لطيف على الجهاز الهضمي"
+        ]
+      },
+      "warnings": {
+        "en": "May interact with certain antibiotics. Consult a doctor if you have kidney issues.",
+        "ar": "قد يتفاعل مع بعض المضادات الحيوية. استشر الطبيب إذا كنت تعاني من مشاكل كلوية."
+      },
+      "storage": {
+        "en": "Store in a cool dry place, tightly sealed.",
+        "ar": "يُحفظ في مكان بارد وجاف ومغلق بإحكام."
+      },
+      "specifications": {
+        "Active Ingredient": "Magnesium Glycinate 400mg",
+        "Form": "Capsules",
+        "Prescription": "Not Required"
+      },
+      "seo": {
+        "title": {
+          "en": "Magnesium Glycinate 400mg | Buy Online - Pharmacy Store",
+          "ar": "مغنيسيوم غليسينات 400 ملجم | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Highly absorbable magnesium for muscles and sleep.",
+          "ar": "مغنيسيوم عالي الامتصاص للعضلات والنوم."
+        },
+        "keywords": [
+          "Magnesium Glycinate 400mg",
+          "Solgar",
+          "Vitamins & Supplements",
+          "Joint & Muscle Support",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "cerave-moisturizing-face-cream",
+      "sku": "PH-03-0011",
+      "barcode": "6221000000407",
+      "name": {
+        "en": "CeraVe Moisturizing Face Cream",
+        "ar": "كريم سيرافي المرطب للوجه"
+      },
+      "brand": "CeraVe",
+      "category": {
+        "id": 3,
+        "slug": "skin-care",
+        "name": {
+          "en": "Skin Care",
+          "ar": "العناية بالبشرة"
+        }
+      },
+      "subcategory": {
+        "en": "Face Care",
+        "ar": "العناية بالوجه"
+      },
+      "description": {
+        "en": "A lightweight, non-greasy face cream with three essential ceramides and hyaluronic acid that restores the skin barrier and provides 24-hour hydration.",
+        "ar": "كريم وجه خفيف وغير دهني يحتوي على ثلاث سيراميدات أساسية وحمض الهيالورونيك يعيد بناء حاجز البشرة ويوفر ترطيبًا لمدة 24 ساعة."
+      },
+      "short_description": {
+        "en": "24-hour hydration with ceramides and hyaluronic acid.",
+        "ar": "ترطيب لمدة 24 ساعة بالسيراميدات وحمض الهيالورونيك."
+      },
+      "price": 195,
+      "old_price": null,
+      "discount_percentage": 0,
+      "currency": "EGP",
+      "rating": 3.8,
+      "reviews_count": 142,
+      "stock": 85,
+      "in_stock": true,
+      "is_offer": false,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "50ml",
+        "100ml"
+      ],
+      "country": "United States",
+      "usage": {
+        "en": "Apply to clean face and neck morning and evening, gently massaging until absorbed.",
+        "ar": "يوضع على الوجه والرقبة النظيفين صباحًا ومساءً مع التدليك بلطف حتى الامتصاص."
+      },
+      "benefits": {
+        "en": [
+          "Restores skin barrier",
+          "Provides 24-hour hydration",
+          "Non-comedogenic formula",
+          "Suitable for sensitive skin"
+        ],
+        "ar": [
+          "يعيد بناء حاجز البشرة",
+          "ترطيب لمدة 24 ساعة",
+          "تركيبة لا تسد المسام",
+          "مناسب للبشرة الحساسة"
+        ]
+      },
+      "warnings": {
+        "en": "For external use only. Avoid contact with eyes. Discontinue if irritation occurs.",
+        "ar": "للاستخدام الخارجي فقط. تجنب ملامسة العينين. أوقف الاستخدام عند حدوث تهيج."
+      },
+      "storage": {
+        "en": "Store below 30°C, keep container closed.",
+        "ar": "يُحفظ في درجة حرارة أقل من 30 مئوية، ويُغلق الوعاء جيدًا."
+      },
+      "specifications": {
+        "Skin Type": "All Skin Types",
+        "Key Ingredient": "Ceramides, Hyaluronic Acid",
+        "Form": "Cream"
+      },
+      "seo": {
+        "title": {
+          "en": "CeraVe Moisturizing Face Cream | Buy Online - Pharmacy Store",
+          "ar": "كريم سيرافي المرطب للوجه | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "24-hour hydration with ceramides and hyaluronic acid.",
+          "ar": "ترطيب لمدة 24 ساعة بالسيراميدات وحمض الهيالورونيك."
+        },
+        "keywords": [
+          "CeraVe Moisturizing Face Cream",
+          "CeraVe",
+          "Skin Care",
+          "Face Care",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "la-roche-posay-anthelios-spf50",
+      "sku": "PH-03-0012",
+      "barcode": "6221000000444",
+      "name": {
+        "en": "La Roche-Posay Anthelios SPF50",
+        "ar": "لاروش بوزيه أنتيليوس واقي شمس 50"
+      },
+      "brand": "La Roche-Posay",
+      "category": {
+        "id": 3,
+        "slug": "skin-care",
+        "name": {
+          "en": "Skin Care",
+          "ar": "العناية بالبشرة"
+        }
+      },
+      "subcategory": {
+        "en": "Sun Protection",
+        "ar": "الحماية من الشمس"
+      },
+      "description": {
+        "en": "A broad-spectrum sunscreen fluid with SPF50+ that offers very high UVA/UVB protection, ideal for sensitive skin, with a lightweight non-sticky finish.",
+        "ar": "واقٍ شمسي واسع الطيف بعامل حماية 50+ يوفر حماية عالية جدًا من الأشعة فوق البنفسجية، مثالي للبشرة الحساسة، بملمس خفيف غير لزج."
+      },
+      "short_description": {
+        "en": "Very high SPF50+ broad-spectrum sun protection.",
+        "ar": "حماية شمسية عالية جدًا بعامل حماية 50+."
+      },
+      "price": 240,
+      "old_price": 300,
+      "discount_percentage": 20,
+      "currency": "EGP",
+      "rating": 4.1,
+      "reviews_count": 155,
+      "stock": 92,
+      "in_stock": true,
+      "is_offer": true,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "50ml",
+        "100ml"
+      ],
+      "country": "France",
+      "usage": {
+        "en": "Apply generously 15 minutes before sun exposure. Reapply every 2 hours.",
+        "ar": "يوضع بسخاء قبل 15 دقيقة من التعرض للشمس. يُعاد تطبيقه كل ساعتين."
+      },
+      "benefits": {
+        "en": [
+          "Very high UVA/UVB protection",
+          "Lightweight non-sticky texture",
+          "Water resistant",
+          "Suitable for sensitive skin"
+        ],
+        "ar": [
+          "حماية عالية جدًا من UVA/UVB",
+          "ملمس خفيف غير لزج",
+          "مقاوم للماء",
+          "مناسب للبشرة الحساسة"
+        ]
+      },
+      "warnings": {
+        "en": "Avoid contact with eyes. Reapply after swimming or sweating.",
+        "ar": "تجنب ملامسة العينين. يُعاد التطبيق بعد السباحة أو التعرق."
+      },
+      "storage": {
+        "en": "Store below 25°C away from direct sunlight.",
+        "ar": "يُحفظ في درجة حرارة أقل من 25 مئوية بعيدًا عن أشعة الشمس المباشرة."
+      },
+      "specifications": {
+        "SPF": "SPF 50+",
+        "Key Ingredient": "Mexoryl Filters",
+        "Form": "Fluid"
+      },
+      "seo": {
+        "title": {
+          "en": "La Roche-Posay Anthelios SPF50 | Buy Online - Pharmacy Store",
+          "ar": "لاروش بوزيه أنتيليوس واقي شمس 50 | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Very high SPF50+ broad-spectrum sun protection.",
+          "ar": "حماية شمسية عالية جدًا بعامل حماية 50+."
+        },
+        "keywords": [
+          "La Roche-Posay Anthelios SPF50",
+          "La Roche-Posay",
+          "Skin Care",
+          "Sun Protection",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        11,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "id": 13,
+      "slug": "la-roche-posay-effaclar-duoplus",
+      "sku": "PH-03-0013",
+      "barcode": "6221000000481",
+      "name": {
+        "en": "La Roche-Posay Effaclar Duo+",
+        "ar": "لاروش بوزيه إيفاكلار دو بلس"
+      },
+      "brand": "La Roche-Posay",
+      "category": {
+        "id": 3,
+        "slug": "skin-care",
+        "name": {
+          "en": "Skin Care",
+          "ar": "العناية بالبشرة"
+        }
+      },
+      "subcategory": {
+        "en": "Acne Treatment",
+        "ar": "علاج حب الشباب"
+      },
+      "description": {
+        "en": "A dual-action anti-acne treatment that targets blemishes and imperfections while reducing post-acne marks, suitable for oily and acne-prone skin.",
+        "ar": "علاج مزدوج المفعول لحب الشباب يستهدف البثور والشوائب مع تقليل آثار حب الشباب، مناسب للبشرة الدهنية والمعرضة لحب الشباب."
+      },
+      "short_description": {
+        "en": "Dual-action treatment for acne and blemishes.",
+        "ar": "علاج مزدوج المفعول لحب الشباب والبثور."
+      },
+      "price": 220,
+      "old_price": null,
+      "discount_percentage": 0,
+      "currency": "EGP",
+      "rating": 4.4,
+      "reviews_count": 168,
+      "stock": 99,
+      "in_stock": true,
+      "is_offer": false,
+      "is_featured": true,
+      "thumbnail": "https://images.unsplash.com/photo-1631730359585-38a4935cbec4?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1631730359585-38a4935cbec4?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1631730359585-38a4935cbec4?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1631730359585-38a4935cbec4?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1631730359585-38a4935cbec4?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "30ml",
+        "40ml"
+      ],
+      "country": "France",
+      "usage": {
+        "en": "Apply a thin layer to affected areas once or twice daily after cleansing.",
+        "ar": "يوضع طبقة رقيقة على المناطق المصابة مرة أو مرتين يوميًا بعد التنظيف."
+      },
+      "benefits": {
+        "en": [
+          "Reduces acne blemishes",
+          "Minimizes post-acne marks",
+          "Unclogs pores",
+          "Non-drying formula"
+        ],
+        "ar": [
+          "يقلل بثور حب الشباب",
+          "يقلل آثار حب الشباب",
+          "يفتح المسام المسدودة",
+          "تركيبة لا تجفف البشرة"
+        ]
+      },
+      "warnings": {
+        "en": "May cause mild dryness initially. Use sunscreen during the day.",
+        "ar": "قد يسبب جفافًا خفيفًا في البداية. استخدم واقي شمس خلال النهار."
+      },
+      "storage": {
+        "en": "Store below 30°C, tightly closed.",
+        "ar": "يُحفظ في درجة حرارة أقل من 30 مئوية ومغلق بإحكام."
+      },
+      "specifications": {
+        "Skin Type": "Oily & Acne-Prone",
+        "Key Ingredient": "Niacinamide, Salicylic Acid",
+        "Form": "Gel Cream"
+      },
+      "seo": {
+        "title": {
+          "en": "La Roche-Posay Effaclar Duo+ | Buy Online - Pharmacy Store",
+          "ar": "لاروش بوزيه إيفاكلار دو بلس | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Dual-action treatment for acne and blemishes.",
+          "ar": "علاج مزدوج المفعول لحب الشباب والبثور."
+        },
+        "keywords": [
+          "La Roche-Posay Effaclar Duo+",
+          "La Roche-Posay",
+          "Skin Care",
+          "Acne Treatment",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        11,
+        12,
+        14,
+        15
+      ]
+    },
+    {
+      "id": 14,
+      "slug": "eucerin-advanced-repair-lotion",
+      "sku": "PH-03-0014",
+      "barcode": "6221000000518",
+      "name": {
+        "en": "Eucerin Advanced Repair Lotion",
+        "ar": "لوشن يوسيرين للإصلاح المتقدم"
+      },
+      "brand": "Eucerin",
+      "category": {
+        "id": 3,
+        "slug": "skin-care",
+        "name": {
+          "en": "Skin Care",
+          "ar": "العناية بالبشرة"
+        }
+      },
+      "subcategory": {
+        "en": "Body Care",
+        "ar": "العناية بالجسم"
+      },
+      "description": {
+        "en": "A fast-absorbing body lotion formulated for very dry skin that provides 48-hour intensive moisture and helps repair the skin's natural barrier.",
+        "ar": "لوشن للجسم سريع الامتصاص مصمم للبشرة الجافة جدًا يوفر ترطيبًا مكثفًا لمدة 48 ساعة ويساعد على إصلاح حاجز البشرة الطبيعي."
+      },
+      "short_description": {
+        "en": "48-hour intensive moisture for very dry skin.",
+        "ar": "ترطيب مكثف لمدة 48 ساعة للبشرة الجافة جدًا."
+      },
+      "price": 165,
+      "old_price": 210,
+      "discount_percentage": 21,
+      "currency": "EGP",
+      "rating": 4.6,
+      "reviews_count": 181,
+      "stock": 106,
+      "in_stock": true,
+      "is_offer": true,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "250ml",
+        "400ml"
+      ],
+      "country": "Germany",
+      "usage": {
+        "en": "Apply liberally to body after bathing, massaging until fully absorbed.",
+        "ar": "يوضع بسخاء على الجسم بعد الاستحمام مع التدليك حتى الامتصاص الكامل."
+      },
+      "benefits": {
+        "en": [
+          "48-hour hydration",
+          "Repairs skin barrier",
+          "Fast-absorbing formula",
+          "Fragrance-free option"
+        ],
+        "ar": [
+          "ترطيب لمدة 48 ساعة",
+          "يصلح حاجز البشرة",
+          "تركيبة سريعة الامتصاص",
+          "متوفر بدون عطر"
+        ]
+      },
+      "warnings": {
+        "en": "For external use only. Discontinue use if irritation develops.",
+        "ar": "للاستخدام الخارجي فقط. أوقف الاستخدام عند حدوث تهيج."
+      },
+      "storage": {
+        "en": "Store below 25°C in a dry place.",
+        "ar": "يُحفظ في درجة حرارة أقل من 25 مئوية في مكان جاف."
+      },
+      "specifications": {
+        "Skin Type": "Very Dry Skin",
+        "Key Ingredient": "Ceramides, Urea",
+        "Form": "Lotion"
+      },
+      "seo": {
+        "title": {
+          "en": "Eucerin Advanced Repair Lotion | Buy Online - Pharmacy Store",
+          "ar": "لوشن يوسيرين للإصلاح المتقدم | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "48-hour intensive moisture for very dry skin.",
+          "ar": "ترطيب مكثف لمدة 48 ساعة للبشرة الجافة جدًا."
+        },
+        "keywords": [
+          "Eucerin Advanced Repair Lotion",
+          "Eucerin",
+          "Skin Care",
+          "Body Care",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        11,
+        12,
+        13,
+        15
+      ]
+    },
+    {
+      "id": 15,
+      "slug": "the-ordinary-hyaluronic-acid-2%-plus-b5",
+      "sku": "PH-03-0015",
+      "barcode": "6221000000555",
+      "name": {
+        "en": "The Ordinary Hyaluronic Acid 2% + B5",
+        "ar": "ذا أورديناري حمض الهيالورونيك 2% + B5"
+      },
+      "brand": "The Ordinary",
+      "category": {
+        "id": 3,
+        "slug": "skin-care",
+        "name": {
+          "en": "Skin Care",
+          "ar": "العناية بالبشرة"
+        }
+      },
+      "subcategory": {
+        "en": "Serums & Treatments",
+        "ar": "السيرومات والعلاجات"
+      },
+      "description": {
+        "en": "A hydrating serum combining multiple forms of hyaluronic acid with vitamin B5 to deliver multi-depth hydration and plump, smooth-looking skin.",
+        "ar": "سيروم ترطيب يجمع بين أشكال متعددة من حمض الهيالورونيك وفيتامين B5 لتوفير ترطيب متعدد المستويات وبشرة ناعمة وممتلئة."
+      },
+      "short_description": {
+        "en": "Multi-depth hydrating serum with hyaluronic acid.",
+        "ar": "سيروم ترطيب متعدد المستويات بحمض الهيالورونيك."
+      },
+      "price": 115,
+      "old_price": 150,
+      "discount_percentage": 23,
+      "currency": "EGP",
+      "rating": 4.9,
+      "reviews_count": 194,
+      "stock": 113,
+      "in_stock": true,
+      "is_offer": true,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1598452963314-b09f397a5c48?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1598452963314-b09f397a5c48?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1598452963314-b09f397a5c48?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1598452963314-b09f397a5c48?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1598452963314-b09f397a5c48?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "30ml",
+        "60ml"
+      ],
+      "country": "Canada",
+      "usage": {
+        "en": "Apply a few drops to damp skin morning and night before heavier creams.",
+        "ar": "يوضع بضع قطرات على البشرة الرطبة صباحًا ومساءً قبل الكريمات الأثقل."
+      },
+      "benefits": {
+        "en": [
+          "Deep multi-level hydration",
+          "Plumps and smooths skin",
+          "Lightweight, fast-absorbing",
+          "Suitable for all skin types"
+        ],
+        "ar": [
+          "ترطيب عميق متعدد المستويات",
+          "يملأ وينعم البشرة",
+          "خفيف وسريع الامتصاص",
+          "مناسب لجميع أنواع البشرة"
+        ]
+      },
+      "warnings": {
+        "en": "Patch test before first use. Avoid contact with eyes.",
+        "ar": "قم باختبار حساسية قبل الاستخدام الأول. تجنب ملامسة العينين."
+      },
+      "storage": {
+        "en": "Store below 25°C away from direct sunlight.",
+        "ar": "يُحفظ في درجة حرارة أقل من 25 مئوية بعيدًا عن أشعة الشمس المباشرة."
+      },
+      "specifications": {
+        "Skin Type": "All Skin Types",
+        "Key Ingredient": "Hyaluronic Acid, Vitamin B5",
+        "Form": "Serum"
+      },
+      "seo": {
+        "title": {
+          "en": "The Ordinary Hyaluronic Acid 2% + B5 | Buy Online - Pharmacy Store",
+          "ar": "ذا أورديناري حمض الهيالورونيك 2% + B5 | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Multi-depth hydrating serum with hyaluronic acid.",
+          "ar": "سيروم ترطيب متعدد المستويات بحمض الهيالورونيك."
+        },
+        "keywords": [
+          "The Ordinary Hyaluronic Acid 2% + B5",
+          "The Ordinary",
+          "Skin Care",
+          "Serums & Treatments",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        11,
+        12,
+        13,
+        14
+      ]
+    },
+    {
+      "id": 16,
+      "slug": "johnsons-baby-shampoo-no-more-tears",
+      "sku": "PH-04-0016",
+      "barcode": "6221000000592",
+      "name": {
+        "en": "Johnson's Baby Shampoo No More Tears",
+        "ar": "شامبو جونسون بيبي بدون دموع"
+      },
+      "brand": "Johnson's",
+      "category": {
+        "id": 4,
+        "slug": "baby-care",
+        "name": {
+          "en": "Baby Care",
+          "ar": "العناية بالطفل"
+        }
+      },
+      "subcategory": {
+        "en": "Baby Bath",
+        "ar": "استحمام الطفل"
+      },
+      "description": {
+        "en": "A gentle, tear-free baby shampoo clinically proven to be as mild to the eyes as pure water, leaving baby's hair soft and gently cleansed.",
+        "ar": "شامبو أطفال لطيف بدون دموع، مثبت سريريًا أنه لطيف على العين كالماء النقي، يترك شعر الطفل ناعمًا ونظيفًا برفق."
+      },
+      "short_description": {
+        "en": "Gentle no-tears formula for baby's hair.",
+        "ar": "تركيبة لطيفة بدون دموع لشعر الطفل."
+      },
+      "price": 65,
+      "old_price": 85,
+      "discount_percentage": 24,
+      "currency": "EGP",
+      "rating": 3.8,
+      "reviews_count": 207,
+      "stock": 120,
+      "in_stock": true,
+      "is_offer": true,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1584448097639-99848b28f9e4?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1584448097639-99848b28f9e4?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1584448097639-99848b28f9e4?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1584448097639-99848b28f9e4?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1584448097639-99848b28f9e4?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "200ml",
+        "500ml"
+      ],
+      "country": "United States",
+      "usage": {
+        "en": "Massage gently onto wet hair, avoiding eye contact, then rinse thoroughly with water.",
+        "ar": "يُدلك برفق على الشعر المبلل مع تجنب ملامسة العين، ثم يُشطف جيدًا بالماء."
+      },
+      "benefits": {
+        "en": [
+          "Tear-free formula",
+          "Gently cleanses hair and scalp",
+          "Hypoallergenic",
+          "Pediatrician tested"
+        ],
+        "ar": [
+          "تركيبة بدون دموع",
+          "ينظف الشعر وفروة الرأس برفق",
+          "مضاد للحساسية",
+          "مختبر من قبل أطباء الأطفال"
+        ]
+      },
+      "warnings": {
+        "en": "For external use only. Avoid direct contact with eyes.",
+        "ar": "للاستخدام الخارجي فقط. تجنب الملامسة المباشرة للعينين."
+      },
+      "storage": {
+        "en": "Store below 30°C in a dry place.",
+        "ar": "يُحفظ في درجة حرارة أقل من 30 مئوية في مكان جاف."
+      },
+      "specifications": {
+        "Age Range": "0+ Months",
+        "Key Feature": "Tear-Free Formula",
+        "Form": "Shampoo"
+      },
+      "seo": {
+        "title": {
+          "en": "Johnson's Baby Shampoo No More Tears | Buy Online - Pharmacy Store",
+          "ar": "شامبو جونسون بيبي بدون دموع | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Gentle no-tears formula for baby's hair.",
+          "ar": "تركيبة لطيفة بدون دموع لشعر الطفل."
+        },
+        "keywords": [
+          "Johnson's Baby Shampoo No More Tears",
+          "Johnson's",
+          "Baby Care",
+          "Baby Bath",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": 17,
+      "slug": "pampers-premium-care-diapers-size-3",
+      "sku": "PH-04-0017",
+      "barcode": "6221000000629",
+      "name": {
+        "en": "Pampers Premium Care Diapers Size 3",
+        "ar": "حفاضات بامبرز بريميوم كير مقاس 3"
+      },
+      "brand": "Pampers",
+      "category": {
+        "id": 4,
+        "slug": "baby-care",
+        "name": {
+          "en": "Baby Care",
+          "ar": "العناية بالطفل"
+        }
+      },
+      "subcategory": {
+        "en": "Diapering",
+        "ar": "الحفاضات"
+      },
+      "description": {
+        "en": "Pampers Premium Care diapers feature an ultra-soft top layer and up to 12-hour absorption, keeping baby's delicate skin dry and comfortable all night.",
+        "ar": "تتميز حفاضات بامبرز بريميوم كير بطبقة علوية فائقة النعومة وامتصاص يصل إلى 12 ساعة، للحفاظ على بشرة الطفل الحساسة جافة ومريحة طوال الليل."
+      },
+      "short_description": {
+        "en": "Ultra-soft diapers with up to 12-hour absorption.",
+        "ar": "حفاضات فائقة النعومة بامتصاص يصل لـ 12 ساعة."
+      },
+      "price": 185,
+      "old_price": null,
+      "discount_percentage": 0,
+      "currency": "EGP",
+      "rating": 4.1,
+      "reviews_count": 220,
+      "stock": 127,
+      "in_stock": true,
+      "is_offer": false,
+      "is_featured": true,
+      "thumbnail": "https://images.unsplash.com/photo-1587854692403-6b8a2cd8d0bd?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1587854692403-6b8a2cd8d0bd?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1587854692403-6b8a2cd8d0bd?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1587854692403-6b8a2cd8d0bd?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1587854692403-6b8a2cd8d0bd?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "Size 3 (36 pcs)",
+        "Size 3 (72 pcs)",
+        "Size 3 (100 pcs)"
+      ],
+      "country": "Germany",
+      "usage": {
+        "en": "Change diaper regularly, ensuring proper fit around the waist and legs.",
+        "ar": "غيّر الحفاض بانتظام مع التأكد من المقاس المناسب حول الخصر والساقين."
+      },
+      "benefits": {
+        "en": [
+          "Up to 12-hour dryness",
+          "Ultra-soft comfort layer",
+          "Wetness indicator",
+          "Hypoallergenic materials"
+        ],
+        "ar": [
+          "جفاف يصل إلى 12 ساعة",
+          "طبقة راحة فائقة النعومة",
+          "مؤشر البلل",
+          "خامات مضادة للحساسية"
+        ]
+      },
+      "warnings": {
+        "en": "Check baby's skin regularly. Discontinue if redness or irritation appears.",
+        "ar": "افحص بشرة الطفل بانتظام. أوقف الاستخدام عند ظهور احمرار أو تهيج."
+      },
+      "storage": {
+        "en": "Store in a dry place away from direct sunlight.",
+        "ar": "يُحفظ في مكان جاف بعيدًا عن أشعة الشمس المباشرة."
+      },
+      "specifications": {
+        "Age Range": "6-10 kg",
+        "Key Feature": "12-Hour Protection",
+        "Form": "Diapers"
+      },
+      "seo": {
+        "title": {
+          "en": "Pampers Premium Care Diapers Size 3 | Buy Online - Pharmacy Store",
+          "ar": "حفاضات بامبرز بريميوم كير مقاس 3 | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Ultra-soft diapers with up to 12-hour absorption.",
+          "ar": "حفاضات فائقة النعومة بامتصاص يصل لـ 12 ساعة."
+        },
+        "keywords": [
+          "Pampers Premium Care Diapers Size 3",
+          "Pampers",
+          "Baby Care",
+          "Diapering",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        16,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "id": 18,
+      "slug": "mustela-hydra-bebe-body-lotion",
+      "sku": "PH-04-0018",
+      "barcode": "6221000000666",
+      "name": {
+        "en": "Mustela Hydra Bebe Body Lotion",
+        "ar": "لوشن مستيلا هيدرا بيبي للجسم"
+      },
+      "brand": "Mustela",
+      "category": {
+        "id": 4,
+        "slug": "baby-care",
+        "name": {
+          "en": "Baby Care",
+          "ar": "العناية بالطفل"
+        }
+      },
+      "subcategory": {
+        "en": "Baby Skin Care",
+        "ar": "العناية ببشرة الطفل"
+      },
+      "description": {
+        "en": "A daily moisturizing lotion for baby's fragile skin, enriched with natural avocado perseose that hydrates and protects for up to 24 hours.",
+        "ar": "لوشن ترطيب يومي لبشرة الطفل الحساسة، غني بمستخلص الأفوكادو الطبيعي الذي يرطب ويحمي حتى 24 ساعة."
+      },
+      "short_description": {
+        "en": "24-hour daily hydration for delicate baby skin.",
+        "ar": "ترطيب يومي لمدة 24 ساعة لبشرة الطفل الحساسة."
+      },
+      "price": 145,
+      "old_price": null,
+      "discount_percentage": 0,
+      "currency": "EGP",
+      "rating": 4.4,
+      "reviews_count": 233,
+      "stock": 134,
+      "in_stock": true,
+      "is_offer": false,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "200ml",
+        "300ml"
+      ],
+      "country": "France",
+      "usage": {
+        "en": "Apply daily after bath with gentle massage until fully absorbed.",
+        "ar": "يوضع يوميًا بعد الاستحمام مع تدليك لطيف حتى الامتصاص الكامل."
+      },
+      "benefits": {
+        "en": [
+          "24-hour hydration",
+          "Strengthens skin barrier",
+          "Fragrance suitable for babies",
+          "Dermatologist tested"
+        ],
+        "ar": [
+          "ترطيب لمدة 24 ساعة",
+          "يقوي حاجز البشرة",
+          "عطر مناسب للأطفال",
+          "مختبر من قبل أطباء الجلدية"
+        ]
+      },
+      "warnings": {
+        "en": "For external use only. Avoid contact with eyes.",
+        "ar": "للاستخدام الخارجي فقط. تجنب ملامسة العينين."
+      },
+      "storage": {
+        "en": "Store below 25°C away from sunlight.",
+        "ar": "يُحفظ في درجة حرارة أقل من 25 مئوية بعيدًا عن أشعة الشمس."
+      },
+      "specifications": {
+        "Age Range": "0+ Months",
+        "Key Ingredient": "Avocado Perseose",
+        "Form": "Lotion"
+      },
+      "seo": {
+        "title": {
+          "en": "Mustela Hydra Bebe Body Lotion | Buy Online - Pharmacy Store",
+          "ar": "لوشن مستيلا هيدرا بيبي للجسم | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "24-hour daily hydration for delicate baby skin.",
+          "ar": "ترطيب يومي لمدة 24 ساعة لبشرة الطفل الحساسة."
+        },
+        "keywords": [
+          "Mustela Hydra Bebe Body Lotion",
+          "Mustela",
+          "Baby Care",
+          "Baby Skin Care",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        16,
+        17,
+        19,
+        20
+      ]
+    },
+    {
+      "id": 19,
+      "slug": "philips-avent-natural-baby-bottle",
+      "sku": "PH-04-0019",
+      "barcode": "6221000000703",
+      "name": {
+        "en": "Philips Avent Natural Baby Bottle",
+        "ar": "زجاجة رضاعة فيليبس أفنت الطبيعية"
+      },
+      "brand": "Philips Avent",
+      "category": {
+        "id": 4,
+        "slug": "baby-care",
+        "name": {
+          "en": "Baby Care",
+          "ar": "العناية بالطفل"
+        }
+      },
+      "subcategory": {
+        "en": "Feeding",
+        "ar": "الرضاعة"
+      },
+      "description": {
+        "en": "A naturally shaped baby bottle with a wide breast-shaped nipple that combines with baby's mouth for a natural latch, reducing colic and discomfort.",
+        "ar": "زجاجة رضاعة بتصميم طبيعي وحلمة عريضة على شكل الثدي تتناسب مع فم الطفل لالتقام طبيعي، مما يقلل المغص والانزعاج."
+      },
+      "short_description": {
+        "en": "Naturally shaped bottle for a comfortable latch.",
+        "ar": "زجاجة رضاعة بتصميم طبيعي لالتقام مريح."
+      },
+      "price": 120,
+      "old_price": null,
+      "discount_percentage": 0,
+      "currency": "EGP",
+      "rating": 4.6,
+      "reviews_count": 246,
+      "stock": 21,
+      "in_stock": true,
+      "is_offer": false,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1595369460754-79bad4f2c3f2?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1595369460754-79bad4f2c3f2?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1595369460754-79bad4f2c3f2?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1595369460754-79bad4f2c3f2?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1595369460754-79bad4f2c3f2?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "125ml",
+        "260ml",
+        "330ml"
+      ],
+      "country": "Netherlands",
+      "usage": {
+        "en": "Sterilize before first use. Wash thoroughly with warm soapy water after each feeding.",
+        "ar": "عقّم قبل الاستخدام الأول. اغسل جيدًا بماء دافئ وصابون بعد كل رضعة."
+      },
+      "benefits": {
+        "en": [
+          "Reduces colic and discomfort",
+          "Anti-colic valve system",
+          "BPA-free material",
+          "Easy to clean and assemble"
+        ],
+        "ar": [
+          "يقلل المغص والانزعاج",
+          "نظام صمام مضاد للمغص",
+          "خالٍ من مادة BPA",
+          "سهل التنظيف والتركيب"
+        ]
+      },
+      "warnings": {
+        "en": "Inspect before each use and discard at first signs of damage or wear.",
+        "ar": "افحص الزجاجة قبل كل استخدام وتخلص منها عند أول علامات التلف."
+      },
+      "storage": {
+        "en": "Store clean and dry parts in a covered container.",
+        "ar": "تُحفظ الأجزاء النظيفة والجافة في وعاء مغطى."
+      },
+      "specifications": {
+        "Age Range": "0+ Months",
+        "Material": "BPA-Free Polypropylene",
+        "Form": "Feeding Bottle"
+      },
+      "seo": {
+        "title": {
+          "en": "Philips Avent Natural Baby Bottle | Buy Online - Pharmacy Store",
+          "ar": "زجاجة رضاعة فيليبس أفنت الطبيعية | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Naturally shaped bottle for a comfortable latch.",
+          "ar": "زجاجة رضاعة بتصميم طبيعي لالتقام مريح."
+        },
+        "keywords": [
+          "Philips Avent Natural Baby Bottle",
+          "Philips Avent",
+          "Baby Care",
+          "Feeding",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        16,
+        17,
+        18,
+        20
+      ]
+    },
+    {
+      "id": 20,
+      "slug": "sudocrem-healing-cream",
+      "sku": "PH-04-0020",
+      "barcode": "6221000000740",
+      "name": {
+        "en": "Sudocrem Healing Cream",
+        "ar": "كريم سودوكريم العلاجي"
+      },
+      "brand": "Sudocrem",
+      "category": {
+        "id": 4,
+        "slug": "baby-care",
+        "name": {
+          "en": "Baby Care",
+          "ar": "العناية بالطفل"
+        }
+      },
+      "subcategory": {
+        "en": "Baby Health",
+        "ar": "صحة الطفل"
+      },
+      "description": {
+        "en": "A multi-purpose healing cream that soothes and helps heal diaper rash, providing an antiseptic, mildly astringent barrier for baby's delicate skin.",
+        "ar": "كريم علاجي متعدد الاستخدامات يهدئ ويساعد على شفاء طفح الحفاض، ويوفر حاجزًا مطهرًا وقابضًا خفيفًا لبشرة الطفل الحساسة."
+      },
+      "short_description": {
+        "en": "Soothing healing cream for diaper rash.",
+        "ar": "كريم علاجي مهدئ لطفح الحفاض."
+      },
+      "price": 80,
+      "old_price": null,
+      "discount_percentage": 0,
+      "currency": "EGP",
+      "rating": 4.9,
+      "reviews_count": 259,
+      "stock": 28,
+      "in_stock": true,
+      "is_offer": false,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1522771930-78848d9293e8?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1522771930-78848d9293e8?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1522771930-78848d9293e8?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1522771930-78848d9293e8?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1522771930-78848d9293e8?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "60g",
+        "125g",
+        "250g"
+      ],
+      "country": "Ireland",
+      "usage": {
+        "en": "Apply a thin layer to clean, dry skin at each diaper change.",
+        "ar": "يوضع طبقة رقيقة على بشرة نظيفة وجافة عند كل تغيير للحفاض."
+      },
+      "benefits": {
+        "en": [
+          "Soothes diaper rash",
+          "Forms protective barrier",
+          "Antiseptic properties",
+          "Suitable from birth"
+        ],
+        "ar": [
+          "يهدئ طفح الحفاض",
+          "يشكل حاجزًا واقيًا",
+          "خصائص مطهرة",
+          "مناسب منذ الولادة"
+        ]
+      },
+      "warnings": {
+        "en": "For external use only. Discontinue if a rash worsens or persists.",
+        "ar": "للاستخدام الخارجي فقط. أوقف الاستخدام إذا ساء الطفح أو استمر."
+      },
+      "storage": {
+        "en": "Store below 25°C, keep lid tightly closed.",
+        "ar": "يُحفظ في درجة حرارة أقل من 25 مئوية، ويُغلق الغطاء بإحكام."
+      },
+      "specifications": {
+        "Age Range": "0+ Months",
+        "Key Ingredient": "Zinc Oxide",
+        "Form": "Cream"
+      },
+      "seo": {
+        "title": {
+          "en": "Sudocrem Healing Cream | Buy Online - Pharmacy Store",
+          "ar": "كريم سودوكريم العلاجي | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Soothing healing cream for diaper rash.",
+          "ar": "كريم علاجي مهدئ لطفح الحفاض."
+        },
+        "keywords": [
+          "Sudocrem Healing Cream",
+          "Sudocrem",
+          "Baby Care",
+          "Baby Health",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "id": 21,
+      "slug": "omron-automatic-blood-pressure-monitor",
+      "sku": "PH-05-0021",
+      "barcode": "6221000000777",
+      "name": {
+        "en": "Omron Automatic Blood Pressure Monitor",
+        "ar": "جهاز أومرون لقياس ضغط الدم الأوتوماتيكي"
+      },
+      "brand": "Omron",
+      "category": {
+        "id": 5,
+        "slug": "medical-devices",
+        "name": {
+          "en": "Medical Devices",
+          "ar": "الأجهزة الطبية"
+        }
+      },
+      "subcategory": {
+        "en": "Blood Pressure Monitors",
+        "ar": "أجهزة قياس ضغط الدم"
+      },
+      "description": {
+        "en": "A fully automatic upper-arm blood pressure monitor with intelligent technology that provides accurate readings with irregular heartbeat detection.",
+        "ar": "جهاز أوتوماتيكي بالكامل لقياس ضغط الدم من الذراع العلوي بتقنية ذكية توفر قراءات دقيقة مع كشف عدم انتظام ضربات القلب."
+      },
+      "short_description": {
+        "en": "Accurate automatic blood pressure monitor.",
+        "ar": "جهاز دقيق أوتوماتيكي لقياس ضغط الدم."
+      },
+      "price": 850,
+      "old_price": 1100,
+      "discount_percentage": 23,
+      "currency": "EGP",
+      "rating": 3.8,
+      "reviews_count": 272,
+      "stock": 35,
+      "in_stock": true,
+      "is_offer": true,
+      "is_featured": true,
+      "thumbnail": "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1579154204601-01588f351e67?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "Standard Cuff",
+        "Large Cuff"
+      ],
+      "country": "Japan",
+      "usage": {
+        "en": "Sit comfortably, wrap cuff around upper arm, and press start button to begin measurement.",
+        "ar": "اجلس بشكل مريح، لف الكفة حول الذراع العلوي، واضغط على زر البدء لبدء القياس."
+      },
+      "benefits": {
+        "en": [
+          "Clinically accurate readings",
+          "Irregular heartbeat detection",
+          "Stores measurement history",
+          "Large easy-to-read display"
+        ],
+        "ar": [
+          "قراءات دقيقة سريريًا",
+          "كشف عدم انتظام ضربات القلب",
+          "يخزن تاريخ القياسات",
+          "شاشة كبيرة سهلة القراءة"
+        ]
+      },
+      "warnings": {
+        "en": "Not intended to replace professional medical diagnosis. Consult a doctor for abnormal readings.",
+        "ar": "غير مخصص لاستبدال التشخيص الطبي المتخصص. استشر الطبيب عند القراءات غير الطبيعية."
+      },
+      "storage": {
+        "en": "Store at room temperature, avoid moisture and direct sunlight.",
+        "ar": "يُحفظ في درجة حرارة الغرفة، بعيدًا عن الرطوبة وأشعة الشمس المباشرة."
+      },
+      "specifications": {
+        "Power Source": "Battery/AC Adapter",
+        "Measurement Range": "0-299 mmHg",
+        "Warranty": "2 Years"
+      },
+      "seo": {
+        "title": {
+          "en": "Omron Automatic Blood Pressure Monitor | Buy Online - Pharmacy Store",
+          "ar": "جهاز أومرون لقياس ضغط الدم الأوتوماتيكي | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Accurate automatic blood pressure monitor.",
+          "ar": "جهاز دقيق أوتوماتيكي لقياس ضغط الدم."
+        },
+        "keywords": [
+          "Omron Automatic Blood Pressure Monitor",
+          "Omron",
+          "Medical Devices",
+          "Blood Pressure Monitors",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "id": 22,
+      "slug": "braun-thermoscan-infrared-ear-thermometer",
+      "sku": "PH-05-0022",
+      "barcode": "6221000000814",
+      "name": {
+        "en": "Braun ThermoScan Infrared Ear Thermometer",
+        "ar": "ميزان حرارة براون للأذن بالأشعة تحت الحمراء"
+      },
+      "brand": "Braun",
+      "category": {
+        "id": 5,
+        "slug": "medical-devices",
+        "name": {
+          "en": "Medical Devices",
+          "ar": "الأجهزة الطبية"
+        }
+      },
+      "subcategory": {
+        "en": "Thermometers",
+        "ar": "موازين الحرارة"
+      },
+      "description": {
+        "en": "A fast and gentle infrared ear thermometer that delivers accurate temperature readings in one second, ideal for use with the whole family, including infants.",
+        "ar": "ميزان حرارة للأذن بالأشعة تحت الحمراء سريع ولطيف يعطي قراءات حرارة دقيقة خلال ثانية واحدة، مثالي لجميع أفراد الأسرة بمن فيهم الرضع."
+      },
+      "short_description": {
+        "en": "1-second accurate ear temperature readings.",
+        "ar": "قراءات حرارة دقيقة للأذن خلال ثانية واحدة."
+      },
+      "price": 480,
+      "old_price": null,
+      "discount_percentage": 0,
+      "currency": "EGP",
+      "rating": 4.1,
+      "reviews_count": 285,
+      "stock": 42,
+      "in_stock": true,
+      "is_offer": false,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1584744982491-665216d95f8b?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1584744982491-665216d95f8b?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1584744982491-665216d95f8b?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1584744982491-665216d95f8b?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1584744982491-665216d95f8b?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "Standard"
+      ],
+      "country": "Germany",
+      "usage": {
+        "en": "Gently place the probe tip in the ear canal and press the scan button.",
+        "ar": "ضع طرف المجس برفق في قناة الأذن واضغط على زر المسح."
+      },
+      "benefits": {
+        "en": [
+          "1-second accurate results",
+          "Gentle pre-warmed tip",
+          "Suitable for all ages",
+          "Fever guidance system"
+        ],
+        "ar": [
+          "نتائج دقيقة خلال ثانية",
+          "طرف مدفأ مسبقًا لطيف",
+          "مناسب لجميع الأعمار",
+          "نظام إرشاد للحمى"
+        ]
+      },
+      "warnings": {
+        "en": "Clean probe tip before each use. Not a substitute for professional medical advice.",
+        "ar": "نظف طرف المجس قبل كل استخدام. لا يغني عن الاستشارة الطبية المتخصصة."
+      },
+      "storage": {
+        "en": "Store in provided case at room temperature.",
+        "ar": "يُحفظ في العلبة المرفقة في درجة حرارة الغرفة."
+      },
+      "specifications": {
+        "Power Source": "2 AA Batteries",
+        "Measurement Time": "1 Second",
+        "Warranty": "2 Years"
+      },
+      "seo": {
+        "title": {
+          "en": "Braun ThermoScan Infrared Ear Thermometer | Buy Online - Pharmacy Store",
+          "ar": "ميزان حرارة براون للأذن بالأشعة تحت الحمراء | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "1-second accurate ear temperature readings.",
+          "ar": "قراءات حرارة دقيقة للأذن خلال ثانية واحدة."
+        },
+        "keywords": [
+          "Braun ThermoScan Infrared Ear Thermometer",
+          "Braun",
+          "Medical Devices",
+          "Thermometers",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        21,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "id": 23,
+      "slug": "accu-chek-blood-glucose-monitor-kit",
+      "sku": "PH-05-0023",
+      "barcode": "6221000000851",
+      "name": {
+        "en": "Accu-Chek Blood Glucose Monitor Kit",
+        "ar": "طقم جهاز أكيو-تشيك لقياس السكر"
+      },
+      "brand": "Accu-Chek",
+      "category": {
+        "id": 5,
+        "slug": "medical-devices",
+        "name": {
+          "en": "Medical Devices",
+          "ar": "الأجهزة الطبية"
+        }
+      },
+      "subcategory": {
+        "en": "Diabetes Care",
+        "ar": "العناية بمرض السكري"
+      },
+      "description": {
+        "en": "A complete blood glucose monitoring kit featuring a fast, accurate meter, lancing device, and test strips for reliable at-home diabetes management.",
+        "ar": "طقم كامل لقياس سكر الدم يتضمن جهازًا دقيقًا وسريعًا وجهاز وخز وشرائط اختبار لإدارة موثوقة لمرض السكري في المنزل."
+      },
+      "short_description": {
+        "en": "Complete kit for accurate at-home glucose testing.",
+        "ar": "طقم كامل لقياس دقيق للسكر في المنزل."
+      },
+      "price": 620,
+      "old_price": 780,
+      "discount_percentage": 21,
+      "currency": "EGP",
+      "rating": 4.4,
+      "reviews_count": 298,
+      "stock": 49,
+      "in_stock": true,
+      "is_offer": true,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "Kit with 10 Strips",
+        "Kit with 50 Strips"
+      ],
+      "country": "Germany",
+      "usage": {
+        "en": "Insert test strip, obtain blood sample via lancing device, and apply to strip for reading.",
+        "ar": "أدخل شريط الاختبار، احصل على عينة دم عبر جهاز الوخز، وضعها على الشريط للحصول على القراءة."
+      },
+      "benefits": {
+        "en": [
+          "Fast 5-second results",
+          "High measurement accuracy",
+          "Stores test history",
+          "Compact and portable design"
+        ],
+        "ar": [
+          "نتائج سريعة خلال 5 ثوانٍ",
+          "دقة قياس عالية",
+          "يخزن سجل الاختبارات",
+          "تصميم مضغوط وقابل للحمل"
+        ]
+      },
+      "warnings": {
+        "en": "For single-patient use only. Consult a doctor regarding readings and treatment plan.",
+        "ar": "للاستخدام من قبل مريض واحد فقط. استشر الطبيب بخصوص القراءات وخطة العلاج."
+      },
+      "storage": {
+        "en": "Store test strips in original container below 30°C, avoid humidity.",
+        "ar": "تُحفظ شرائط الاختبار في العلبة الأصلية أقل من 30 مئوية بعيدًا عن الرطوبة."
+      },
+      "specifications": {
+        "Power Source": "CR2032 Battery",
+        "Sample Size": "0.6 microliters",
+        "Warranty": "3 Years"
+      },
+      "seo": {
+        "title": {
+          "en": "Accu-Chek Blood Glucose Monitor Kit | Buy Online - Pharmacy Store",
+          "ar": "طقم جهاز أكيو-تشيك لقياس السكر | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Complete kit for accurate at-home glucose testing.",
+          "ar": "طقم كامل لقياس دقيق للسكر في المنزل."
+        },
+        "keywords": [
+          "Accu-Chek Blood Glucose Monitor Kit",
+          "Accu-Chek",
+          "Medical Devices",
+          "Diabetes Care",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        21,
+        22,
+        24,
+        25
+      ]
+    },
+    {
+      "id": 24,
+      "slug": "omron-compact-nebulizer",
+      "sku": "PH-05-0024",
+      "barcode": "6221000000888",
+      "name": {
+        "en": "Omron Compact Nebulizer",
+        "ar": "جهاز استنشاق أومرون المدمج"
+      },
+      "brand": "Omron",
+      "category": {
+        "id": 5,
+        "slug": "medical-devices",
+        "name": {
+          "en": "Medical Devices",
+          "ar": "الأجهزة الطبية"
+        }
+      },
+      "subcategory": {
+        "en": "Respiratory Care",
+        "ar": "العناية التنفسية"
+      },
+      "description": {
+        "en": "A compact and quiet compressor nebulizer that delivers effective respiratory medication treatment for asthma, bronchitis, and other respiratory conditions.",
+        "ar": "جهاز استنشاق ضاغط مدمج وهادئ يوفر علاجًا تنفسيًا فعالًا للربو والتهاب الشعب الهوائية وحالات تنفسية أخرى."
+      },
+      "short_description": {
+        "en": "Compact quiet nebulizer for respiratory treatment.",
+        "ar": "جهاز استنشاق مدمج وهادئ للعلاج التنفسي."
+      },
+      "price": 950,
+      "old_price": 1250,
+      "discount_percentage": 24,
+      "currency": "EGP",
+      "rating": 4.6,
+      "reviews_count": 311,
+      "stock": 56,
+      "in_stock": true,
+      "is_offer": true,
+      "is_featured": false,
+      "thumbnail": "https://images.unsplash.com/photo-1631815589968-1e9f10f36e0a?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1631815589968-1e9f10f36e0a?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1631815589968-1e9f10f36e0a?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1631815589968-1e9f10f36e0a?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1631815589968-1e9f10f36e0a?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "Adult Mask Kit",
+        "Pediatric Mask Kit"
+      ],
+      "country": "Japan",
+      "usage": {
+        "en": "Fill medication cup as prescribed, attach mask or mouthpiece, and switch on device.",
+        "ar": "املأ كوب الدواء حسب الوصفة، ثبّت القناع أو الفوهة، وشغّل الجهاز."
+      },
+      "benefits": {
+        "en": [
+          "Effective medication delivery",
+          "Quiet compressor operation",
+          "Suitable for all ages",
+          "Lightweight and portable"
+        ],
+        "ar": [
+          "توصيل فعال للدواء",
+          "تشغيل هادئ للضاغط",
+          "مناسب لجميع الأعمار",
+          "خفيف الوزن وقابل للحمل"
+        ]
+      },
+      "warnings": {
+        "en": "Use only medications prescribed by a physician. Clean thoroughly after each use.",
+        "ar": "استخدم فقط الأدوية الموصوفة من الطبيب. نظف الجهاز جيدًا بعد كل استخدام."
+      },
+      "storage": {
+        "en": "Store in a dry place at room temperature.",
+        "ar": "يُحفظ في مكان جاف في درجة حرارة الغرفة."
+      },
+      "specifications": {
+        "Power Source": "AC Adapter",
+        "Particle Size": "3 microns (MMAD)",
+        "Warranty": "3 Years"
+      },
+      "seo": {
+        "title": {
+          "en": "Omron Compact Nebulizer | Buy Online - Pharmacy Store",
+          "ar": "جهاز استنشاق أومرون المدمج | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Compact quiet nebulizer for respiratory treatment.",
+          "ar": "جهاز استنشاق مدمج وهادئ للعلاج التنفسي."
+        },
+        "keywords": [
+          "Omron Compact Nebulizer",
+          "Omron",
+          "Medical Devices",
+          "Respiratory Care",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        21,
+        22,
+        23,
+        25
+      ]
+    },
+    {
+      "id": 25,
+      "slug": "beurer-fingertip-pulse-oximeter",
+      "sku": "PH-05-0025",
+      "barcode": "6221000000925",
+      "name": {
+        "en": "Beurer Fingertip Pulse Oximeter",
+        "ar": "جهاز بيورر لقياس الأكسجين بطرف الإصبع"
+      },
+      "brand": "Beurer",
+      "category": {
+        "id": 5,
+        "slug": "medical-devices",
+        "name": {
+          "en": "Medical Devices",
+          "ar": "الأجهزة الطبية"
+        }
+      },
+      "subcategory": {
+        "en": "Pulse Oximeters",
+        "ar": "أجهزة قياس الأكسجين"
+      },
+      "description": {
+        "en": "A compact fingertip pulse oximeter that quickly measures blood oxygen saturation (SpO2) and pulse rate with a clear digital display.",
+        "ar": "جهاز مدمج لقياس الأكسجين من طرف الإصبع يقيس بسرعة تشبع الأكسجين في الدم ومعدل النبض بشاشة رقمية واضحة."
+      },
+      "short_description": {
+        "en": "Quick and accurate SpO2 and pulse rate measurement.",
+        "ar": "قياس سريع ودقيق لتشبع الأكسجين ومعدل النبض."
+      },
+      "price": 320,
+      "old_price": 420,
+      "discount_percentage": 24,
+      "currency": "EGP",
+      "rating": 4.9,
+      "reviews_count": 324,
+      "stock": 63,
+      "in_stock": true,
+      "is_offer": true,
+      "is_featured": true,
+      "thumbnail": "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=600&h=600&fit=crop&q=80",
+      "images": [
+        "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=800&h=800&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=800&h=800&fit=crop&q=80&sat=-10",
+        "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=800&h=800&fit=crop&q=80&sat=10",
+        "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=800&h=800&fit=crop&q=80&blend=000000"
+      ],
+      "sizes": [
+        "Standard"
+      ],
+      "country": "Germany",
+      "usage": {
+        "en": "Insert fingertip into the device and remain still until the reading stabilizes.",
+        "ar": "أدخل طرف الإصبع في الجهاز وابقَ ثابتًا حتى تستقر القراءة."
+      },
+      "benefits": {
+        "en": [
+          "Fast SpO2 and pulse readings",
+          "Compact portable design",
+          "Bright OLED display",
+          "Auto power-off feature"
+        ],
+        "ar": [
+          "قراءات سريعة للأكسجين والنبض",
+          "تصميم مدمج قابل للحمل",
+          "شاشة OLED مضيئة",
+          "خاصية إيقاف تشغيل تلقائي"
+        ]
+      },
+      "warnings": {
+        "en": "Not for continuous monitoring. Consult a doctor for abnormal readings.",
+        "ar": "غير مخصص للمراقبة المستمرة. استشر الطبيب عند القراءات غير الطبيعية."
+      },
+      "storage": {
+        "en": "Store in a dry place, remove batteries if unused for long periods.",
+        "ar": "يُحفظ في مكان جاف، وتُزال البطاريات عند عدم الاستخدام لفترات طويلة."
+      },
+      "specifications": {
+        "Power Source": "2 AAA Batteries",
+        "SpO2 Range": "70-100%",
+        "Warranty": "2 Years"
+      },
+      "seo": {
+        "title": {
+          "en": "Beurer Fingertip Pulse Oximeter | Buy Online - Pharmacy Store",
+          "ar": "جهاز بيورر لقياس الأكسجين بطرف الإصبع | اشترِ أونلاين - متجر الصيدلية"
+        },
+        "description": {
+          "en": "Quick and accurate SpO2 and pulse rate measurement.",
+          "ar": "قياس سريع ودقيق لتشبع الأكسجين ومعدل النبض."
+        },
+        "keywords": [
+          "Beurer Fingertip Pulse Oximeter",
+          "Beurer",
+          "Medical Devices",
+          "Pulse Oximeters",
+          "pharmacy",
+          "online pharmacy"
+        ]
+      },
+      "related_products": [
+        21,
+        22,
+        23,
+        24
+      ]
+    }
+  ]
+}

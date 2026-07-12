@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Dashboard Top Navbar Layout Styles
+   ========================================================================== */
+.dashboard-navbar {
+  height: var(--navbar-height);
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Left Section (Title & Toggle Trigger)
+   ========================================================================== */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.mobile-sidebar-toggle {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  display: none; /* hidden on desktop screens */
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition), color var(--transition);
+  outline: none;
+}
+
+.mobile-sidebar-toggle:hover {
+  background-color: var(--background);
+  color: var(--primary);
+}
+
+.navbar-page-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   Right Section (Actions & Profile Dropdowns)
+   ========================================================================== */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem; /* slightly increased spacing for premium balance */
+}
+
+.navbar-action-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition), color var(--transition);
+  outline: none;
+}
+
+.navbar-action-btn:hover {
+  background-color: var(--background);
+  color: var(--primary);
+}
+
+.navbar-action-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Profile avatar details */
+.navbar-user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.profile-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(15, 118, 110, 0.08);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(15, 118, 110, 0.15);
+}
+
+.profile-username {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .mobile-sidebar-toggle {
+    display: flex; /* Display burger trigger on tablet and mobile */
+  }
+  
+  .dashboard-navbar {
+    padding-inline: 1.25rem;
+  }
+  
+  .profile-username {
+    display: none; /* Hide username label on small devices */
+  }
+}

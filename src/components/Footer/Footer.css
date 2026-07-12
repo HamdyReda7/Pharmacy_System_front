@@ -1,0 +1,507 @@
+/* ==========================================================================
+   Frosted Glass Luxury Footer Wrapper
+   ========================================================================== */
+.footer-section {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  margin: 6rem var(--container-margin, 2rem) 2rem var(--container-margin, 2rem);
+  border-radius: var(--radius-xl);
+  padding: 5rem 4rem 2.5rem 4rem;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.05);
+  text-align: start;
+  /* logically aligns all default texts start */
+}
+
+/* ==========================================================================
+   Background Glowing Orbs (Soft SaaS Ambient Lights)
+   ========================================================================== */
+.footer-bg-glow {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(120px);
+  z-index: 0;
+  opacity: 0.12;
+  transition: transform 1s ease;
+}
+
+.glow-1 {
+  top: -15%;
+  inset-inline-start: -10%;
+  background: var(--primary);
+}
+
+.glow-2 {
+  bottom: -15%;
+  inset-inline-end: -10%;
+  background: var(--accent);
+}
+
+.footer-container {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   pharmacist Live Online Status Indicator
+   ========================================================================== */
+.footer-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(20, 184, 166, 0.05);
+  border: 1px solid rgba(20, 184, 166, 0.15);
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  margin-bottom: 1.75rem;
+  align-self: flex-start;
+  user-select: none;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.7);
+  animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-green {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.6);
+  }
+
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(20, 184, 166, 0);
+  }
+
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(20, 184, 166, 0);
+  }
+}
+
+.status-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+}
+
+/* ==========================================================================
+   Grid System & Column Hierarchies
+   ========================================================================== */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1.3fr;
+  gap: 4rem;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  /* dynamically aligns text start */
+}
+
+/* Column 1: Brand details */
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.03em;
+  direction: ltr;
+  /* Keeps brand logo spelling LTR-compliant in RTL mode */
+}
+
+.logo-brand {
+  color: var(--text-primary);
+}
+
+.logo-dot {
+  color: var(--primary);
+}
+
+.footer-desc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: 0 0 2rem 0;
+  max-width: 320px;
+  text-align: start;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--surface);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition),
+    background-color var(--transition),
+    color var(--transition),
+    border-color var(--transition);
+}
+
+.social-btn:hover {
+  background-color: var(--primary);
+  color: var(--text-white);
+  border-color: var(--primary);
+  transform: translateY(-3px) scale(1.05);
+}
+
+.social-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Columns 2 & 3: Directory menus & micro-interactions */
+.footer-column-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 1.75rem 0;
+  line-height: 1.3;
+  text-align: start;
+}
+
+.footer-links-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.footer-link {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.link-text {
+  transition: transform var(--transition);
+}
+
+.link-arrow {
+  opacity: 0;
+  transform: translate3d(-4px, 4px, 0);
+  /* slides from bottom-left */
+  transition: transform var(--transition), opacity var(--transition);
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+/* adapt link caret transform direction for Arabic */
+[dir="rtl"] .link-arrow {
+  transform: translate3d(4px, 4px, 0);
+  /* slides from bottom-right */
+}
+
+.footer-link:hover {
+  color: var(--primary);
+}
+
+.footer-link:hover .link-arrow {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.footer-link:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Column 4: Premium Contact Card Widget */
+.contact-card-widget {
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition);
+  text-align: start;
+  /* logically aligns widget content */
+}
+
+.contact-card-widget:hover {
+  border-color: rgba(15, 118, 110, 0.15);
+}
+
+.contact-widget-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contact-widget-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(15, 118, 110, 0.05);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-widget-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: start;
+}
+
+.contact-widget-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.contact-widget-link {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color var(--transition);
+  word-break: break-all;
+}
+
+.contact-widget-link:hover {
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   Luxury Divider with gradient accents
+   ========================================================================== */
+.footer-divider-container {
+  position: relative;
+  height: 1px;
+  background: var(--border-light);
+  margin: 4rem 0 2rem 0;
+  width: 100%;
+}
+
+.divider-gradient-bar {
+  position: absolute;
+  top: 0;
+  left: 25%;
+  width: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+}
+
+/* ==========================================================================
+   Footer Bottom Bar
+   ========================================================================== */
+.footer-bottom-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  position: relative;
+}
+
+.copyright-text {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  margin: 0;
+  text-align: start;
+}
+
+.footer-policy-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.policy-link {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.policy-link:hover {
+  color: var(--primary);
+}
+
+.policy-dot {
+  color: var(--border);
+  font-size: 0.75rem;
+  user-select: none;
+}
+
+/* Back to Top Scroll trigger */
+.back-to-top-btn {
+  background: rgba(15, 118, 110, 0.05);
+  border: 1px solid rgba(15, 118, 110, 0.1);
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.55rem 1.2rem;
+  border-radius: 100px;
+  cursor: pointer;
+  outline: none;
+  transition: all var(--transition);
+}
+
+.back-to-top-btn:hover {
+  background-color: var(--primary);
+  color: var(--text-white);
+  transform: translateY(-2px);
+}
+
+.back-to-top-btn:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Laptop Breakpoint (max 1199px)
+   ========================================================================== */
+@media (max-width: 1199.98px) {
+  .footer-grid {
+    gap: 2.5rem;
+  }
+
+  .footer-section {
+    padding: 4rem 3rem 2rem 3rem;
+  }
+}
+
+/* ==========================================================================
+   Tablet Breakpoint (max 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3.5rem;
+  }
+}
+
+/* ==========================================================================
+   Mobile Breakpoint (max 767px)
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  .footer-section {
+    margin: 4rem 1rem 1rem 1rem;
+    padding: 3.5rem 1.5rem 1.5rem 1.5rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+  }
+
+  .brand-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer-desc {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .footer-status-badge {
+    align-self: center;
+  }
+
+  .footer-socials {
+    justify-content: center;
+  }
+
+  .footer-column-title {
+    margin-bottom: 1.25rem;
+    text-align: center;
+  }
+
+  .footer-links-list {
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .footer-link:hover,
+  [dir="rtl"] .footer-link:hover {
+    transform: translateY(-2px);
+  }
+
+  .contact-column {
+    align-items: center;
+  }
+
+  .contact-card-widget {
+    width: 100%;
+    max-width: 380px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .contact-widget-item {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .footer-bottom-bar {
+    flex-direction: column;
+    gap: 1.25rem;
+    text-align: center;
+  }
+
+  .footer-policy-links {
+    justify-content: center;
+  }
+}
+
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  direction: ltr;
+  unicode-bidi: isolate;
+  width: fit-content;
+}

@@ -1,0 +1,266 @@
+/* ==========================================================================
+   Dashboard Sidebar Base Styles
+   ========================================================================== */
+.dashboard-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background-color: var(--surface);
+  border-inline-end: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  transition: width var(--transition), transform var(--transition);
+}
+
+/* ==========================================================================
+   Header Brand Segment
+   ========================================================================== */
+.sidebar-header {
+  height: var(--navbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+  box-sizing: border-box;
+}
+
+.sidebar-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--transition), visibility var(--transition);
+  direction: ltr; /* keep brand spelling LTR */
+}
+
+.is-collapsed .sidebar-brand-logo {
+  opacity: 0;
+  visibility: hidden;
+  width: 0;
+  overflow: hidden;
+}
+
+.logo-brand {
+  color: var(--text-primary);
+}
+
+.logo-dot {
+  color: var(--primary);
+}
+
+/* Collapse/Expand Toggle Button */
+.sidebar-collapse-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition), color var(--transition);
+  outline: none;
+}
+
+.sidebar-collapse-btn:hover {
+  background-color: var(--border-light);
+  color: var(--primary);
+}
+
+.is-collapsed .sidebar-collapse-btn {
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Nav Items Lists & Hovers
+   ========================================================================== */
+.sidebar-nav-menu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem 0.75rem;
+  overflow-y: auto;
+}
+
+.sidebar-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all var(--transition);
+  position: relative;
+  outline: none;
+}
+
+.link-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.link-label {
+  white-space: nowrap;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--transition), visibility var(--transition);
+}
+
+.is-collapsed .link-label {
+  opacity: 0;
+  visibility: hidden;
+  width: 0;
+  overflow: hidden;
+}
+
+.sidebar-nav-link:hover {
+  background-color: var(--background);
+  color: var(--primary);
+}
+
+.sidebar-nav-link.is-active {
+  background-color: rgba(15, 118, 110, 0.08);
+  color: var(--primary);
+}
+
+.sidebar-nav-link.is-active::before {
+  content: "";
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  inset-inline-start: 0;
+  width: 4px;
+  background-color: var(--primary);
+  border-radius: 100px;
+}
+
+/* Collapsed Tooltips Styling */
+.sidebar-tooltip {
+  position: absolute;
+  inset-inline-start: calc(100% + 15px);
+  background-color: var(--text-primary);
+  color: var(--text-white);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  box-shadow: var(--shadow-md);
+  z-index: 1200;
+}
+
+[dir="rtl"] .sidebar-tooltip {
+  transform: translateX(-10px);
+}
+
+.sidebar-nav-link:hover .sidebar-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* ==========================================================================
+   Sidebar Footer Section (Logout button)
+   ========================================================================== */
+.sidebar-footer {
+  padding: 0.75rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.logout-link:hover {
+  background-color: rgba(220, 38, 38, 0.05);
+  color: var(--danger);
+}
+
+/* Collapsed state adjustments to prevent horizontal scrollbars */
+.is-collapsed .sidebar-header {
+  padding-inline: 0;
+  justify-content: center;
+}
+
+.is-collapsed .sidebar-nav-link {
+  padding-inline: 0;
+  gap: 0;
+  justify-content: center;
+}
+
+.is-collapsed .sidebar-footer {
+  padding-inline: 0.75rem;
+}
+
+/* ==========================================================================
+   Mobile Overlay and Drawer Transitions
+   ========================================================================== */
+.dashboard-sidebar-overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(15, 23, 42, 0.3);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition), visibility var(--transition);
+}
+
+.dashboard-sidebar-overlay.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Responsive Configurations */
+@media (max-width: 991.98px) {
+  .dashboard-sidebar {
+    width: var(--sidebar-width-expanded);
+    transform: translate3d(-100%, 0, 0);
+  }
+  
+  [dir="rtl"] .dashboard-sidebar {
+    transform: translate3d(100%, 0, 0);
+  }
+  
+  .dashboard-sidebar.is-mobile-open {
+    transform: translate3d(0, 0, 0);
+  }
+  
+  .sidebar-collapse-btn {
+    display: none; /* Hide collapse btn inside tablet drawer formats */
+  }
+}
+
+
+
+/* ========================= */
+
+.dashboard-sidebar{
+    overflow:hidden;
+}
+
+.sidebar-nav-menu{
+    overflow-y:auto;
+    overflow-x:hidden;
+}

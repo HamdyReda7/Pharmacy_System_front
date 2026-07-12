@@ -1,0 +1,1721 @@
+{
+  "success": true,
+  "message": "Offers loaded successfully",
+  "total": 10,
+  "data": [
+    {
+      "id": 1,
+      "slug": "vitamin-c-1000mg-effervescent",
+      "sku": "VTC-1000-EFF",
+      "barcode": "6221031012345",
+      "name": {
+        "en": "Vitamin C 1000mg Effervescent",
+        "ar": "فيتامين سي 1000 مجم فوار"
+      },
+      "brand": {
+        "en": "VitaHealth",
+        "ar": "فيتاهيلث"
+      },
+      "category": {
+        "en": "Vitamins",
+        "ar": "فيتامينات"
+      },
+      "sub_category": {
+        "en": "Immune Support",
+        "ar": "دعم المناعة"
+      },
+      "description": {
+        "en": "Vitamin C 1000mg Effervescent tablets provide a powerful daily dose of Vitamin C to support your immune system, boost energy levels, and promote healthy skin. Each tablet dissolves quickly in water, offering a refreshing orange-flavored drink that is easy to consume for both adults and teenagers.",
+        "ar": "أقراص فيتامين سي 1000 مجم الفوارة توفر جرعة يومية قوية من فيتامين سي لدعم جهاز المناعة، وزيادة مستويات الطاقة، وتعزيز صحة البشرة. يذوب كل قرص بسرعة في الماء، مما يوفر مشروبًا منعشًا بنكهة البرتقال يسهل تناوله للبالغين والمراهقين."
+      },
+      "short_description": {
+        "en": "High-strength effervescent Vitamin C for daily immune support.",
+        "ar": "فيتامين سي فوار عالي التركيز لدعم المناعة اليومي."
+      },
+      "usage": {
+        "en": "Dissolve one tablet in a glass of water (200ml) once daily, preferably in the morning with breakfast.",
+        "ar": "يذاب قرص واحد في كوب ماء (200 مل) مرة واحدة يوميًا، ويفضل في الصباح مع الإفطار."
+      },
+      "ingredients": {
+        "en": [
+          "Ascorbic Acid (Vitamin C)",
+          "Citric Acid",
+          "Sodium Bicarbonate",
+          "Natural Orange Flavor",
+          "Sweetener (Sucralose)"
+        ],
+        "ar": [
+          "حمض الأسكوربيك (فيتامين سي)",
+          "حمض الستريك",
+          "بيكربونات الصوديوم",
+          "نكهة برتقال طبيعية",
+          "محلي (سوكرالوز)"
+        ]
+      },
+      "price": 95,
+      "old_price": 130,
+      "discount_percentage": 27,
+      "currency": "EGP",
+      "in_stock": true,
+      "stock": 240,
+      "is_offer": true,
+      "is_featured": true,
+      "rating": 4.6,
+      "reviews_count": 312,
+      "views": 5820,
+      "sales": 1204,
+      "expiry_date": "2027-08-15",
+      "manufacture_date": "2025-08-15",
+      "country": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "requires_prescription": false,
+      "tags": [
+        "vitamin c",
+        "immune support",
+        "effervescent",
+        "antioxidant"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=600",
+      "images": [
+        "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=800",
+        "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=800",
+        "https://images.unsplash.com/photo-1550572017-edd951b55104?w=800",
+        "https://images.unsplash.com/photo-1607619662634-3ac55ec0e207?w=800"
+      ],
+      "sizes": [
+        "10 Effervescent Tablets",
+        "20 Effervescent Tablets"
+      ],
+      "benefits": {
+        "en": [
+          "Boosts immune system function",
+          "Powerful antioxidant properties",
+          "Supports collagen production for healthy skin",
+          "Increases iron absorption"
+        ],
+        "ar": [
+          "يعزز وظيفة جهاز المناعة",
+          "خصائص مضادة للأكسدة قوية",
+          "يدعم إنتاج الكولاجين لبشرة صحية",
+          "يزيد من امتصاص الحديد"
+        ]
+      },
+      "warnings": {
+        "en": [
+          "Not recommended for patients with kidney stones",
+          "Consult a doctor if pregnant or breastfeeding",
+          "Keep out of reach of children"
+        ],
+        "ar": [
+          "غير موصى به لمرضى حصوات الكلى",
+          "استشر الطبيب في حالة الحمل أو الرضاعة",
+          "يحفظ بعيدًا عن متناول الأطفال"
+        ]
+      },
+      "storage": {
+        "en": "Store in a cool, dry place below 25°C. Keep the tube tightly closed.",
+        "ar": "يحفظ في مكان بارد وجاف بدرجة حرارة أقل من 25 درجة مئوية. يغلق الأنبوب جيدًا بعد الاستخدام."
+      },
+      "directions": {
+        "en": "Drop one tablet into a full glass of water and wait until fully dissolved before drinking.",
+        "ar": "ضع قرصًا واحدًا في كوب ماء ممتلئ وانتظر حتى يذوب تمامًا قبل الشرب."
+      },
+      "specifications": {
+        "Brand": {
+          "en": "VitaHealth",
+          "ar": "فيتاهيلث"
+        },
+        "Made In": {
+          "en": "Egypt",
+          "ar": "مصر"
+        },
+        "Weight": {
+          "en": "4g per tablet",
+          "ar": "4 جم لكل قرص"
+        },
+        "Package": {
+          "en": "Tube of 20 tablets",
+          "ar": "أنبوب يحتوي على 20 قرص"
+        },
+        "Form": {
+          "en": "Effervescent Tablet",
+          "ar": "قرص فوار"
+        }
+      },
+      "related_products": [
+        2,
+        6,
+        9
+      ],
+      "seo": {
+        "title": {
+          "en": "Vitamin C 1000mg Effervescent | Best Price in Egypt - Pharmacy Online",
+          "ar": "فيتامين سي 1000 مجم فوار | أفضل سعر في مصر - صيدلية أونلاين"
+        },
+        "description": {
+          "en": "Buy Vitamin C 1000mg Effervescent online at the best price in Egypt. Fast delivery, original Vitamins products guaranteed.",
+          "ar": "اشتري فيتامين سي 1000 مجم فوار أونلاين بأفضل سعر في مصر. توصيل سريع، منتجات فيتامينات أصلية 100%."
+        },
+        "keywords": {
+          "en": [
+            "Vitamin C 1000mg Effervescent",
+            "Vitamins",
+            "pharmacy",
+            "Egypt",
+            "online pharmacy"
+          ],
+          "ar": [
+            "فيتامين سي 1000 مجم فوار",
+            "فيتامينات",
+            "صيدلية",
+            "مصر",
+            "صيدلية اونلاين"
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "slug": "baby-soft-diaper-rash-cream",
+      "sku": "BBY-DRC-100",
+      "barcode": "6221031023456",
+      "name": {
+        "en": "Baby Soft Diaper Rash Cream",
+        "ar": "كريم بيبي سوفت لطفح الحفاض"
+      },
+      "brand": {
+        "en": "MomCare",
+        "ar": "مام كير"
+      },
+      "category": {
+        "en": "Baby Care",
+        "ar": "العناية بالطفل"
+      },
+      "sub_category": {
+        "en": "Diaper Care",
+        "ar": "العناية بالحفاض"
+      },
+      "description": {
+        "en": "Baby Soft Diaper Rash Cream forms a protective barrier on your baby's delicate skin to prevent and treat diaper rash. Enriched with Zinc Oxide and natural Chamomile extract, it soothes irritation and keeps skin soft and healthy with every diaper change.",
+        "ar": "كريم بيبي سوفت لطفح الحفاض يشكل حاجزًا واقيًا على بشرة طفلك الحساسة لمنع وعلاج طفح الحفاض. غني بأكسيد الزنك ومستخلص البابونج الطبيعي، يهدئ التهيج ويحافظ على نعومة وصحة البشرة مع كل تغيير للحفاض."
+      },
+      "short_description": {
+        "en": "Gentle protective cream for baby diaper rash relief.",
+        "ar": "كريم لطيف وواقٍ لتهدئة طفح الحفاض عند الأطفال."
+      },
+      "usage": {
+        "en": "Apply a thin layer to clean, dry skin at every diaper change, especially at bedtime.",
+        "ar": "يوضع طبقة رقيقة على البشرة النظيفة والجافة في كل تغيير للحفاض، خاصة قبل النوم."
+      },
+      "ingredients": {
+        "en": [
+          "Zinc Oxide 15%",
+          "Chamomile Extract",
+          "Panthenol",
+          "Shea Butter",
+          "Purified Water"
+        ],
+        "ar": [
+          "أكسيد الزنك 15%",
+          "مستخلص البابونج",
+          "بانثينول",
+          "زبدة الشيا",
+          "ماء منقى"
+        ]
+      },
+      "price": 85,
+      "old_price": null,
+      "discount_percentage": 0,
+      "currency": "EGP",
+      "in_stock": true,
+      "stock": 175,
+      "is_offer": false,
+      "is_featured": false,
+      "rating": 4.8,
+      "reviews_count": 456,
+      "views": 3210,
+      "sales": 980,
+      "expiry_date": "2027-03-01",
+      "manufacture_date": "2025-03-01",
+      "country": {
+        "en": "France",
+        "ar": "فرنسا"
+      },
+      "requires_prescription": false,
+      "tags": [
+        "baby",
+        "diaper rash",
+        "zinc oxide",
+        "skin protection"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600",
+      "images": [
+        "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=800",
+        "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800",
+        "https://images.unsplash.com/photo-1522771930-78848d9293e8?w=800",
+        "https://images.unsplash.com/photo-1602934585418-f588bea4215c?w=800"
+      ],
+      "sizes": [
+        "50 ml",
+        "100 ml"
+      ],
+      "benefits": {
+        "en": [
+          "Creates a protective barrier against moisture",
+          "Soothes redness and irritation",
+          "Suitable for sensitive newborn skin",
+          "Dermatologically tested"
+        ],
+        "ar": [
+          "يشكل حاجزًا واقيًا ضد الرطوبة",
+          "يهدئ الاحمرار والتهيج",
+          "مناسب لبشرة حديثي الولادة الحساسة",
+          "مختبر جلديًا"
+        ]
+      },
+      "warnings": {
+        "en": [
+          "For external use only",
+          "Discontinue use if irritation worsens",
+          "Avoid contact with eyes"
+        ],
+        "ar": [
+          "للاستخدام الخارجي فقط",
+          "أوقف الاستخدام إذا زاد التهيج",
+          "تجنب ملامسة العينين"
+        ]
+      },
+      "storage": {
+        "en": "Store below 30°C away from direct sunlight.",
+        "ar": "يحفظ في درجة حرارة أقل من 30 درجة مئوية بعيدًا عن أشعة الشمس المباشرة."
+      },
+      "directions": {
+        "en": "Clean and dry the diaper area thoroughly before each application.",
+        "ar": "نظف وجفف منطقة الحفاض جيدًا قبل كل استخدام."
+      },
+      "specifications": {
+        "Brand": {
+          "en": "MomCare",
+          "ar": "مام كير"
+        },
+        "Made In": {
+          "en": "France",
+          "ar": "فرنسا"
+        },
+        "Weight": {
+          "en": "100g",
+          "ar": "100 جم"
+        },
+        "Package": {
+          "en": "Tube",
+          "ar": "أنبوب"
+        },
+        "Form": {
+          "en": "Cream",
+          "ar": "كريم"
+        }
+      },
+      "related_products": [
+        1,
+        4,
+        8
+      ],
+      "seo": {
+        "title": {
+          "en": "Baby Soft Diaper Rash Cream | Best Price in Egypt - Pharmacy Online",
+          "ar": "كريم بيبي سوفت لطفح الحفاض | أفضل سعر في مصر - صيدلية أونلاين"
+        },
+        "description": {
+          "en": "Buy Baby Soft Diaper Rash Cream online at the best price in Egypt. Fast delivery, original Baby Care products guaranteed.",
+          "ar": "اشتري كريم بيبي سوفت لطفح الحفاض أونلاين بأفضل سعر في مصر. توصيل سريع، منتجات العناية بالطفل أصلية 100%."
+        },
+        "keywords": {
+          "en": [
+            "Baby Soft Diaper Rash Cream",
+            "Baby Care",
+            "pharmacy",
+            "Egypt",
+            "online pharmacy"
+          ],
+          "ar": [
+            "كريم بيبي سوفت لطفح الحفاض",
+            "العناية بالطفل",
+            "صيدلية",
+            "مصر",
+            "صيدلية اونلاين"
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "slug": "digital-blood-pressure-monitor",
+      "sku": "MED-BPM-200",
+      "barcode": "6221031034567",
+      "name": {
+        "en": "Digital Blood Pressure Monitor",
+        "ar": "جهاز قياس ضغط الدم الرقمي"
+      },
+      "brand": {
+        "en": "MediTech",
+        "ar": "ميديتك"
+      },
+      "category": {
+        "en": "Medical Devices",
+        "ar": "أجهزة طبية"
+      },
+      "sub_category": {
+        "en": "Blood Pressure Monitors",
+        "ar": "أجهزة قياس الضغط"
+      },
+      "description": {
+        "en": "The MediTech Digital Blood Pressure Monitor offers accurate and fast readings of systolic, diastolic pressure and pulse rate. With its large LCD display, automatic inflation, and memory storage for up to 90 readings, it's the perfect companion for home health monitoring.",
+        "ar": "جهاز قياس ضغط الدم الرقمي من ميديتك يوفر قراءات دقيقة وسريعة لضغط الدم الانقباضي والانبساطي ومعدل النبض. بفضل شاشة LCD كبيرة، والنفخ التلقائي، وذاكرة تخزين تصل إلى 90 قراءة، فهو الرفيق المثالي لمراقبة الصحة في المنزل."
+      },
+      "short_description": {
+        "en": "Accurate automatic arm blood pressure monitor for home use.",
+        "ar": "جهاز قياس ضغط دم أوتوماتيكي دقيق للاستخدام المنزلي."
+      },
+      "usage": {
+        "en": "Wrap the cuff around your upper arm, sit still, and press the start button to begin measurement.",
+        "ar": "لف الكفة حول الذراع العلوية، اجلس بثبات، واضغط على زر التشغيل لبدء القياس."
+      },
+      "ingredients": {
+        "en": [],
+        "ar": []
+      },
+      "price": 890,
+      "old_price": 1150,
+      "discount_percentage": 23,
+      "currency": "EGP",
+      "in_stock": true,
+      "stock": 60,
+      "is_offer": true,
+      "is_featured": true,
+      "rating": 4.5,
+      "reviews_count": 189,
+      "views": 4102,
+      "sales": 340,
+      "expiry_date": "2030-01-01",
+      "manufacture_date": "2025-01-01",
+      "country": {
+        "en": "Germany",
+        "ar": "ألمانيا"
+      },
+      "requires_prescription": false,
+      "tags": [
+        "blood pressure",
+        "medical device",
+        "home monitoring",
+        "digital"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=600",
+      "images": [
+        "https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=800",
+        "https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=800",
+        "https://images.unsplash.com/photo-1584362917165-526a968579e8?w=800",
+        "https://images.unsplash.com/photo-1583912267550-d6c2ac3196c0?w=800"
+      ],
+      "sizes": [
+        "Standard Cuff (22-42cm)"
+      ],
+      "benefits": {
+        "en": [
+          "Clinically validated accuracy",
+          "Irregular heartbeat detection",
+          "Stores up to 90 readings for two users",
+          "Easy one-button operation"
+        ],
+        "ar": [
+          "دقة معتمدة سريريًا",
+          "كشف ضربات القلب غير المنتظمة",
+          "يخزن حتى 90 قراءة لمستخدمين اثنين",
+          "تشغيل سهل بزر واحد"
+        ]
+      },
+      "warnings": {
+        "en": [
+          "Not a substitute for professional medical diagnosis",
+          "Do not use while charging",
+          "Keep away from moisture"
+        ],
+        "ar": [
+          "لا يغني عن التشخيص الطبي المتخصص",
+          "لا تستخدمه أثناء الشحن",
+          "يحفظ بعيدًا عن الرطوبة"
+        ]
+      },
+      "storage": {
+        "en": "Store in the provided carry case at room temperature.",
+        "ar": "يحفظ في الحقيبة المرفقة في درجة حرارة الغرفة."
+      },
+      "directions": {
+        "en": "Take measurements at the same time each day for consistent tracking.",
+        "ar": "قم بأخذ القياسات في نفس الوقت يوميًا للحصول على متابعة دقيقة."
+      },
+      "specifications": {
+        "Brand": {
+          "en": "MediTech",
+          "ar": "ميديتك"
+        },
+        "Made In": {
+          "en": "Germany",
+          "ar": "ألمانيا"
+        },
+        "Weight": {
+          "en": "350g",
+          "ar": "350 جم"
+        },
+        "Package": {
+          "en": "Box with carry case",
+          "ar": "علبة مع حقيبة حمل"
+        },
+        "Form": {
+          "en": "Electronic Device",
+          "ar": "جهاز إلكتروني"
+        }
+      },
+      "related_products": [
+        7,
+        9,
+        5
+      ],
+      "seo": {
+        "title": {
+          "en": "Digital Blood Pressure Monitor | Best Price in Egypt - Pharmacy Online",
+          "ar": "جهاز قياس ضغط الدم الرقمي | أفضل سعر في مصر - صيدلية أونلاين"
+        },
+        "description": {
+          "en": "Buy Digital Blood Pressure Monitor online at the best price in Egypt. Fast delivery, original Medical Devices products guaranteed.",
+          "ar": "اشتري جهاز قياس ضغط الدم الرقمي أونلاين بأفضل سعر في مصر. توصيل سريع، منتجات أجهزة طبية أصلية 100%."
+        },
+        "keywords": {
+          "en": [
+            "Digital Blood Pressure Monitor",
+            "Medical Devices",
+            "pharmacy",
+            "Egypt",
+            "online pharmacy"
+          ],
+          "ar": [
+            "جهاز قياس ضغط الدم الرقمي",
+            "أجهزة طبية",
+            "صيدلية",
+            "مصر",
+            "صيدلية اونلاين"
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "slug": "paracetamol-500mg-tablets",
+      "sku": "MED-PCM-500",
+      "barcode": "6221031045678",
+      "name": {
+        "en": "Paracetamol 500mg Tablets",
+        "ar": "أقراص باراسيتامول 500 مجم"
+      },
+      "brand": {
+        "en": "PharmaCare",
+        "ar": "فارماكير"
+      },
+      "category": {
+        "en": "Medicine",
+        "ar": "أدوية"
+      },
+      "sub_category": {
+        "en": "Pain Relief",
+        "ar": "مسكنات الألم"
+      },
+      "description": {
+        "en": "Paracetamol 500mg Tablets provide fast and effective relief from mild to moderate pain including headaches, muscle aches, toothaches, and fever. A trusted household medicine suitable for adults and children over 12 years old.",
+        "ar": "أقراص باراسيتامول 500 مجم توفر تسكينًا سريعًا وفعالًا للألم الخفيف إلى المتوسط بما في ذلك الصداع، آلام العضلات، آلام الأسنان، والحمى. دواء منزلي موثوق مناسب للبالغين والأطفال فوق 12 عامًا."
+      },
+      "short_description": {
+        "en": "Fast-acting pain and fever relief tablets.",
+        "ar": "أقراص سريعة المفعول لتسكين الألم وخفض الحرارة."
+      },
+      "usage": {
+        "en": "Take 1-2 tablets every 4-6 hours as needed. Do not exceed 8 tablets in 24 hours.",
+        "ar": "يؤخذ قرص إلى قرصين كل 4-6 ساعات عند الحاجة. لا تتجاوز 8 أقراص خلال 24 ساعة."
+      },
+      "ingredients": {
+        "en": [
+          "Paracetamol 500mg",
+          "Starch",
+          "Povidone",
+          "Magnesium Stearate"
+        ],
+        "ar": [
+          "باراسيتامول 500 مجم",
+          "نشا",
+          "بوفيدون",
+          "ستيرات المغنيسيوم"
+        ]
+      },
+      "price": 15,
+      "old_price": null,
+      "discount_percentage": 0,
+      "currency": "EGP",
+      "in_stock": true,
+      "stock": 500,
+      "is_offer": false,
+      "is_featured": false,
+      "rating": 4.7,
+      "reviews_count": 890,
+      "views": 9210,
+      "sales": 4300,
+      "expiry_date": "2028-06-01",
+      "manufacture_date": "2025-06-01",
+      "country": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "requires_prescription": false,
+      "tags": [
+        "painkiller",
+        "fever",
+        "headache",
+        "paracetamol"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1550572017-edd951b55104?w=600",
+      "images": [
+        "https://images.unsplash.com/photo-1550572017-edd951b55104?w=800",
+        "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800",
+        "https://images.unsplash.com/photo-1471864190281-a93a3070b6de?w=800",
+        "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=800"
+      ],
+      "sizes": [
+        "20 Tablets Strip",
+        "100 Tablets Box"
+      ],
+      "benefits": {
+        "en": [
+          "Rapid pain relief",
+          "Reduces fever effectively",
+          "Gentle on the stomach",
+          "Non-drowsy formula"
+        ],
+        "ar": [
+          "تسكين سريع للألم",
+          "يخفض الحرارة بفعالية",
+          "لطيف على المعدة",
+          "تركيبة لا تسبب النعاس"
+        ]
+      },
+      "warnings": {
+        "en": [
+          "Do not exceed the recommended dose",
+          "Avoid alcohol consumption while taking this medicine",
+          "Consult a doctor if symptoms persist beyond 3 days"
+        ],
+        "ar": [
+          "لا تتجاوز الجرعة الموصى بها",
+          "تجنب تناول الكحول أثناء تناول هذا الدواء",
+          "استشر الطبيب إذا استمرت الأعراض أكثر من 3 أيام"
+        ]
+      },
+      "storage": {
+        "en": "Store below 25°C in a dry place, protected from light.",
+        "ar": "يحفظ في درجة حرارة أقل من 25 درجة مئوية في مكان جاف، بعيدًا عن الضوء."
+      },
+      "directions": {
+        "en": "Swallow tablets whole with a glass of water, preferably after meals.",
+        "ar": "تبلع الأقراص كاملة مع كوب من الماء، ويفضل بعد الوجبات."
+      },
+      "specifications": {
+        "Brand": {
+          "en": "PharmaCare",
+          "ar": "فارماكير"
+        },
+        "Made In": {
+          "en": "Egypt",
+          "ar": "مصر"
+        },
+        "Weight": {
+          "en": "500mg per tablet",
+          "ar": "500 مجم لكل قرص"
+        },
+        "Package": {
+          "en": "Strip of 20 tablets",
+          "ar": "شريط يحتوي على 20 قرص"
+        },
+        "Form": {
+          "en": "Tablet",
+          "ar": "قرص"
+        }
+      },
+      "related_products": [
+        1,
+        8,
+        10
+      ],
+      "seo": {
+        "title": {
+          "en": "Paracetamol 500mg Tablets | Best Price in Egypt - Pharmacy Online",
+          "ar": "أقراص باراسيتامول 500 مجم | أفضل سعر في مصر - صيدلية أونلاين"
+        },
+        "description": {
+          "en": "Buy Paracetamol 500mg Tablets online at the best price in Egypt. Fast delivery, original Medicine products guaranteed.",
+          "ar": "اشتري أقراص باراسيتامول 500 مجم أونلاين بأفضل سعر في مصر. توصيل سريع، منتجات أدوية أصلية 100%."
+        },
+        "keywords": {
+          "en": [
+            "Paracetamol 500mg Tablets",
+            "Medicine",
+            "pharmacy",
+            "Egypt",
+            "online pharmacy"
+          ],
+          "ar": [
+            "أقراص باراسيتامول 500 مجم",
+            "أدوية",
+            "صيدلية",
+            "مصر",
+            "صيدلية اونلاين"
+          ]
+        }
+      }
+    },
+    {
+      "id": 5,
+      "slug": "hyaluronic-acid-face-serum",
+      "sku": "SKN-HYA-030",
+      "barcode": "6221031056789",
+      "name": {
+        "en": "Hyaluronic Acid Face Serum",
+        "ar": "سيروم حمض الهيالورونيك للوجه"
+      },
+      "brand": {
+        "en": "DermaGlow",
+        "ar": "ديرماجلو"
+      },
+      "category": {
+        "en": "Skin Care",
+        "ar": "العناية بالبشرة"
+      },
+      "sub_category": {
+        "en": "Serums",
+        "ar": "السيرومات"
+      },
+      "description": {
+        "en": "This Hyaluronic Acid Face Serum delivers intense hydration deep into the skin, plumping fine lines and restoring a youthful glow. Lightweight, fast-absorbing, and suitable for all skin types including sensitive skin.",
+        "ar": "سيروم حمض الهيالورونيك للوجه يمنح ترطيبًا مكثفًا يصل إلى أعماق البشرة، مما يملأ الخطوط الدقيقة ويستعيد النضارة الشبابية. خفيف الوزن، سريع الامتصاص، ومناسب لجميع أنواع البشرة بما فيها البشرة الحساسة."
+      },
+      "short_description": {
+        "en": "Intense hydrating serum for plump, glowing skin.",
+        "ar": "سيروم مرطب مكثف لبشرة ممتلئة ومشرقة."
+      },
+      "usage": {
+        "en": "Apply 3-4 drops to clean face and neck morning and night before moisturizer.",
+        "ar": "يوضع 3-4 قطرات على الوجه والرقبة النظيفين صباحًا ومساءً قبل المرطب."
+      },
+      "ingredients": {
+        "en": [
+          "Hyaluronic Acid",
+          "Vitamin B5",
+          "Aloe Vera Extract",
+          "Glycerin",
+          "Purified Water"
+        ],
+        "ar": [
+          "حمض الهيالورونيك",
+          "فيتامين ب5",
+          "مستخلص الألوفيرا",
+          "جليسرين",
+          "ماء منقى"
+        ]
+      },
+      "price": 340,
+      "old_price": 420,
+      "discount_percentage": 19,
+      "currency": "EGP",
+      "in_stock": true,
+      "stock": 130,
+      "is_offer": true,
+      "is_featured": true,
+      "rating": 4.9,
+      "reviews_count": 621,
+      "views": 8340,
+      "sales": 1520,
+      "expiry_date": "2027-11-20",
+      "manufacture_date": "2025-11-20",
+      "country": {
+        "en": "South Korea",
+        "ar": "كوريا الجنوبية"
+      },
+      "requires_prescription": false,
+      "tags": [
+        "skincare",
+        "hyaluronic acid",
+        "hydration",
+        "anti-aging"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600",
+      "images": [
+        "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800",
+        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800",
+        "https://images.unsplash.com/photo-1570194065650-d99fb4bedf0a?w=800",
+        "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=800"
+      ],
+      "sizes": [
+        "30 ml",
+        "50 ml"
+      ],
+      "benefits": {
+        "en": [
+          "Deep hydration for up to 24 hours",
+          "Reduces appearance of fine lines",
+          "Improves skin elasticity",
+          "Non-comedogenic and fragrance-free"
+        ],
+        "ar": [
+          "ترطيب عميق يدوم حتى 24 ساعة",
+          "يقلل من ظهور الخطوط الدقيقة",
+          "يحسن مرونة البشرة",
+          "لا يسبب انسداد المسام وخالٍ من العطور"
+        ]
+      },
+      "warnings": {
+        "en": [
+          "For external use only",
+          "Avoid direct contact with eyes",
+          "Perform a patch test before first use"
+        ],
+        "ar": [
+          "للاستخدام الخارجي فقط",
+          "تجنب ملامسة العينين مباشرة",
+          "قم باختبار حساسية قبل الاستخدام الأول"
+        ]
+      },
+      "storage": {
+        "en": "Store in a cool, dry place away from direct sunlight.",
+        "ar": "يحفظ في مكان بارد وجاف بعيدًا عن أشعة الشمس المباشرة."
+      },
+      "directions": {
+        "en": "Follow with sunscreen during daytime use for best results.",
+        "ar": "استخدم واقي الشمس بعده أثناء النهار للحصول على أفضل النتائج."
+      },
+      "specifications": {
+        "Brand": {
+          "en": "DermaGlow",
+          "ar": "ديرماجلو"
+        },
+        "Made In": {
+          "en": "South Korea",
+          "ar": "كوريا الجنوبية"
+        },
+        "Weight": {
+          "en": "30ml",
+          "ar": "30 مل"
+        },
+        "Package": {
+          "en": "Glass Dropper Bottle",
+          "ar": "زجاجة قطارة زجاجية"
+        },
+        "Form": {
+          "en": "Serum",
+          "ar": "سيروم"
+        }
+      },
+      "related_products": [
+        9,
+        6,
+        2
+      ],
+      "seo": {
+        "title": {
+          "en": "Hyaluronic Acid Face Serum | Best Price in Egypt - Pharmacy Online",
+          "ar": "سيروم حمض الهيالورونيك للوجه | أفضل سعر في مصر - صيدلية أونلاين"
+        },
+        "description": {
+          "en": "Buy Hyaluronic Acid Face Serum online at the best price in Egypt. Fast delivery, original Skin Care products guaranteed.",
+          "ar": "اشتري سيروم حمض الهيالورونيك للوجه أونلاين بأفضل سعر في مصر. توصيل سريع، منتجات العناية بالبشرة أصلية 100%."
+        },
+        "keywords": {
+          "en": [
+            "Hyaluronic Acid Face Serum",
+            "Skin Care",
+            "pharmacy",
+            "Egypt",
+            "online pharmacy"
+          ],
+          "ar": [
+            "سيروم حمض الهيالورونيك للوجه",
+            "العناية بالبشرة",
+            "صيدلية",
+            "مصر",
+            "صيدلية اونلاين"
+          ]
+        }
+      }
+    },
+    {
+      "id": 6,
+      "slug": "anti-hair-fall-shampoo",
+      "sku": "HR-AHF-400",
+      "barcode": "6221031067890",
+      "name": {
+        "en": "Anti-Hair Fall Shampoo",
+        "ar": "شامبو مضاد لتساقط الشعر"
+      },
+      "brand": {
+        "en": "HairPlus",
+        "ar": "هير بلس"
+      },
+      "category": {
+        "en": "Hair Care",
+        "ar": "العناية بالشعر"
+      },
+      "sub_category": {
+        "en": "Shampoo",
+        "ar": "شامبو"
+      },
+      "description": {
+        "en": "Anti-Hair Fall Shampoo is formulated with Biotin, Caffeine, and Keratin proteins to strengthen hair roots, reduce breakage, and stimulate healthy hair growth. Suitable for daily use on all hair types.",
+        "ar": "شامبو مضاد لتساقط الشعر مصنّع بالبيوتين والكافيين وبروتينات الكيراتين لتقوية جذور الشعر، وتقليل التقصف، وتحفيز نمو شعر صحي. مناسب للاستخدام اليومي لجميع أنواع الشعر."
+      },
+      "short_description": {
+        "en": "Strengthening shampoo that reduces hair fall and breakage.",
+        "ar": "شامبو مقوٍ يقلل من تساقط الشعر والتقصف."
+      },
+      "usage": {
+        "en": "Apply to wet hair, massage into scalp for 2 minutes, then rinse thoroughly. Use daily.",
+        "ar": "يوضع على الشعر المبلل، ويدلك فروة الرأس لمدة دقيقتين، ثم يشطف جيدًا. يستخدم يوميًا."
+      },
+      "ingredients": {
+        "en": [
+          "Biotin",
+          "Caffeine",
+          "Keratin Protein",
+          "Panthenol",
+          "Sodium Laureth Sulfate"
+        ],
+        "ar": [
+          "بيوتين",
+          "كافيين",
+          "بروتين الكيراتين",
+          "بانثينول",
+          "لوريث سلفات الصوديوم"
+        ]
+      },
+      "price": 180,
+      "old_price": 240,
+      "discount_percentage": 25,
+      "currency": "EGP",
+      "in_stock": true,
+      "stock": 210,
+      "is_offer": true,
+      "is_featured": false,
+      "rating": 4.4,
+      "reviews_count": 275,
+      "views": 3980,
+      "sales": 870,
+      "expiry_date": "2027-09-10",
+      "manufacture_date": "2025-09-10",
+      "country": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "requires_prescription": false,
+      "tags": [
+        "hair care",
+        "shampoo",
+        "hair fall",
+        "biotin"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=600",
+      "images": [
+        "https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?w=800",
+        "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=800",
+        "https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=800",
+        "https://images.unsplash.com/photo-1585232004423-40ba869fa88a?w=800"
+      ],
+      "sizes": [
+        "200 ml",
+        "400 ml"
+      ],
+      "benefits": {
+        "en": [
+          "Reduces hair fall by up to 90%",
+          "Strengthens hair from root to tip",
+          "Adds volume and shine",
+          "Sulfate formula gentle on scalp"
+        ],
+        "ar": [
+          "يقلل تساقط الشعر بنسبة تصل إلى 90%",
+          "يقوي الشعر من الجذور حتى الأطراف",
+          "يمنح الشعر كثافة ولمعانًا",
+          "تركيبة لطيفة على فروة الرأس"
+        ]
+      },
+      "warnings": {
+        "en": [
+          "Avoid contact with eyes",
+          "Discontinue use if scalp irritation occurs",
+          "For external use only"
+        ],
+        "ar": [
+          "تجنب ملامسة العينين",
+          "أوقف الاستخدام في حالة تهيج فروة الرأس",
+          "للاستخدام الخارجي فقط"
+        ]
+      },
+      "storage": {
+        "en": "Store at room temperature away from direct sunlight.",
+        "ar": "يحفظ في درجة حرارة الغرفة بعيدًا عن أشعة الشمس المباشرة."
+      },
+      "directions": {
+        "en": "For best results, follow with the matching Anti-Hair Fall Conditioner.",
+        "ar": "للحصول على أفضل النتائج، استخدم البلسم المضاد للتساقط المكمل له."
+      },
+      "specifications": {
+        "Brand": {
+          "en": "HairPlus",
+          "ar": "هير بلس"
+        },
+        "Made In": {
+          "en": "Egypt",
+          "ar": "مصر"
+        },
+        "Weight": {
+          "en": "400ml",
+          "ar": "400 مل"
+        },
+        "Package": {
+          "en": "Plastic Bottle",
+          "ar": "زجاجة بلاستيكية"
+        },
+        "Form": {
+          "en": "Shampoo",
+          "ar": "شامبو"
+        }
+      },
+      "related_products": [
+        5,
+        9,
+        1
+      ],
+      "seo": {
+        "title": {
+          "en": "Anti-Hair Fall Shampoo | Best Price in Egypt - Pharmacy Online",
+          "ar": "شامبو مضاد لتساقط الشعر | أفضل سعر في مصر - صيدلية أونلاين"
+        },
+        "description": {
+          "en": "Buy Anti-Hair Fall Shampoo online at the best price in Egypt. Fast delivery, original Hair Care products guaranteed.",
+          "ar": "اشتري شامبو مضاد لتساقط الشعر أونلاين بأفضل سعر في مصر. توصيل سريع، منتجات العناية بالشعر أصلية 100%."
+        },
+        "keywords": {
+          "en": [
+            "Anti-Hair Fall Shampoo",
+            "Hair Care",
+            "pharmacy",
+            "Egypt",
+            "online pharmacy"
+          ],
+          "ar": [
+            "شامبو مضاد لتساقط الشعر",
+            "العناية بالشعر",
+            "صيدلية",
+            "مصر",
+            "صيدلية اونلاين"
+          ]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "slug": "complete-first-aid-kit",
+      "sku": "FA-KIT-01",
+      "barcode": "6221031078901",
+      "name": {
+        "en": "Complete First Aid Kit",
+        "ar": "شنطة إسعافات أولية متكاملة"
+      },
+      "brand": {
+        "en": "SafeGuard",
+        "ar": "سيف جارد"
+      },
+      "category": {
+        "en": "First Aid",
+        "ar": "إسعافات أولية"
+      },
+      "sub_category": {
+        "en": "First Aid Kits",
+        "ar": "شنط الإسعافات"
+      },
+      "description": {
+        "en": "This Complete First Aid Kit contains over 100 essential items including bandages, antiseptic wipes, gauze pads, scissors, and a CPR mask, all organized in a durable, water-resistant case. Ideal for home, car, or travel emergencies.",
+        "ar": "تحتوي شنطة الإسعافات الأولية المتكاملة على أكثر من 100 عنصر أساسي بما في ذلك الضمادات، مناديل مطهرة، شاش، مقص، وقناع للإنعاش القلبي، جميعها منظمة في حقيبة متينة ومقاومة للماء. مثالية للطوارئ المنزلية أو في السيارة أو السفر."
+      },
+      "short_description": {
+        "en": "100+ piece emergency first aid kit for home and travel.",
+        "ar": "شنطة إسعافات أولية للطوارئ تحتوي على أكثر من 100 قطعة للمنزل والسفر."
+      },
+      "usage": {
+        "en": "Keep in an easily accessible location. Check expiration dates on contents every 6 months.",
+        "ar": "احتفظ بها في مكان يسهل الوصول إليه. تحقق من تواريخ انتهاء الصلاحية للمحتويات كل 6 أشهر."
+      },
+      "ingredients": {
+        "en": [],
+        "ar": []
+      },
+      "price": 250,
+      "old_price": 320,
+      "discount_percentage": 22,
+      "currency": "EGP",
+      "in_stock": true,
+      "stock": 95,
+      "is_offer": true,
+      "is_featured": false,
+      "rating": 4.7,
+      "reviews_count": 143,
+      "views": 2870,
+      "sales": 410,
+      "expiry_date": "2028-01-01",
+      "manufacture_date": "2025-01-01",
+      "country": {
+        "en": "China",
+        "ar": "الصين"
+      },
+      "requires_prescription": false,
+      "tags": [
+        "first aid",
+        "emergency",
+        "safety",
+        "home care"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=600",
+      "images": [
+        "https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=800",
+        "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=800",
+        "https://images.unsplash.com/photo-1583324113626-70df0f4deaab?w=800",
+        "https://images.unsplash.com/photo-1587854680352-936b22b91030?w=800"
+      ],
+      "sizes": [
+        "100-Piece Kit",
+        "150-Piece Kit"
+      ],
+      "benefits": {
+        "en": [
+          "Comprehensive coverage for minor injuries",
+          "Compact and portable water-resistant case",
+          "Organized compartments for quick access",
+          "Includes CPR face shield"
+        ],
+        "ar": [
+          "تغطية شاملة للإصابات البسيطة",
+          "حقيبة مدمجة ومقاومة للماء سهلة الحمل",
+          "أقسام منظمة للوصول السريع",
+          "تشمل قناع إنعاش قلبي"
+        ]
+      },
+      "warnings": {
+        "en": [
+          "Not a substitute for professional emergency care",
+          "Replace used items promptly",
+          "Check contents periodically for expired items"
+        ],
+        "ar": [
+          "لا تغني عن الرعاية الطبية الطارئة المتخصصة",
+          "استبدل العناصر المستخدمة فورًا",
+          "تحقق من المحتويات دوريًا للتأكد من عدم انتهاء صلاحيتها"
+        ]
+      },
+      "storage": {
+        "en": "Store in a cool, dry, easily accessible place.",
+        "ar": "يحفظ في مكان بارد وجاف يسهل الوصول إليه."
+      },
+      "directions": {
+        "en": "Familiarize all household members with the kit's location and contents.",
+        "ar": "تأكد من معرفة جميع أفراد الأسرة بمكان الشنطة ومحتوياتها."
+      },
+      "specifications": {
+        "Brand": {
+          "en": "SafeGuard",
+          "ar": "سيف جارد"
+        },
+        "Made In": {
+          "en": "China",
+          "ar": "الصين"
+        },
+        "Weight": {
+          "en": "1.2 kg",
+          "ar": "1.2 كجم"
+        },
+        "Package": {
+          "en": "Water-resistant Case",
+          "ar": "حقيبة مقاومة للماء"
+        },
+        "Form": {
+          "en": "Kit",
+          "ar": "طقم"
+        }
+      },
+      "related_products": [
+        3,
+        9,
+        10
+      ],
+      "seo": {
+        "title": {
+          "en": "Complete First Aid Kit | Best Price in Egypt - Pharmacy Online",
+          "ar": "شنطة إسعافات أولية متكاملة | أفضل سعر في مصر - صيدلية أونلاين"
+        },
+        "description": {
+          "en": "Buy Complete First Aid Kit online at the best price in Egypt. Fast delivery, original First Aid products guaranteed.",
+          "ar": "اشتري شنطة إسعافات أولية متكاملة أونلاين بأفضل سعر في مصر. توصيل سريع، منتجات إسعافات أولية أصلية 100%."
+        },
+        "keywords": {
+          "en": [
+            "Complete First Aid Kit",
+            "First Aid",
+            "pharmacy",
+            "Egypt",
+            "online pharmacy"
+          ],
+          "ar": [
+            "شنطة إسعافات أولية متكاملة",
+            "إسعافات أولية",
+            "صيدلية",
+            "مصر",
+            "صيدلية اونلاين"
+          ]
+        }
+      }
+    },
+    {
+      "id": 8,
+      "slug": "gentle-feminine-intimate-wash",
+      "sku": "WMN-FIW-250",
+      "barcode": "6221031089012",
+      "name": {
+        "en": "Gentle Feminine Intimate Wash",
+        "ar": "غسول لطيف للمنطقة الحساسة"
+      },
+      "brand": {
+        "en": "FemCare",
+        "ar": "فيم كير"
+      },
+      "category": {
+        "en": "Women's Care",
+        "ar": "العناية النسائية"
+      },
+      "sub_category": {
+        "en": "Intimate Hygiene",
+        "ar": "النظافة الحميمة"
+      },
+      "description": {
+        "en": "This Gentle Feminine Intimate Wash is pH-balanced to maintain the natural flora of the intimate area while providing daily freshness. Formulated with Lactic Acid and Chamomile extract, it cleanses gently without causing dryness or irritation.",
+        "ar": "غسول لطيف للمنطقة الحساسة متوازن الحموضة للحفاظ على البكتيريا الطبيعية للمنطقة الحميمة مع توفير نظافة وانتعاش يومي. مصنّع بحمض اللاكتيك ومستخلص البابونج، ينظف بلطف دون التسبب في الجفاف أو التهيج."
+      },
+      "short_description": {
+        "en": "pH-balanced daily intimate cleansing wash.",
+        "ar": "غسول يومي للمنطقة الحميمة متوازن الحموضة."
+      },
+      "usage": {
+        "en": "Use daily during shower, applying a small amount to the external intimate area and rinsing thoroughly.",
+        "ar": "يستخدم يوميًا أثناء الاستحمام، بوضع كمية صغيرة على المنطقة الحميمة الخارجية والشطف جيدًا."
+      },
+      "ingredients": {
+        "en": [
+          "Lactic Acid",
+          "Chamomile Extract",
+          "Aloe Vera",
+          "Glycerin",
+          "Mild Surfactants"
+        ],
+        "ar": [
+          "حمض اللاكتيك",
+          "مستخلص البابونج",
+          "الألوفيرا",
+          "جليسرين",
+          "مواد منظفة لطيفة"
+        ]
+      },
+      "price": 65,
+      "old_price": null,
+      "discount_percentage": 0,
+      "currency": "EGP",
+      "in_stock": true,
+      "stock": 300,
+      "is_offer": false,
+      "is_featured": false,
+      "rating": 4.6,
+      "reviews_count": 210,
+      "views": 2650,
+      "sales": 760,
+      "expiry_date": "2027-05-15",
+      "manufacture_date": "2025-05-15",
+      "country": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "requires_prescription": false,
+      "tags": [
+        "feminine care",
+        "intimate wash",
+        "ph balanced",
+        "women's health"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=600",
+      "images": [
+        "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=800",
+        "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=800",
+        "https://images.unsplash.com/photo-1583947581924-860bda6a26df?w=800",
+        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=800"
+      ],
+      "sizes": [
+        "150 ml",
+        "250 ml"
+      ],
+      "benefits": {
+        "en": [
+          "Maintains natural pH balance",
+          "Free from soap and parabens",
+          "Provides all-day freshness",
+          "Gynecologically tested"
+        ],
+        "ar": [
+          "يحافظ على التوازن الحمضي الطبيعي",
+          "خالٍ من الصابون والبارابين",
+          "يمنح انتعاشًا طوال اليوم",
+          "مختبر نسائيًا"
+        ]
+      },
+      "warnings": {
+        "en": [
+          "For external use only",
+          "Avoid internal use",
+          "Discontinue if irritation occurs"
+        ],
+        "ar": [
+          "للاستخدام الخارجي فقط",
+          "تجنب الاستخدام الداخلي",
+          "أوقف الاستخدام في حالة حدوث تهيج"
+        ]
+      },
+      "storage": {
+        "en": "Store in a cool, dry place away from sunlight.",
+        "ar": "يحفظ في مكان بارد وجاف بعيدًا عن أشعة الشمس."
+      },
+      "directions": {
+        "en": "Use once or twice daily for optimal freshness and hygiene.",
+        "ar": "يستخدم مرة أو مرتين يوميًا للحصول على أفضل نظافة وانتعاش."
+      },
+      "specifications": {
+        "Brand": {
+          "en": "FemCare",
+          "ar": "فيم كير"
+        },
+        "Made In": {
+          "en": "Egypt",
+          "ar": "مصر"
+        },
+        "Weight": {
+          "en": "250ml",
+          "ar": "250 مل"
+        },
+        "Package": {
+          "en": "Pump Bottle",
+          "ar": "زجاجة بمضخة"
+        },
+        "Form": {
+          "en": "Liquid Wash",
+          "ar": "غسول سائل"
+        }
+      },
+      "related_products": [
+        2,
+        4,
+        10
+      ],
+      "seo": {
+        "title": {
+          "en": "Gentle Feminine Intimate Wash | Best Price in Egypt - Pharmacy Online",
+          "ar": "غسول لطيف للمنطقة الحساسة | أفضل سعر في مصر - صيدلية أونلاين"
+        },
+        "description": {
+          "en": "Buy Gentle Feminine Intimate Wash online at the best price in Egypt. Fast delivery, original Women's Care products guaranteed.",
+          "ar": "اشتري غسول لطيف للمنطقة الحساسة أونلاين بأفضل سعر في مصر. توصيل سريع، منتجات العناية النسائية أصلية 100%."
+        },
+        "keywords": {
+          "en": [
+            "Gentle Feminine Intimate Wash",
+            "Women's Care",
+            "pharmacy",
+            "Egypt",
+            "online pharmacy"
+          ],
+          "ar": [
+            "غسول لطيف للمنطقة الحساسة",
+            "العناية النسائية",
+            "صيدلية",
+            "مصر",
+            "صيدلية اونلاين"
+          ]
+        }
+      }
+    },
+    {
+      "id": 9,
+      "slug": "omega-3-fish-oil-1000mg",
+      "sku": "SUP-OMG-1000",
+      "barcode": "6221031090123",
+      "name": {
+        "en": "Omega-3 Fish Oil 1000mg",
+        "ar": "أوميجا 3 زيت السمك 1000 مجم"
+      },
+      "brand": {
+        "en": "NutraLife",
+        "ar": "نيوتراليف"
+      },
+      "category": {
+        "en": "Supplements",
+        "ar": "مكملات غذائية"
+      },
+      "sub_category": {
+        "en": "Fish Oil",
+        "ar": "زيت السمك"
+      },
+      "description": {
+        "en": "Omega-3 Fish Oil 1000mg softgels support cardiovascular health, brain function, and joint mobility. Sourced from deep-sea fish and purified through molecular distillation to ensure the highest quality and minimal fishy aftertaste.",
+        "ar": "كبسولات أوميجا 3 زيت السمك 1000 مجم تدعم صحة القلب والأوعية الدموية، ووظائف المخ، وحركة المفاصل. مستخلص من أسماك المياه العميقة ومنقى بالتقطير الجزيئي لضمان أعلى جودة وأقل طعم للسمك."
+      },
+      "short_description": {
+        "en": "Premium fish oil softgels for heart and brain health.",
+        "ar": "كبسولات زيت سمك ممتازة لصحة القلب والمخ."
+      },
+      "usage": {
+        "en": "Take one softgel daily with a meal, or as directed by your healthcare provider.",
+        "ar": "تؤخذ كبسولة واحدة يوميًا مع الطعام، أو حسب توجيهات الطبيب."
+      },
+      "ingredients": {
+        "en": [
+          "Fish Oil Concentrate",
+          "EPA 180mg",
+          "DHA 120mg",
+          "Gelatin Capsule",
+          "Vitamin E (Preservative)"
+        ],
+        "ar": [
+          "مركز زيت السمك",
+          "EPA 180 مجم",
+          "DHA 120 مجم",
+          "كبسولة جيلاتين",
+          "فيتامين هـ (مادة حافظة)"
+        ]
+      },
+      "price": 210,
+      "old_price": 280,
+      "discount_percentage": 25,
+      "currency": "EGP",
+      "in_stock": true,
+      "stock": 165,
+      "is_offer": true,
+      "is_featured": true,
+      "rating": 4.8,
+      "reviews_count": 398,
+      "views": 6120,
+      "sales": 1650,
+      "expiry_date": "2028-02-01",
+      "manufacture_date": "2025-02-01",
+      "country": {
+        "en": "Norway",
+        "ar": "النرويج"
+      },
+      "requires_prescription": false,
+      "tags": [
+        "omega 3",
+        "fish oil",
+        "heart health",
+        "supplement"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1584362917165-526a968579e8?w=600",
+      "images": [
+        "https://images.unsplash.com/photo-1584362917165-526a968579e8?w=800",
+        "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=800",
+        "https://images.unsplash.com/photo-1550572017-edd951b55104?w=800",
+        "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=800"
+      ],
+      "sizes": [
+        "30 Softgels",
+        "60 Softgels",
+        "90 Softgels"
+      ],
+      "benefits": {
+        "en": [
+          "Supports healthy heart function",
+          "Promotes brain and cognitive health",
+          "Reduces joint stiffness",
+          "Molecularly distilled for purity"
+        ],
+        "ar": [
+          "يدعم وظائف القلب الصحية",
+          "يعزز صحة المخ والإدراك",
+          "يقلل من تيبس المفاصل",
+          "منقى جزيئيًا لضمان النقاء"
+        ]
+      },
+      "warnings": {
+        "en": [
+          "Consult a doctor if taking blood thinners",
+          "Not suitable for those with fish or shellfish allergies",
+          "Keep out of reach of children"
+        ],
+        "ar": [
+          "استشر الطبيب في حالة تناول مميعات الدم",
+          "غير مناسب للمصابين بحساسية السمك أو المحار",
+          "يحفظ بعيدًا عن متناول الأطفال"
+        ]
+      },
+      "storage": {
+        "en": "Store in a cool, dry place. Refrigeration may extend freshness.",
+        "ar": "يحفظ في مكان بارد وجاف. التبريد قد يطيل مدة الصلاحية."
+      },
+      "directions": {
+        "en": "Swallow whole with water; do not chew the softgel.",
+        "ar": "تبلع كاملة مع الماء؛ لا تمضغ الكبسولة."
+      },
+      "specifications": {
+        "Brand": {
+          "en": "NutraLife",
+          "ar": "نيوتراليف"
+        },
+        "Made In": {
+          "en": "Norway",
+          "ar": "النرويج"
+        },
+        "Weight": {
+          "en": "1000mg per softgel",
+          "ar": "1000 مجم لكل كبسولة"
+        },
+        "Package": {
+          "en": "Bottle of 60 Softgels",
+          "ar": "عبوة تحتوي على 60 كبسولة"
+        },
+        "Form": {
+          "en": "Softgel Capsule",
+          "ar": "كبسولة جيلاتينية"
+        }
+      },
+      "related_products": [
+        1,
+        5,
+        6
+      ],
+      "seo": {
+        "title": {
+          "en": "Omega-3 Fish Oil 1000mg | Best Price in Egypt - Pharmacy Online",
+          "ar": "أوميجا 3 زيت السمك 1000 مجم | أفضل سعر في مصر - صيدلية أونلاين"
+        },
+        "description": {
+          "en": "Buy Omega-3 Fish Oil 1000mg online at the best price in Egypt. Fast delivery, original Supplements products guaranteed.",
+          "ar": "اشتري أوميجا 3 زيت السمك 1000 مجم أونلاين بأفضل سعر في مصر. توصيل سريع، منتجات مكملات غذائية أصلية 100%."
+        },
+        "keywords": {
+          "en": [
+            "Omega-3 Fish Oil 1000mg",
+            "Supplements",
+            "pharmacy",
+            "Egypt",
+            "online pharmacy"
+          ],
+          "ar": [
+            "أوميجا 3 زيت السمك 1000 مجم",
+            "مكملات غذائية",
+            "صيدلية",
+            "مصر",
+            "صيدلية اونلاين"
+          ]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "slug": "sonic-electric-toothbrush",
+      "sku": "PC-ETB-500",
+      "barcode": "6221031101234",
+      "name": {
+        "en": "Sonic Electric Toothbrush",
+        "ar": "فرشاة أسنان كهربائية صوتية"
+      },
+      "brand": {
+        "en": "OraClean",
+        "ar": "أوراكلين"
+      },
+      "category": {
+        "en": "Personal Care",
+        "ar": "العناية الشخصية"
+      },
+      "sub_category": {
+        "en": "Oral Care",
+        "ar": "العناية بالفم"
+      },
+      "description": {
+        "en": "The OraClean Sonic Electric Toothbrush delivers up to 40,000 sonic vibrations per minute for a deep, gentle clean. It features 3 cleaning modes, a built-in 2-minute timer, and a long-lasting rechargeable battery for up to 30 days of use.",
+        "ar": "فرشاة الأسنان الكهربائية الصوتية من أوراكلين توفر حتى 40,000 اهتزازة صوتية في الدقيقة لتنظيف عميق ولطيف. تتميز بـ 3 أوضاع تنظيف، مؤقت مدمج لمدة دقيقتين، وبطارية قابلة لإعادة الشحن تدوم حتى 30 يومًا من الاستخدام."
+      },
+      "short_description": {
+        "en": "Rechargeable sonic toothbrush with 3 cleaning modes.",
+        "ar": "فرشاة أسنان صوتية قابلة لإعادة الشحن بـ 3 أوضاع تنظيف."
+      },
+      "usage": {
+        "en": "Brush teeth twice daily for 2 minutes using gentle circular motions.",
+        "ar": "نظف أسنانك مرتين يوميًا لمدة دقيقتين باستخدام حركات دائرية لطيفة."
+      },
+      "ingredients": {
+        "en": [],
+        "ar": []
+      },
+      "price": 420,
+      "old_price": 550,
+      "discount_percentage": 24,
+      "currency": "EGP",
+      "in_stock": true,
+      "stock": 88,
+      "is_offer": true,
+      "is_featured": true,
+      "rating": 4.5,
+      "reviews_count": 267,
+      "views": 4560,
+      "sales": 690,
+      "expiry_date": "2031-01-01",
+      "manufacture_date": "2025-01-01",
+      "country": {
+        "en": "China",
+        "ar": "الصين"
+      },
+      "requires_prescription": false,
+      "tags": [
+        "oral care",
+        "electric toothbrush",
+        "personal care",
+        "dental hygiene"
+      ],
+      "thumbnail": "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=600",
+      "images": [
+        "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=800",
+        "https://images.unsplash.com/photo-1559591935-c6c92c6d5f30?w=800",
+        "https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800",
+        "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=800"
+      ],
+      "sizes": [
+        "Standard"
+      ],
+      "colors": [
+        {
+          "name": {
+            "en": "Midnight Black",
+            "ar": "أسود ليلي"
+          },
+          "hex": "#1C1C1C"
+        },
+        {
+          "name": {
+            "en": "Pearl White",
+            "ar": "أبيض لؤلؤي"
+          },
+          "hex": "#F5F5F0"
+        },
+        {
+          "name": {
+            "en": "Rose Pink",
+            "ar": "وردي فاتح"
+          },
+          "hex": "#E8B4B8"
+        }
+      ],
+      "benefits": {
+        "en": [
+          "Removes up to 10x more plaque than manual brushing",
+          "Gentle on gums with pressure sensor",
+          "Long battery life up to 30 days",
+          "Waterproof design for shower use"
+        ],
+        "ar": [
+          "يزيل البلاك بمعدل 10 أضعاف أكثر من الفرشاة اليدوية",
+          "لطيف على اللثة بفضل مستشعر الضغط",
+          "عمر بطارية طويل يصل إلى 30 يومًا",
+          "تصميم مقاوم للماء للاستخدام أثناء الاستحمام"
+        ]
+      },
+      "warnings": {
+        "en": [
+          "Replace brush head every 3 months",
+          "Do not use with damaged charging cable",
+          "Keep charging base away from water"
+        ],
+        "ar": [
+          "استبدل رأس الفرشاة كل 3 أشهر",
+          "لا تستخدمه مع كابل شحن تالف",
+          "احتفظ بقاعدة الشحن بعيدًا عن الماء"
+        ]
+      },
+      "storage": {
+        "en": "Store upright in a dry area away from direct water exposure.",
+        "ar": "يحفظ بشكل عمودي في مكان جاف بعيدًا عن التعرض المباشر للماء."
+      },
+      "directions": {
+        "en": "Charge fully before first use, approximately 24 hours for optimal battery life.",
+        "ar": "اشحن الفرشاة بالكامل قبل الاستخدام الأول، لمدة 24 ساعة تقريبًا للحصول على أفضل عمر للبطارية."
+      },
+      "specifications": {
+        "Brand": {
+          "en": "OraClean",
+          "ar": "أوراكلين"
+        },
+        "Made In": {
+          "en": "China",
+          "ar": "الصين"
+        },
+        "Weight": {
+          "en": "135g",
+          "ar": "135 جم"
+        },
+        "Package": {
+          "en": "Box with charging base and 2 brush heads",
+          "ar": "علبة مع قاعدة شحن ورأسين للفرشاة"
+        },
+        "Form": {
+          "en": "Electronic Device",
+          "ar": "جهاز إلكتروني"
+        }
+      },
+      "related_products": [
+        8,
+        4,
+        3
+      ],
+      "seo": {
+        "title": {
+          "en": "Sonic Electric Toothbrush | Best Price in Egypt - Pharmacy Online",
+          "ar": "فرشاة أسنان كهربائية صوتية | أفضل سعر في مصر - صيدلية أونلاين"
+        },
+        "description": {
+          "en": "Buy Sonic Electric Toothbrush online at the best price in Egypt. Fast delivery, original Personal Care products guaranteed.",
+          "ar": "اشتري فرشاة أسنان كهربائية صوتية أونلاين بأفضل سعر في مصر. توصيل سريع، منتجات العناية الشخصية أصلية 100%."
+        },
+        "keywords": {
+          "en": [
+            "Sonic Electric Toothbrush",
+            "Personal Care",
+            "pharmacy",
+            "Egypt",
+            "online pharmacy"
+          ],
+          "ar": [
+            "فرشاة أسنان كهربائية صوتية",
+            "العناية الشخصية",
+            "صيدلية",
+            "مصر",
+            "صيدلية اونلاين"
+          ]
+        }
+      }
+    }
+  ]
+}
