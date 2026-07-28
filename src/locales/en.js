@@ -302,6 +302,10 @@ const en = {
 
         profile:"Profile",
 
+        admins:"Admins",
+
+        addAdmin:"Add Admin",
+
         searchPlaceholder:"Search dashboard...",
 
         notifications:"Notifications",
@@ -322,10 +326,38 @@ const en = {
 
         subscriptionsSubtitle:"Track refill subscriptions and user plans.",
 
-        profileSubtitle:"Modify your personal profile details and settings."
+        profileSubtitle:"Modify your personal profile details and settings.",
 
+        adminsSubtitle:"Manage platform administrator roles and active accounts."
+
+    },
+
+    orders: {
+        title: "My Orders",
+        orderNumber: "Order Number",
+        date: "Order Date",
+        status: "Order Status",
+        totalPrice: "Total Price",
+        viewDetails: "View Details",
+        hideDetails: "Hide Details",
+        products: "Products",
+        productName: "Product Name",
+        quantity: "Qty",
+        unitPrice: "Unit Price",
+        itemTotal: "Item Total",
+        notes: "Notes",
+        noOrdersYet: "No orders yet",
+        startShopping: "Start Shopping",
+        loading: "Loading orders...",
+        errorLoading: "Failed to load orders.",
+        retry: "Retry",
+        statusPending: "Pending",
+        statusConfirmed: "Confirmed",
+        statusProcessing: "Processing",
+        statusCompleted: "Completed",
+        statusCancelled: "Cancelled",
+        currency: "EGP"
     }
-
 }
 
 export default en;

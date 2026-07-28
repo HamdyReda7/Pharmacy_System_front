@@ -5,26 +5,32 @@ import CreateAccount from "../pages/CreateaAccount/CreateAccount";
 import DashboardLayout from "../pages/Dashboard/DashboardLayout/DashboardLayout";
 import Dashboard from "../pages/Dashboard/Dashboard/Dashboard";
 import Orders from "../pages/Dashboard/Orders/Orders";
-import Customers from "../pages/Dashboard/Customers/Customers";
+import Users from "../pages/Dashboard/Users/Users";
 import Products from "../pages/Dashboard/Products/Products";
 import Categories from "../pages/Dashboard/Categories/Categories";
 import Subscriptions from "../pages/Dashboard/Subscriptions/Subscriptions";
 import Profile from "../pages/Dashboard/Profile/Profile";
+import Admins from "../pages/Dashboard/Admins/Admins";
 import Offer from "../pages/Offer/Offer";
 import Shop from "../pages/Shop/Shop";
 import Card from "../pages/Card/Card";
 import Wishlist from "../pages/Wishlist/Wishlist";
 import { LoadingProvider } from "../context/LoadingContext";
 import PageLoader from "../components/PageLoader/PageLoader";
+import ProtectedRoute from "../components/ProtectedRoute";
+import UserProfile from "../pages/Profile/Profile";
+import ProductDetails from "../pages/ProductDetails/ProductDetails";
+import Checkout from "../pages/Checkout/Checkout";
+import OrderSuccess from "../pages/OrderSuccess/OrderSuccess";
 
 // Global Root Layout defining global loaders and page loaders
 function RootLayout() {
-  return (
-    <LoadingProvider>
-      <PageLoader />
-      <Outlet />
-    </LoadingProvider>
-  );
+    return (
+        <LoadingProvider>
+            <PageLoader />
+            <Outlet />
+        </LoadingProvider>
+    );
 }
 
 export const router = createBrowserRouter([
@@ -61,8 +67,40 @@ export const router = createBrowserRouter([
                 element: <Wishlist />,
             },
             {
+                path: "profile",
+                element: (
+                    <ProtectedRoute>
+                        <UserProfile />
+                    </ProtectedRoute>
+                ),
+            },
+            {
+                path: "checkout",
+                element: (
+                    <ProtectedRoute roles={["user"]}>
+                        <Checkout />
+                    </ProtectedRoute>
+                ),
+            },
+            {
+                path: "order-success",
+                element: (
+                    <ProtectedRoute roles={["user"]}>
+                        <OrderSuccess />
+                    </ProtectedRoute>
+                ),
+            },
+            {
+                path: "product/:id",
+                element: <ProductDetails />,
+            },
+            {
                 path: "dashboard",
-                element: <DashboardLayout />,
+                element: (
+                    <ProtectedRoute roles={["admin", "manager"]}>
+                        <DashboardLayout />
+                    </ProtectedRoute>
+                ),
                 children: [
                     {
                         index: true,
@@ -74,7 +112,15 @@ export const router = createBrowserRouter([
                     },
                     {
                         path: "customers",
-                        element: <Customers />,
+                        element: <Users />,
+                    },
+                    {
+                        path: "admins",
+                        element: (
+                            <ProtectedRoute roles={["manager"]}>
+                                <Admins />
+                            </ProtectedRoute>
+                        ),
                     },
                     {
                         path: "products",

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import useTranslation from "../../hooks/useTranslation";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { saveSession } from "../../utils/authSession";
 import { 
   FiUser, 
   FiMail, 
@@ -10,12 +11,18 @@ import {
   FiEyeOff, 
   FiArrowLeft, 
   FiUserPlus, 
-  FiActivity 
+  FiActivity,
+  FiAlertCircle,
+  FiCheckCircle
 } from "react-icons/fi";
+import { authService } from "../../services/authService";
+import "../Shop/Shop.css";
 import "./CreateAccount.css";
 
 export default function CreateAccount() {
   const { t, language } = useTranslation();
+  const navigate = useNavigate();
+
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -26,13 +33,211 @@ export default function CreateAccount() {
   const [acceptTerms, setAcceptTerms] = useState(false);
   const isRTL = language === "ar";
 
-  const handleSubmit = (e) => {
+  const [isLoading, setIsLoading] = useState(false);
+  const [toast, setToast] = useState(null);
+  const [errors, setErrors] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    password: "",
+    confirmPassword: "",
+    acceptTerms: ""
+  });
+
+  const showToastMessage = (message, type = "success") => {
+    setToast({ message, type });
+    setTimeout(() => {
+      setToast(null);
+    }, 4000);
+  };
+
+  const handleNameChange = (val) => {
+    setFullName(val);
+    if (errors.name) setErrors(prev => ({ ...prev, name: "" }));
+  };
+
+  const handleEmailChange = (val) => {
+    setEmail(val);
+    if (errors.email) setErrors(prev => ({ ...prev, email: "" }));
+  };
+
+  const handlePhoneChange = (val) => {
+    setPhone(val);
+    if (errors.phone) setErrors(prev => ({ ...prev, phone: "" }));
+  };
+
+  const handlePasswordChange = (val) => {
+    setPassword(val);
+    if (errors.password) setErrors(prev => ({ ...prev, password: "" }));
+  };
+
+  const handleConfirmPasswordChange = (val) => {
+    setConfirmPassword(val);
+    if (errors.confirmPassword) setErrors(prev => ({ ...prev, confirmPassword: "" }));
+  };
+
+  const handleAcceptTermsChange = (val) => {
+    setAcceptTerms(val);
+    if (errors.acceptTerms) setErrors(prev => ({ ...prev, acceptTerms: "" }));
+  };
+
+  const validateForm = () => {
+    let isValid = true;
+    const newErrors = {
+      name: "",
+      email: "",
+      phone: "",
+      password: "",
+      confirmPassword: "",
+      acceptTerms: ""
+    };
+
+    if (!fullName.trim()) {
+      newErrors.name = language === "ar" ? "الرجاء إدخال الاسم الكامل." : "Full Name is required.";
+      isValid = false;
+    }
+
+    if (!email.trim()) {
+      newErrors.email = language === "ar" ? "الرجاء إدخال البريد الإلكتروني." : "Email is required.";
+      isValid = false;
+    } else {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        newErrors.email = language === "ar" ? "الرجاء إدخال بريد إلكتروني صالح." : "Please enter a valid email address.";
+        isValid = false;
+      }
+    }
+
+    if (!phone.trim()) {
+      newErrors.phone = language === "ar" ? "الرجاء إدخال رقم الهاتف." : "Phone number is required.";
+      isValid = false;
+    }
+
+    if (!password) {
+      newErrors.password = language === "ar" ? "الرجاء إدخال كلمة المرور." : "Password is required.";
+      isValid = false;
+    } else if (password.length < 6) {
+      newErrors.password = language === "ar" ? "يجب أن تكون كلمة المرور 6 أحرف على الأقل." : "Password must be at least 6 characters.";
+      isValid = false;
+    }
+
+    if (!confirmPassword) {
+      newErrors.confirmPassword = language === "ar" ? "الرجاء تأكيد كلمة المرور." : "Confirm password is required.";
+      isValid = false;
+    } else if (password !== confirmPassword) {
+      newErrors.confirmPassword = language === "ar" ? "كلمة المرور وتأكيد كلمة المرور غير متطابقين." : "Passwords do not match.";
+      isValid = false;
+    }
+
+    if (!acceptTerms) {
+      newErrors.acceptTerms = language === "ar" ? "يجب قبول الشروط والأحكام للاستمرار." : "You must accept the terms & conditions.";
+      isValid = false;
+    }
+
+    setErrors(newErrors);
+    return isValid;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!fullName || !email || !phone || !password || !confirmPassword || !acceptTerms) return;
-    if (password !== confirmPassword) return;
-    
-    // Future API integrations anchor
-    console.log("Registering customer:", { fullName, email, phone, password, acceptTerms });
+
+    setErrors({
+      name: "",
+      email: "",
+      phone: "",
+      password: "",
+      confirmPassword: "",
+      acceptTerms: ""
+    });
+
+    if (!validateForm()) {
+      showToastMessage(
+        language === "ar" 
+          ? "الرجاء تصحيح الأخطاء في النموذج." 
+          : "Please correct the errors in the form.", 
+        "error"
+      );
+      return;
+    }
+
+    setIsLoading(true);
+
+    try {
+      const responseData = await authService.register({
+        name: fullName,
+        email,
+        phone,
+        password,
+        password_confirmation: confirmPassword
+      });
+
+      if (responseData.success) {
+        saveSession(responseData.data, responseData.token);
+
+        showToastMessage(
+          language === "ar" 
+            ? "تم تسجيل الحساب بنجاح! جاري تحويلك..." 
+            : "Account created successfully! Redirecting...", 
+          "success"
+        );
+
+        setTimeout(() => {
+          navigate("/login");
+        }, 2000);
+      } else {
+        showToastMessage(responseData.message || (language === "ar" ? "حدث خطأ ما." : "Something went wrong."), "error");
+      }
+    } catch (error) {
+      console.error("Registration error:", error);
+
+      if (error.response && error.response.status === 422) {
+        const laravelErrors = error.response.data.errors || {};
+        const mappedErrors = {
+          name: "",
+          email: "",
+          phone: "",
+          password: "",
+          confirmPassword: "",
+          acceptTerms: ""
+        };
+
+        if (laravelErrors.name) {
+          mappedErrors.name = Array.isArray(laravelErrors.name) ? laravelErrors.name[0] : laravelErrors.name;
+        }
+        if (laravelErrors.email) {
+          mappedErrors.email = Array.isArray(laravelErrors.email) ? laravelErrors.email[0] : laravelErrors.email;
+        }
+        if (laravelErrors.phone) {
+          mappedErrors.phone = Array.isArray(laravelErrors.phone) ? laravelErrors.phone[0] : laravelErrors.phone;
+        }
+        if (laravelErrors.password) {
+          mappedErrors.password = Array.isArray(laravelErrors.password) ? laravelErrors.password[0] : laravelErrors.password;
+        }
+
+        setErrors(mappedErrors);
+        showToastMessage(
+          language === "ar" 
+            ? "الرجاء التحقق من البيانات المدخلة." 
+            : "Please verify the entered data.", 
+          "error"
+        );
+      } else if (error.request) {
+        showToastMessage(
+          language === "ar" 
+            ? "خطأ في الاتصال بالشبكة. يرجى التحقق من اتصالك بالإنترنت." 
+            : "Network connection error. Please check your internet connection.", 
+          "error"
+        );
+      } else {
+        const errorMsg = error.response?.data?.message || error.message;
+        showToastMessage(
+          errorMsg || (language === "ar" ? "حدث خطأ غير متوقع. يرجى المحاولة لاحقاً." : "An unexpected error occurred. Please try again later."),
+          "error"
+        );
+      }
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -99,12 +304,17 @@ export default function CreateAccount() {
                     type="text" 
                     className="register-input" 
                     value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
+                    onChange={(e) => handleNameChange(e.target.value)}
                     placeholder={t("createAccount.namePlaceholder")}
                     required
                     aria-required="true"
                   />
                 </div>
+                {errors.name && (
+                  <span className="field-error-message" style={{ color: "var(--danger)", fontSize: "0.825rem", marginTop: "4px", display: "block", fontWeight: "500" }}>
+                    {errors.name}
+                  </span>
+                )}
               </div>
 
               {/* Email Field Group */}
@@ -119,12 +329,17 @@ export default function CreateAccount() {
                     type="email" 
                     className="register-input" 
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => handleEmailChange(e.target.value)}
                     placeholder={t("createAccount.emailPlaceholder")}
                     required
                     aria-required="true"
                   />
                 </div>
+                {errors.email && (
+                  <span className="field-error-message" style={{ color: "var(--danger)", fontSize: "0.825rem", marginTop: "4px", display: "block", fontWeight: "500" }}>
+                    {errors.email}
+                  </span>
+                )}
               </div>
 
               {/* Phone Number Field Group */}
@@ -139,12 +354,17 @@ export default function CreateAccount() {
                     type="tel" 
                     className="register-input" 
                     value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
+                    onChange={(e) => handlePhoneChange(e.target.value)}
                     placeholder={t("createAccount.phonePlaceholder")}
                     required
                     aria-required="true"
                   />
                 </div>
+                {errors.phone && (
+                  <span className="field-error-message" style={{ color: "var(--danger)", fontSize: "0.825rem", marginTop: "4px", display: "block", fontWeight: "500" }}>
+                    {errors.phone}
+                  </span>
+                )}
               </div>
 
               {/* Password Field Group */}
@@ -159,7 +379,7 @@ export default function CreateAccount() {
                     type={showPassword ? "text" : "password"} 
                     className="register-input password-input-field" 
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(e) => handlePasswordChange(e.target.value)}
                     placeholder={t("createAccount.passwordPlaceholder")}
                     required
                     aria-required="true"
@@ -173,6 +393,11 @@ export default function CreateAccount() {
                     {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
                   </button>
                 </div>
+                {errors.password && (
+                  <span className="field-error-message" style={{ color: "var(--danger)", fontSize: "0.825rem", marginTop: "4px", display: "block", fontWeight: "500" }}>
+                    {errors.password}
+                  </span>
+                )}
               </div>
 
               {/* Confirm Password Field Group */}
@@ -187,7 +412,7 @@ export default function CreateAccount() {
                     type={showConfirmPassword ? "text" : "password"} 
                     className="register-input password-input-field" 
                     value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    onChange={(e) => handleConfirmPasswordChange(e.target.value)}
                     placeholder={t("createAccount.passwordPlaceholder")}
                     required
                     aria-required="true"
@@ -201,6 +426,11 @@ export default function CreateAccount() {
                     {showConfirmPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
                   </button>
                 </div>
+                {errors.confirmPassword && (
+                  <span className="field-error-message" style={{ color: "var(--danger)", fontSize: "0.825rem", marginTop: "4px", display: "block", fontWeight: "500" }}>
+                    {errors.confirmPassword}
+                  </span>
+                )}
               </div>
 
               {/* Accept Terms Checkbox */}
@@ -210,7 +440,7 @@ export default function CreateAccount() {
                     type="checkbox" 
                     className="remember-checkbox"
                     checked={acceptTerms}
-                    onChange={(e) => setAcceptTerms(e.target.checked)}
+                    onChange={(e) => handleAcceptTermsChange(e.target.checked)}
                     required
                   />
                   <span className="checkbox-text">
@@ -221,11 +451,31 @@ export default function CreateAccount() {
                   </span>
                 </label>
               </div>
+              {errors.acceptTerms && (
+                <span className="field-error-message" style={{ color: "var(--danger)", fontSize: "0.825rem", marginTop: "-8px", marginBottom: "4px", display: "block", fontWeight: "500" }}>
+                  {errors.acceptTerms}
+                </span>
+              )}
 
               {/* Primary register submit button */}
-              <button type="submit" className="register-submit-btn" aria-label={t("createAccount.submitAria")}>
-                <FiUserPlus size={18} className="register-btn-icon" />
-                <span>{t("createAccount.createButton")}</span>
+              <button 
+                type="submit" 
+                className="register-submit-btn" 
+                aria-label={t("createAccount.submitAria")}
+                disabled={isLoading}
+                style={isLoading ? { opacity: 0.7, cursor: "not-allowed" } : {}}
+              >
+                {isLoading ? (
+                  <>
+                    <FiActivity size={18} className="register-btn-icon animate-spin" />
+                    <span>{language === "ar" ? "جاري إنشاء الحساب..." : "Creating Account..."}</span>
+                  </>
+                ) : (
+                  <>
+                    <FiUserPlus size={18} className="register-btn-icon" />
+                    <span>{t("createAccount.createButton")}</span>
+                  </>
+                )}
               </button>
 
             </form>
@@ -244,6 +494,32 @@ export default function CreateAccount() {
           </div>
         </div>
       </div>
+
+      {/* Toast Notification */}
+      {toast && (
+        <div 
+          className={`toast-notification ${toast.type} animate-toast-slide`}
+          style={toast.type === "error" ? { borderInlineStartColor: "var(--danger)" } : {}}
+        >
+          <div className="toast-content">
+            {toast.type === "success" ? (
+              <FiCheckCircle className="toast-icon" style={{ color: "var(--success)" }} />
+            ) : (
+              <FiAlertCircle className="toast-icon" style={{ color: "var(--danger)" }} />
+            )}
+            <span>{toast.message}</span>
+          </div>
+        </div>
+      )}
+
+      <style>{`
+        @keyframes button-spin {
+          to { transform: rotate(360deg); }
+        }
+        .animate-spin {
+          animation: button-spin 1s linear infinite;
+        }
+      `}</style>
 
     </div>
   );

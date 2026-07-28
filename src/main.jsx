@@ -6,13 +6,16 @@ import { router } from "./router/Router";
 import LanguageProvider from "./context/LanguageContext";
 import { CartProvider } from "react-use-cart";
 import { WishlistProvider } from "./context/WishlistContext";
+import { AuthProvider } from "./context/AuthContext";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
     <React.StrictMode>
         <LanguageProvider>
             <CartProvider>
                 <WishlistProvider>
-                    <RouterProvider router={router} />
+                    <AuthProvider>
+                        <RouterProvider router={router} />
+                    </AuthProvider>
                 </WishlistProvider>
             </CartProvider>
         </LanguageProvider>

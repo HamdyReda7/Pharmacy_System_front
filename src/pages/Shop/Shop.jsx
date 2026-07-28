@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Shop.css";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
@@ -7,6 +8,7 @@ import ProductCard from "../../components/ProductCard/ProductCard";
 import QuickViewModal from "../../components/QuickViewModal/QuickViewModal";
 import { useCart } from "react-use-cart";
 import { useWishlist } from "../../context/WishlistContext";
+import { productService } from "../../services/productService";
 import {
   FiSearch,
   FiX,
@@ -105,6 +107,7 @@ const shopTranslations = {
 };
 
 export default function Shop() {
+  const navigate = useNavigate();
   const { language } = useTranslation();
   const { addItem } = useCart();
   const { wishlistItems, isFavorite, toggleWishlist } = useWishlist();
@@ -140,16 +143,8 @@ export default function Shop() {
     setIsLoading(true);
     setError(null);
     try {
-      const response = await fetch("/api/productsss.json");
-      if (!response.ok) {
-        throw new Error("Network response was not ok");
-      }
-      const json = await response.json();
-      if (json && json.success && Array.isArray(json.data)) {
-        setProducts(json.data);
-      } else {
-        throw new Error("Invalid data format received");
-      }
+      const data = await productService.getProducts();
+      setProducts(data);
     } catch (err) {
       console.error("Error loading products:", err);
       setError(err.message || "Failed to load products");
@@ -284,7 +279,18 @@ export default function Shop() {
 
   const openQuickView = (product, e) => {
     e.stopPropagation();
-    setSelectedProduct(product);
+    
+    // Check if the click target or its parent matches the "View Details" button, the card title, 
+    // or the card image wrapper (excluding the hover quick-view button)
+    const isViewDetailsClick = e.target.closest(".btn-view-details") || 
+                               e.target.closest(".card-title") ||
+                               (e.target.closest(".card-image-wrapper") && !e.target.closest(".quick-view-hover-btn"));
+    
+    if (isViewDetailsClick) {
+      navigate(`/product/${product.id}`);
+    } else {
+      setSelectedProduct(product);
+    }
   };
 
   const closeQuickView = () => {

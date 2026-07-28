@@ -302,6 +302,10 @@ const ar = {
 
         profile:"الملف الشخصي",
 
+        admins:"المدراء",
+
+        addAdmin:"إضافة مدير",
+
         searchPlaceholder:"البحث في لوحة التحكم...",
 
         notifications:"الإشعارات",
@@ -322,10 +326,38 @@ const ar = {
 
         subscriptionsSubtitle:"تتبع اشتراكات إعادة التعبئة وخطط المستخدمين.",
 
-        profileSubtitle:"تعديل بيانات ملفك الشخصي وإعدادات الحساب."
+        profileSubtitle:"تعديل بيانات ملفك الشخصي وإعدادات الحساب.",
 
+        adminsSubtitle:"إدارة أدوار مدراء المنصة والحسابات النشطة."
+
+    },
+
+    orders: {
+        title: "طلباتي",
+        orderNumber: "رقم الطلب",
+        date: "تاريخ الطلب",
+        status: "حالة الطلب",
+        totalPrice: "إجمالي السعر",
+        viewDetails: "عرض التفاصيل",
+        hideDetails: "إخفاء التفاصيل",
+        products: "المنتجات",
+        productName: "اسم المنتج",
+        quantity: "الكمية",
+        unitPrice: "سعر الوحدة",
+        itemTotal: "الإجمالي",
+        notes: "ملاحظات",
+        noOrdersYet: "لا توجد طلبات بعد",
+        startShopping: "ابدأ التسوق",
+        loading: "جاري تحميل الطلبات...",
+        errorLoading: "فشل تحميل الطلبات.",
+        retry: "إعادة المحاولة",
+        statusPending: "قيد الانتظار",
+        statusConfirmed: "مؤكد",
+        statusProcessing: "قيد المعالجة",
+        statusCompleted: "مكتمل",
+        statusCancelled: "ملغي",
+        currency: "ج.م"
     }
-
 }
 
 export default ar;

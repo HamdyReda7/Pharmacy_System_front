@@ -335,10 +335,10 @@ export default function Card() {
 
                   {/* Summary CTA Buttons */}
                   <div className="summary-action-buttons-box">
-                    <button className="summary-checkout-btn primary-action-btn">
+                    <Link to="/checkout" className="summary-checkout-btn primary-action-btn text-center">
                       <FiCheckCircle />
                       <span>{t("checkoutBtn")}</span>
-                    </button>
+                    </Link>
                     
                     <Link to="/shop" className="summary-continue-shopping-btn secondary-action-btn">
                       <FiArrowLeft />

@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import useTranslation from "../../hooks/useTranslation";
@@ -6,6 +7,7 @@ import ProductCard from "../../components/ProductCard/ProductCard";
 import QuickViewModal from "../../components/QuickViewModal/QuickViewModal";
 import { useCart } from "react-use-cart";
 import { useWishlist } from "../../context/WishlistContext";
+import { productService } from "../../services/productService";
 
 // Import Shop styles to reuse exact same grid, card, skeletons, and modal stylings
 import "../Shop/Shop.css";
@@ -15,7 +17,6 @@ import {
   FiCheckCircle,
   FiChevronLeft,
   FiChevronRight,
-  FiX,
   FiTag,
   FiInfo,
   FiTrendingUp
@@ -75,6 +76,7 @@ const localTranslations = {
 };
 
 const Offer = () => {
+  const navigate = useNavigate();
   const { language } = useTranslation();
   const { addItem } = useCart();
   const { wishlistItems, isFavorite, toggleWishlist } = useWishlist();
@@ -100,23 +102,14 @@ const Offer = () => {
     return text;
   }, [language]);
 
-  // Load products dynamically from /api/productsss.json and show ONLY is_offer === true
+  // Load products dynamically using productService.getOffers()
   useEffect(() => {
     let ignore = false;
 
     const loadOffers = async () => {
       setStatus("loading");
       try {
-        const res = await fetch("/api/productsss.json");
-        if (!res.ok) throw new Error(`Request failed with status ${res.status}`);
-
-        const json = await res.json();
-        if (!json?.success) throw new Error(json?.message || "Failed to load offers");
-
-        // Display ONLY products where is_offer === true
-        const offerProducts = (json.data ?? []).filter(
-          (product) => product?.is_offer === true
-        );
+        const offerProducts = await productService.getOffers();
 
         if (ignore) return;
 
@@ -138,6 +131,14 @@ const Offer = () => {
 
   const handleRetry = useCallback(() => setRetryToken((t) => t + 1), []);
 
+  const showToast = useCallback((message, type = "success") => {
+    setCartToast(message);
+    setToastType(type);
+    setTimeout(() => {
+      setCartToast(null);
+    }, 3000);
+  }, []);
+
   const handleToggleWishlist = useCallback((id, e) => {
     e.stopPropagation();
     const product = offers.find(p => p.id === id);
@@ -145,27 +146,30 @@ const Offer = () => {
     const isFav = isFavorite(id);
     toggleWishlist(product);
     showToast(t(isFav ? "removedFromWishlist" : "addedToWishlist"), isFav ? "info" : "success");
-  }, [offers, isFavorite, toggleWishlist, t]);
+  }, [offers, isFavorite, toggleWishlist, t, showToast]);
 
   const handleQuickView = useCallback((product, e) => {
     e.stopPropagation();
-    setSelectedProduct(product);
-  }, []);
+    
+    // Check if the click target or its parent matches the "View Details" button, the card title, 
+    // or the card image wrapper (excluding the hover quick-view button)
+    const isViewDetailsClick = e.target.closest(".btn-view-details") || 
+                               e.target.closest(".card-title") ||
+                               (e.target.closest(".card-image-wrapper") && !e.target.closest(".quick-view-hover-btn"));
+    
+    if (isViewDetailsClick) {
+      navigate(`/product/${product.id}`);
+    } else {
+      setSelectedProduct(product);
+    }
+  }, [navigate]);
 
   const handleAddToCart = useCallback((product, e) => {
     e.stopPropagation();
     if (product.stock === 0) return;
     addItem(product);
     showToast(`${t("addedToCart")} - ${product.name[language] || product.name.en}`, "success");
-  }, [t, language, addItem]);
-
-  const showToast = (message, type = "success") => {
-    setCartToast(message);
-    setToastType(type);
-    setTimeout(() => {
-      setCartToast(null);
-    }, 3000);
-  };
+  }, [t, language, addItem, showToast]);
 
   // Pagination matching the Shop page (8 items per page)
   const itemsPerPage = 8;
