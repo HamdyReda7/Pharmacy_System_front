@@ -8,6 +8,7 @@ import {
   FiUser,
   FiGlobe,
   FiChevronDown,
+  FiLogOut,
 } from "react-icons/fi";
 import useTranslation from "../../hooks/useTranslation";
 import { useCart } from "../../context/CartContext";
@@ -39,6 +40,7 @@ export default function Navbar() {
   } = usePublicCategories();
   const location = useLocation();
   const [failedLogoUrl, setFailedLogoUrl] = useState(null);
+  const [failedAvatarUrl, setFailedAvatarUrl] = useState(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [isMobileUserMenuOpen, setIsMobileUserMenuOpen] = useState(false);
@@ -496,52 +498,114 @@ export default function Navbar() {
           </button>
 
           {isAuthenticated ? (
-            <div ref={mobileUserMenuRef} style={{ position: "relative", width: "100%" }}>
-              <button 
-                onClick={() => setIsMobileUserMenuOpen(!isMobileUserMenuOpen)}
-                className="sidebar-action-row mobile-login"
-                style={{ background: "none", border: "none", width: "100%", textAlign: "start", cursor: "pointer", display: "flex", alignItems: "center", font: "inherit", gap: "10px" }}
+            <div ref={mobileUserMenuRef} className="mobile-account-wrapper">
+              <button
+                type="button"
+                onClick={() => setIsMobileUserMenuOpen((prev) => !prev)}
+                className={`sidebar-action-row mobile-login mobile-account-trigger ${
+                  isMobileUserMenuOpen ? "is-open" : ""
+                }`}
+                aria-expanded={isMobileUserMenuOpen}
+                aria-haspopup="menu"
+                aria-controls="mobile-account-dropdown"
               >
-                <FiUser size={20} />
-                <span>{user?.name || t("dashboard.profile")}</span>
+                <span className="mobile-account-trigger-main">
+                  <span className="mobile-account-avatar-sm" aria-hidden="true">
+                    {user?.image && failedAvatarUrl !== user.image ? (
+                      <img
+                        src={user.image}
+                        alt=""
+                        onError={() => setFailedAvatarUrl(user.image)}
+                      />
+                    ) : (
+                      <FiUser size={16} />
+                    )}
+                  </span>
+                  <span className="mobile-account-trigger-name">
+                    {user?.name || t("dashboard.profile")}
+                  </span>
+                </span>
+                <FiChevronDown
+                  size={17}
+                  className={`mobile-account-chevron ${
+                    isMobileUserMenuOpen ? "is-open" : ""
+                  }`}
+                />
               </button>
-              {isMobileUserMenuOpen && (
-                <div 
-                  className="user-dropdown-menu-mobile"
-                  style={{
-                    backgroundColor: "var(--background)",
-                    borderTop: "1px solid var(--border-light)",
-                    borderBottom: "1px solid var(--border-light)",
-                    display: "flex",
-                    flexDirection: "column",
-                    padding: "4px 0"
-                  }}
-                >
-                  <Link 
-                    to="/profile" 
-                    className="sidebar-action-row" 
-                    onClick={() => {
-                      setIsMobileUserMenuOpen(false);
-                      handleCloseSidebar();
-                    }}
-                    style={{ paddingInlineStart: "40px" }}
-                  >
-                    <span>{t("dashboard.profile")}</span>
-                  </Link>
-                  <button 
-                    onClick={() => {
-                      setIsMobileUserMenuOpen(false);
-                      handleCloseSidebar();
-                      logout();
-                    }} 
-                    disabled={isLoggingOut}
-                    className="sidebar-action-row"
-                    style={{ background: "none", border: "none", width: "100%", textAlign: "start", cursor: isLoggingOut ? "not-allowed" : "pointer", opacity: isLoggingOut ? 0.6 : 1, display: "flex", alignItems: "center", font: "inherit", paddingInlineStart: "40px", color: "var(--danger)" }}
-                  >
-                    <span>{t("dashboard.logout")}</span>
-                  </button>
+
+              <div
+                id="mobile-account-dropdown"
+                className={`mobile-account-collapse ${
+                  isMobileUserMenuOpen ? "is-open" : ""
+                }`}
+                aria-hidden={!isMobileUserMenuOpen}
+              >
+                <div className="mobile-account-collapse-inner">
+                  <div className="user-dropdown-menu-mobile" role="menu">
+                    <div className="mobile-account-menu-header">
+                      <span className="mobile-account-avatar-lg" aria-hidden="true">
+                        {user?.image && failedAvatarUrl !== user.image ? (
+                          <img
+                            src={user.image}
+                            alt=""
+                            onError={() => setFailedAvatarUrl(user.image)}
+                          />
+                        ) : (
+                          <FiUser size={20} />
+                        )}
+                      </span>
+                      <div className="mobile-account-user-info">
+                        <span className="mobile-account-user-name">
+                          {user?.name || t("dashboard.profile")}
+                        </span>
+                        {user?.email && (
+                          <span className="mobile-account-user-email" dir="ltr">
+                            {user.email}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="mobile-account-divider" aria-hidden="true" />
+
+                    <div className="mobile-account-menu-list">
+                      <Link
+                        to="/profile"
+                        role="menuitem"
+                        tabIndex={isMobileUserMenuOpen ? 0 : -1}
+                        className="mobile-account-menu-item"
+                        onClick={() => {
+                          setIsMobileUserMenuOpen(false);
+                          handleCloseSidebar();
+                        }}
+                      >
+                        <span className="mobile-account-item-icon" aria-hidden="true">
+                          <FiUser size={16} />
+                        </span>
+                        <span>{t("dashboard.profile")}</span>
+                      </Link>
+
+                      <button
+                        type="button"
+                        role="menuitem"
+                        tabIndex={isMobileUserMenuOpen ? 0 : -1}
+                        onClick={() => {
+                          setIsMobileUserMenuOpen(false);
+                          handleCloseSidebar();
+                          logout();
+                        }}
+                        disabled={isLoggingOut}
+                        className="mobile-account-menu-item is-danger"
+                      >
+                        <span className="mobile-account-item-icon is-danger" aria-hidden="true">
+                          <FiLogOut size={16} />
+                        </span>
+                        <span>{t("dashboard.logout")}</span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
           ) : (
             <Link to="/login" className="sidebar-action-row mobile-login" onClick={handleCloseSidebar}>

@@ -11,6 +11,7 @@ import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import QuickViewModal from "../../components/QuickViewModal/QuickViewModal";
+import MobileViewToggle from "../../components/MobileViewToggle/MobileViewToggle";
 import useTranslation from "../../hooks/useTranslation";
 import { useCart } from "../../context/CartContext";
 import { useWishlist } from "../../context/WishlistContext";
@@ -48,6 +49,7 @@ function CategoryProductsView({ decodedSlug }) {
   const [productsError, setProductsError] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState("newest");
+  const [viewMode, setViewMode] = useState("grid");
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [toast, setToast] = useState(null);
   const [toastType, setToastType] = useState("success");
@@ -201,9 +203,7 @@ function CategoryProductsView({ decodedSlug }) {
     e?.stopPropagation?.();
     if (product.in_stock === false || product.stock === 0) return;
     addItem(product);
-    const name =
-      product.name?.[language] || product.name?.en || product.name?.ar || "";
-    showToast(`${t("categoryPage.addedToCart")} - ${name}`, "success");
+    showToast(t("categoryPage.addedToCart"), "success");
   };
 
   const openQuickView = (product, e) => {
@@ -433,29 +433,37 @@ function CategoryProductsView({ decodedSlug }) {
                     )}
                   </div>
 
-                  <div className="sort-dropdown-box">
-                    <label htmlFor="category-sort-select" className="sort-label">
-                      {t("categoryPage.sortLabel")}:
-                    </label>
-                    <select
-                      id="category-sort-select"
-                      value={sortBy}
-                      onChange={(e) => setSortBy(e.target.value)}
-                      className="sort-select"
-                    >
-                      <option value="newest">
-                        {t("categoryPage.sortNewest")}
-                      </option>
-                      <option value="price-asc">
-                        {t("categoryPage.sortPriceLowHigh")}
-                      </option>
-                      <option value="price-desc">
-                        {t("categoryPage.sortPriceHighLow")}
-                      </option>
-                      <option value="offers">
-                        {t("categoryPage.sortOffers")}
-                      </option>
-                    </select>
+                  <div className="shop-controls-row">
+                    <div className="sort-dropdown-box">
+                      <label htmlFor="category-sort-select" className="sort-label">
+                        {t("categoryPage.sortLabel")}:
+                      </label>
+                      <select
+                        id="category-sort-select"
+                        value={sortBy}
+                        onChange={(e) => setSortBy(e.target.value)}
+                        className="sort-select"
+                      >
+                        <option value="newest">
+                          {t("categoryPage.sortNewest")}
+                        </option>
+                        <option value="price-asc">
+                          {t("categoryPage.sortPriceLowHigh")}
+                        </option>
+                        <option value="price-desc">
+                          {t("categoryPage.sortPriceHighLow")}
+                        </option>
+                        <option value="offers">
+                          {t("categoryPage.sortOffers")}
+                        </option>
+                      </select>
+                    </div>
+
+                    <MobileViewToggle
+                      value={viewMode}
+                      onChange={setViewMode}
+                      language={language}
+                    />
                   </div>
                 </div>
 
@@ -485,7 +493,13 @@ function CategoryProductsView({ decodedSlug }) {
                     </button>
                   </div>
                 ) : (
-                  <div className="products-grid">
+                  <div
+                    className={`products-grid ${
+                      viewMode === "single"
+                        ? "mobile-single-col"
+                        : "mobile-grid-col"
+                    }`}
+                  >
                     {filteredProducts.map((product) => (
                       <ProductCard
                         key={product.id}

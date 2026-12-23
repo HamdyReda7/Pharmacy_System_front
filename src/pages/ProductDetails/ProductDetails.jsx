@@ -154,6 +154,7 @@ export default function ProductDetails() {
       addItem(activeProduct, quantity - 1);
     }
     addItem(activeProduct);
+    showToast(globalT("categoryPage.addedToCart"), "success");
   };
 
   const t = (key) => {

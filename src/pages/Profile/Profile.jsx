@@ -5,8 +5,9 @@ import useTranslation from "../../hooks/useTranslation";
 import { getRoleRedirectPath, normalizeRole } from "../../utils/roleRedirect";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
-import { FiUser, FiMail, FiPhone, FiCalendar, FiShield, FiToggleLeft, FiLogOut, FiCamera, FiCheckCircle, FiAlertCircle, FiActivity, FiGrid } from "react-icons/fi";
+import { FiUser, FiMail, FiPhone, FiCalendar, FiShield, FiToggleLeft, FiLogOut, FiCamera, FiCheckCircle, FiAlertCircle, FiActivity, FiGrid, FiLock, FiEye, FiEyeOff, FiChevronDown } from "react-icons/fi";
 import { authService } from "../../services/authService";
+import { resolveLocalizedMessage } from "../../services/categoryService";
 import MyOrders from "../../components/MyOrders/MyOrders";
 import "../../pages/Shop/Shop.css";
 import "./Profile.css";
@@ -27,6 +28,22 @@ export default function UserProfile() {
   const [toast, setToast] = useState(null);
   const [errors, setErrors] = useState({ name: "", email: "", phone: "" });
   const toastTimerRef = useRef(null);
+
+  // Change Password State (hidden by default; shown only via toggle inside Edit Profile mode)
+  const [isPasswordSectionOpen, setIsPasswordSectionOpen] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [passwordErrors, setPasswordErrors] = useState({
+    current_password: "",
+    password: "",
+    password_confirmation: "",
+  });
+  const [isUpdatingPassword, setIsUpdatingPassword] = useState(false);
+  const passwordSubmittingRef = useRef(false);
 
   useEffect(() => {
     return () => {
@@ -80,6 +97,21 @@ export default function UserProfile() {
     }, 100);
   };
 
+  const resetPasswordState = () => {
+    setIsPasswordSectionOpen(false);
+    setCurrentPassword("");
+    setNewPassword("");
+    setConfirmPassword("");
+    setShowCurrentPassword(false);
+    setShowNewPassword(false);
+    setShowConfirmPassword(false);
+    setPasswordErrors({
+      current_password: "",
+      password: "",
+      password_confirmation: "",
+    });
+  };
+
   const handleCancel = () => {
     setIsEditing(false);
     setName(user.name || "");
@@ -88,6 +120,7 @@ export default function UserProfile() {
     setImageFile(null);
     setImagePreview(user.image || null);
     setErrors({ name: "", email: "", phone: "" });
+    resetPasswordState();
   };
 
   const validateFields = () => {
@@ -148,6 +181,7 @@ export default function UserProfile() {
         
         setIsEditing(false);
         setImageFile(null);
+        resetPasswordState();
         showToastMessage(isRTL ? "تم تحديث الملف الشخصي بنجاح!" : "Profile updated successfully!", "success");
       } else {
         showToastMessage(response.data?.message || (isRTL ? "حدث خطأ ما." : "Something went wrong."), "error");
@@ -225,6 +259,142 @@ export default function UserProfile() {
 
   const roleDisplayLabel = getProfileRoleLabel(user.role);
   const statusMeta = getUserStatusMeta(user.status);
+
+  const handlePasswordSubmit = async (e) => {
+    if (e) e.preventDefault();
+    if (!token || passwordSubmittingRef.current || isUpdatingPassword) return;
+    if (!isPasswordSectionOpen) return;
+
+    // Do not send request if user opened the panel and left all fields empty
+    if (!currentPassword && !newPassword && !confirmPassword) {
+      return;
+    }
+
+    const nextErrors = {
+      current_password: "",
+      password: "",
+      password_confirmation: "",
+    };
+    let valid = true;
+
+    if (!currentPassword) {
+      nextErrors.current_password = isRTL
+        ? "كلمة المرور الحالية مطلوبة."
+        : "Current password is required.";
+      valid = false;
+    }
+
+    if (!newPassword) {
+      nextErrors.password = isRTL
+        ? "كلمة المرور الجديدة مطلوبة."
+        : "New password is required.";
+      valid = false;
+    } else if (newPassword.length < 8) {
+      nextErrors.password = isRTL
+        ? "يجب أن تكون كلمة المرور الجديدة 8 أحرف على الأقل."
+        : "New password must be at least 8 characters.";
+      valid = false;
+    }
+
+    if (!confirmPassword) {
+      nextErrors.password_confirmation = isRTL
+        ? "تأكيد كلمة المرور الجديدة مطلوب."
+        : "Please confirm your new password.";
+      valid = false;
+    } else if (newPassword !== confirmPassword) {
+      nextErrors.password_confirmation = t("adminProfilePage.passwordMismatch");
+      valid = false;
+    }
+
+    setPasswordErrors(nextErrors);
+    if (!valid) {
+      showToastMessage(
+        isRTL
+          ? "يرجى تصحيح أخطاء حقول كلمة المرور."
+          : "Please fix the password field errors.",
+        "error"
+      );
+      return;
+    }
+
+    passwordSubmittingRef.current = true;
+    setIsUpdatingPassword(true);
+
+    try {
+      const resData = await authService.changePassword(
+        {
+          current_password: currentPassword,
+          password: newPassword,
+          password_confirmation: confirmPassword,
+        },
+        token,
+        language
+      );
+
+      if (resData && resData.success === true) {
+        setCurrentPassword("");
+        setNewPassword("");
+        setConfirmPassword("");
+        setShowCurrentPassword(false);
+        setShowNewPassword(false);
+        setShowConfirmPassword(false);
+        setPasswordErrors({
+          current_password: "",
+          password: "",
+          password_confirmation: "",
+        });
+        showToastMessage(
+          resolveLocalizedMessage(
+            resData.message,
+            t("adminProfilePage.passwordSuccess"),
+            language
+          ),
+          "success"
+        );
+      } else {
+        throw new Error(
+          resolveLocalizedMessage(
+            resData?.message,
+            t("adminProfilePage.passwordError"),
+            language
+          )
+        );
+      }
+    } catch (err) {
+      console.error("Error changing password:", err);
+      const apiErrors = err?.response?.data?.errors;
+      if (apiErrors && typeof apiErrors === "object") {
+        const mapped = {
+          current_password: "",
+          password: "",
+          password_confirmation: "",
+        };
+        Object.keys(mapped).forEach((key) => {
+          if (apiErrors[key]) {
+            mapped[key] = Array.isArray(apiErrors[key])
+              ? apiErrors[key][0]
+              : String(apiErrors[key]);
+          }
+        });
+        setPasswordErrors(mapped);
+      }
+      const msg =
+        err?.response?.data?.message ||
+        err?.message ||
+        t("adminProfilePage.passwordError");
+      showToastMessage(
+        resolveLocalizedMessage(
+          msg,
+          t("adminProfilePage.passwordError"),
+          language
+        ),
+        "error"
+      );
+    } finally {
+      passwordSubmittingRef.current = false;
+      setIsUpdatingPassword(false);
+    }
+  };
 
   return (
     <div className="profile-page-wrapper" dir={isRTL ? "rtl" : "ltr"}>
@@ -407,6 +577,285 @@ export default function UserProfile() {
 
           </div>
 
+          {isEditing && (
+            <div className="profile-password-section">
+              <button
+                type="button"
+                className={`profile-password-toggle-bar ${
+                  isPasswordSectionOpen ? "is-open" : ""
+                }`}
+                aria-expanded={isPasswordSectionOpen}
+                aria-controls="profile-password-panel"
+                onClick={() => {
+                  setIsPasswordSectionOpen((prev) => {
+                    const next = !prev;
+                    if (!next) {
+                      resetPasswordState();
+                    }
+                    return next;
+                  });
+                }}
+              >
+                <span className="profile-password-toggle-main">
+                  <span className="profile-password-toggle-icon" aria-hidden="true">
+                    <FiLock size={18} />
+                  </span>
+                  <span className="profile-password-toggle-text">
+                    <span className="profile-password-toggle-title">
+                      {t("adminProfilePage.updatePasswordBtn")}
+                    </span>
+                    <span className="profile-password-toggle-hint">
+                      {isRTL
+                        ? "اضغط هنا إذا كنت ترغب في تغيير كلمة المرور الخاصة بحسابك"
+                        : "Click here if you want to change your account password"}
+                    </span>
+                  </span>
+                </span>
+                <FiChevronDown
+                  size={18}
+                  className={`profile-password-chevron ${
+                    isPasswordSectionOpen ? "is-open" : ""
+                  }`}
+                />
+              </button>
+
+              <div
+                id="profile-password-panel"
+                className={`profile-password-collapse ${
+                  isPasswordSectionOpen ? "is-open" : ""
+                }`}
+                aria-hidden={!isPasswordSectionOpen}
+              >
+                <div className="profile-password-collapse-inner">
+                  <div className="profile-password-panel-body">
+                    <div className="profile-password-grid">
+                      {/* Current Password */}
+                      <div className="profile-password-field profile-password-field-full">
+                        <label
+                          htmlFor="profile-current-password"
+                          className="info-label"
+                        >
+                          {t("adminProfilePage.currentPassword")}
+                        </label>
+                        <div className="password-input-wrap">
+                          <input
+                            id="profile-current-password"
+                            name="current_password_manual"
+                            type={showCurrentPassword ? "text" : "password"}
+                            className={`profile-input password-field-input ${
+                              passwordErrors.current_password ? "has-error" : ""
+                            }`}
+                            dir="ltr"
+                            value={currentPassword}
+                            placeholder={
+                              isRTL
+                                ? "أدخل كلمة المرور الحالية"
+                                : "Enter current password"
+                            }
+                            tabIndex={isPasswordSectionOpen ? 0 : -1}
+                            onChange={(e) => {
+                              setCurrentPassword(e.target.value);
+                              if (passwordErrors.current_password) {
+                                setPasswordErrors((prev) => ({
+                                  ...prev,
+                                  current_password: "",
+                                }));
+                              }
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") {
+                                e.preventDefault();
+                                handlePasswordSubmit();
+                              }
+                            }}
+                            autoComplete="off"
+                            data-lpignore="true"
+                            data-1p-ignore="true"
+                            disabled={isUpdatingPassword}
+                          />
+                          <button
+                            type="button"
+                            className="profile-password-toggle"
+                            tabIndex={isPasswordSectionOpen ? 0 : -1}
+                            onClick={() => setShowCurrentPassword((prev) => !prev)}
+                            aria-label={
+                              showCurrentPassword
+                                ? isRTL
+                                  ? "إخفاء كلمة المرور الحالية"
+                                  : "Hide current password"
+                                : isRTL
+                                ? "إظهار كلمة المرور الحالية"
+                                : "Show current password"
+                            }
+                          >
+                            {showCurrentPassword ? (
+                              <FiEyeOff size={18} />
+                            ) : (
+                              <FiEye size={18} />
+                            )}
+                          </button>
+                        </div>
+                        {passwordErrors.current_password && (
+                          <span className="profile-field-error">
+                            {passwordErrors.current_password}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* New Password */}
+                      <div className="profile-password-field">
+                        <label htmlFor="profile-new-password" className="info-label">
+                          {t("adminProfilePage.newPassword")}
+                        </label>
+                        <div className="password-input-wrap">
+                          <input
+                            id="profile-new-password"
+                            type={showNewPassword ? "text" : "password"}
+                            className={`profile-input password-field-input ${
+                              passwordErrors.password ? "has-error" : ""
+                            }`}
+                            dir="ltr"
+                            value={newPassword}
+                            tabIndex={isPasswordSectionOpen ? 0 : -1}
+                            onChange={(e) => {
+                              setNewPassword(e.target.value);
+                              if (passwordErrors.password) {
+                                setPasswordErrors((prev) => ({
+                                  ...prev,
+                                  password: "",
+                                }));
+                              }
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") {
+                                e.preventDefault();
+                                handlePasswordSubmit();
+                              }
+                            }}
+                            autoComplete="new-password"
+                            disabled={isUpdatingPassword}
+                          />
+                          <button
+                            type="button"
+                            className="profile-password-toggle"
+                            tabIndex={isPasswordSectionOpen ? 0 : -1}
+                            onClick={() => setShowNewPassword((prev) => !prev)}
+                            aria-label={
+                              showNewPassword
+                                ? isRTL
+                                  ? "إخفاء كلمة المرور الجديدة"
+                                  : "Hide new password"
+                                : isRTL
+                                ? "إظهار كلمة المرور الجديدة"
+                                : "Show new password"
+                            }
+                          >
+                            {showNewPassword ? (
+                              <FiEyeOff size={18} />
+                            ) : (
+                              <FiEye size={18} />
+                            )}
+                          </button>
+                        </div>
+                        {passwordErrors.password && (
+                          <span className="profile-field-error">
+                            {passwordErrors.password}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Confirm Password */}
+                      <div className="profile-password-field">
+                        <label
+                          htmlFor="profile-confirm-password"
+                          className="info-label"
+                        >
+                          {t("adminProfilePage.confirmPassword")}
+                        </label>
+                        <div className="password-input-wrap">
+                          <input
+                            id="profile-confirm-password"
+                            type={showConfirmPassword ? "text" : "password"}
+                            className={`profile-input password-field-input ${
+                              passwordErrors.password_confirmation ? "has-error" : ""
+                            }`}
+                            dir="ltr"
+                            value={confirmPassword}
+                            tabIndex={isPasswordSectionOpen ? 0 : -1}
+                            onChange={(e) => {
+                              setConfirmPassword(e.target.value);
+                              if (passwordErrors.password_confirmation) {
+                                setPasswordErrors((prev) => ({
+                                  ...prev,
+                                  password_confirmation: "",
+                                }));
+                              }
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") {
+                                e.preventDefault();
+                                handlePasswordSubmit();
+                              }
+                            }}
+                            autoComplete="new-password"
+                            disabled={isUpdatingPassword}
+                          />
+                          <button
+                            type="button"
+                            className="profile-password-toggle"
+                            tabIndex={isPasswordSectionOpen ? 0 : -1}
+                            onClick={() => setShowConfirmPassword((prev) => !prev)}
+                            aria-label={
+                              showConfirmPassword
+                                ? isRTL
+                                  ? "إخفاء تأكيد كلمة المرور"
+                                  : "Hide confirm password"
+                                : isRTL
+                                ? "إظهار تأكيد كلمة المرور"
+                                : "Show confirm password"
+                            }
+                          >
+                            {showConfirmPassword ? (
+                              <FiEyeOff size={18} />
+                            ) : (
+                              <FiEye size={18} />
+                            )}
+                          </button>
+                        </div>
+                        {passwordErrors.password_confirmation && (
+                          <span className="profile-field-error">
+                            {passwordErrors.password_confirmation}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="profile-password-actions">
+                      <button
+                        type="button"
+                        className="profile-dashboard-btn profile-password-submit-btn"
+                        tabIndex={isPasswordSectionOpen ? 0 : -1}
+                        onClick={handlePasswordSubmit}
+                        disabled={isUpdatingPassword}
+                      >
+                        {isUpdatingPassword ? (
+                          <FiActivity size={18} className="animate-spin" />
+                        ) : (
+                          <FiLock size={17} />
+                        )}
+                        <span>
+                          {isUpdatingPassword
+                            ? t("adminProfilePage.updatingPassword")
+                            : t("adminProfilePage.updatePasswordBtn")}
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
           {isEditing ? (
             <div className="profile-actions-section" style={{ display: "flex", gap: "1rem" }}>
               <button 
@@ -458,7 +907,7 @@ export default function UserProfile() {
                 </Link>
               )}
               <button type="button" className="profile-edit-btn" onClick={handleEditClick}>
-                <span>{isRTL ? "تعديل الملف" : "Edit Profile"}</span>
+                <span>{t("adminProfilePage.editProfileTitle")}</span>
               </button>
               <button 
                 type="button"

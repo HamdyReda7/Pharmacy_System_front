@@ -43,7 +43,7 @@ const localTranslations = {
     errorDesc: "Something went wrong while fetching the latest deals.",
     retryBtn: "Try Again",
     loading: "Loading offers...",
-    addedToCart: "Added to cart successfully!",
+    addedToCart: "Product added to cart successfully",
     addedToWishlist: "Added to wishlist!",
     removedFromWishlist: "Removed from wishlist!",
     prev: "Previous",
@@ -70,7 +70,7 @@ const localTranslations = {
     errorDesc: "حدث خطأ ما أثناء جلب أحدث الصفقات.",
     retryBtn: "حاول مرة أخرى",
     loading: "جاري تحميل العروض...",
-    addedToCart: "تمت إضافة المنتج إلى السلة!",
+    addedToCart: "تمت إضافة المنتج إلى السلة بنجاح",
     addedToWishlist: "تمت الإضافة للمفضلة!",
     removedFromWishlist: "تمت الإزالة من المفضلة!",
     prev: "السابق",
@@ -179,11 +179,8 @@ const Offer = () => {
     e.stopPropagation();
     if (product.in_stock === false || product.stock === 0) return;
     addItem(product);
-    showToast(
-      `${t("addedToCart")} - ${product.name?.[language] || product.name?.en || product.name?.ar || ""}`,
-      "success"
-    );
-  }, [t, language, addItem, showToast]);
+    showToast(t("addedToCart"), "success");
+  }, [t, addItem, showToast]);
 
   return (
     <div className="shop-page-wrapper" dir={isRTL ? "rtl" : "ltr"}>

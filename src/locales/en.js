@@ -80,7 +80,7 @@ const en = {
         "errorTitle": "Failed to load products",
         "errorDesc": "Something went wrong while fetching products for this category. Please try again.",
         "retry": "Try Again",
-        "addedToCart": "Added to cart successfully!"
+        "addedToCart": "Product added to cart successfully"
     },
     "why": {
         "title": "Why Choose Us",
@@ -196,7 +196,7 @@ const en = {
         "showingResultsSingular": "Showing 1 favorite",
         "home": "Home",
         "badge": "Favorites",
-        "addedToCart": "Added to cart successfully!",
+        "addedToCart": "Product added to cart successfully",
         "guestTitle": "Sign in to view your favorites",
         "guestSubtitle": "Please log in to access the favorite products saved in your account.",
         "goToLogin": "Log In"

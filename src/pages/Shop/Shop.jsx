@@ -62,7 +62,7 @@ const shopTranslations = {
     errorDesc: "Something went wrong while fetching products. Please check your internet connection and try again.",
     retryBtn: "Retry Now",
     loadingProducts: "Loading products...",
-    addedToCart: "Added to cart successfully!",
+    addedToCart: "Product added to cart successfully",
     addedToWishlist: "Added to wishlist!",
     removedFromWishlist: "Removed from wishlist!",
     currency: "EGP"
@@ -106,7 +106,7 @@ const shopTranslations = {
     errorDesc: "حدث خطأ ما أثناء جلب المنتجات. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.",
     retryBtn: "إعادة المحاولة",
     loadingProducts: "جاري تحميل المنتجات...",
-    addedToCart: "تمت إضافة المنتج إلى السلة!",
+    addedToCart: "تمت إضافة المنتج إلى السلة بنجاح",
     addedToWishlist: "تمت الإضافة للمفضلة!",
     removedFromWishlist: "تمت الإزالة من المفضلة!",
     currency: "ج.م"
@@ -192,10 +192,7 @@ export default function Shop() {
     e.stopPropagation();
     if (product.in_stock === false || product.stock === 0) return;
     addItem(product);
-    showToast(
-      `${t("addedToCart")} - ${product.name?.[language] || product.name?.en || product.name?.ar || ""}`,
-      "success"
-    );
+    showToast(t("addedToCart"), "success");
   };
 
   const categoriesList = useMemo(() => {

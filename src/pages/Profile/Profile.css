@@ -258,7 +258,9 @@
   outline-offset: 2px;
 }
 
-.profile-dashboard-btn {
+.profile-dashboard-btn,
+.profile-dashboard-btn:link,
+.profile-dashboard-btn:visited {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -272,24 +274,35 @@
   border-radius: var(--radius-md);
   text-decoration: none;
   cursor: pointer;
-  transition: all var(--transition);
+  transition: background-color 0.22s ease, border-color 0.22s ease,
+    color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
   box-shadow: 0 4px 12px rgba(101, 88, 211, 0.22);
   outline: none;
   box-sizing: border-box;
 }
 
-.profile-dashboard-btn:hover {
+.profile-dashboard-btn:hover,
+.profile-dashboard-btn:focus {
   background-color: var(--brand-purple-hover, #5244c5);
   border-color: var(--brand-purple-hover, #5244c5);
+  color: var(--text-white, #ffffff);
+  text-decoration: none;
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(101, 88, 211, 0.3);
 }
 
 .profile-dashboard-btn:active {
+  background-color: var(--brand-purple-hover, #5244c5);
+  border-color: var(--brand-purple-hover, #5244c5);
+  color: var(--text-white, #ffffff);
+  text-decoration: none;
   transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(101, 88, 211, 0.24);
 }
 
 .profile-dashboard-btn:focus-visible {
+  color: var(--text-white, #ffffff);
+  text-decoration: none;
   outline: 2px solid var(--brand-purple, #6558d3);
   outline-offset: 2px;
 }
@@ -341,6 +354,230 @@
 .profile-input:focus {
   border-color: var(--primary);
   outline: none;
+}
+
+/* ==========================================================================
+   Collapsible Update Password Section (inside Edit Profile mode only)
+   ========================================================================== */
+.profile-password-section {
+  padding: 0 2.5rem 2rem 2.5rem;
+  box-sizing: border-box;
+}
+
+.profile-password-toggle-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: inherit;
+  text-align: start;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-password-toggle-bar:hover,
+.profile-password-toggle-bar.is-open {
+  border-color: var(--brand-purple, #6558d3);
+  background-color: rgba(101, 88, 211, 0.04);
+  box-shadow: 0 2px 10px rgba(101, 88, 211, 0.08);
+}
+
+.profile-password-toggle-bar.is-open {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.profile-password-toggle-main {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.profile-password-toggle-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--light-purple, rgba(101, 88, 211, 0.12));
+  color: var(--brand-purple, #6558d3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.profile-password-toggle-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.profile-password-toggle-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.profile-password-toggle-hint {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.profile-password-chevron {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.profile-password-chevron.is-open {
+  transform: rotate(180deg);
+  color: var(--brand-purple, #6558d3);
+}
+
+.profile-password-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease,
+    visibility 0.28s ease;
+}
+
+.profile-password-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.profile-password-collapse-inner {
+  overflow: hidden;
+}
+
+.profile-password-panel-body {
+  padding: 1.5rem 1.25rem 1.25rem 1.25rem;
+  background-color: var(--surface);
+  border: 1px solid var(--brand-purple, #6558d3);
+  border-top: none;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  box-sizing: border-box;
+}
+
+.profile-password-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.profile-password-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  text-align: start;
+  min-width: 0;
+}
+
+.profile-password-field-full {
+  grid-column: 1 / -1;
+}
+
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-field-input {
+  margin-top: 0;
+  padding-block: 11px;
+  padding-left: 14px;
+  padding-right: 44px;
+  border-radius: var(--radius-md);
+  background-color: var(--background);
+}
+
+.password-field-input.has-error {
+  border-color: var(--danger);
+  background-color: rgba(220, 38, 38, 0.03);
+}
+
+.profile-password-toggle {
+  position: absolute;
+  right: 10px;
+  left: auto;
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition);
+}
+
+.profile-password-toggle:hover {
+  color: var(--brand-purple, #6558d3);
+}
+
+.profile-field-error {
+  color: var(--danger);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.profile-password-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.profile-password-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 767.98px) {
+  .profile-password-section {
+    padding: 0 1.15rem 1.5rem 1.15rem;
+  }
+
+  .profile-password-toggle-bar {
+    padding: 0.9rem 1rem;
+  }
+
+  .profile-password-panel-body {
+    padding: 1.25rem 1rem 1rem 1rem;
+  }
+
+  .profile-password-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .profile-password-actions {
+    justify-content: stretch;
+  }
+
+  .profile-password-submit-btn {
+    width: 100%;
+  }
 }
 
 /* Modal Styling (kept for reusable confirmation dialogs) */

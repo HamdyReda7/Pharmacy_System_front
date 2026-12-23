@@ -97,11 +97,9 @@ export default function Wishlist() {
       e.stopPropagation();
       if (product.in_stock === false || product.stock === 0) return;
       addItem(product);
-      const productName =
-        product.name?.[language] || product.name?.en || product.name?.ar || "";
-      showToast(`${t("favorites.addedToCart")} - ${productName}`, "success");
+      showToast(t("favorites.addedToCart"), "success");
     },
-    [addItem, t, language, showToast]
+    [addItem, t, showToast]
   );
 
   const openQuickView = (product, e) => {
