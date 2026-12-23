@@ -1,0 +1,274 @@
+@import "../../admin/Batches/Batches.css";
+@import "../../admin/Employees/Employees.css";
+
+.pharmacist-batches-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.batches-management-container[dir="rtl"] .pharmacist-batches-header-row > div,
+.batches-management-container[dir="rtl"] .dashboard-page-title,
+.batches-management-container[dir="rtl"] .dashboard-page-subtitle {
+  text-align: right;
+}
+
+.batches-management-container[dir="ltr"] .pharmacist-batches-header-row > div,
+.batches-management-container[dir="ltr"] .dashboard-page-title,
+.batches-management-container[dir="ltr"] .dashboard-page-subtitle {
+  text-align: left;
+}
+
+/* Unified Toolbar Search & Filter Sizing + RTL/LTR Alignment */
+.batches-management-container .batches-search-input {
+  height: 39px;
+  box-sizing: border-box;
+}
+
+.batches-management-container[dir="rtl"] .batches-search-input {
+  text-align: right;
+}
+
+.batches-management-container[dir="ltr"] .batches-search-input {
+  text-align: left;
+}
+
+.batches-barcode-cell {
+  font-family: monospace;
+  font-size: 0.84rem;
+  color: var(--text-secondary, #64748b);
+  white-space: nowrap;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* Batch Details Modal RTL/LTR Container & Item Alignment */
+.batch-modal-container[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+.batch-modal-container[dir="rtl"] .batch-modal-body,
+.batch-modal-container[dir="rtl"] .batch-details-sections,
+.batch-modal-container[dir="rtl"] .batch-details-grid {
+  direction: rtl;
+  text-align: right;
+}
+
+.batch-modal-container[dir="rtl"] .batch-details-section,
+.batch-modal-container[dir="rtl"] .batch-section-title,
+.batch-modal-container[dir="rtl"] .batch-detail-item {
+  direction: rtl;
+  align-items: flex-start;
+  text-align: right;
+}
+
+.batch-modal-container[dir="rtl"] .batch-detail-item .label,
+.batch-modal-container[dir="rtl"] .batch-detail-item .value,
+.batch-modal-container[dir="rtl"] .batch-detail-item .value.ltr-value,
+.batch-modal-container[dir="rtl"] .batch-detail-item .value.final-price-value,
+.batch-modal-container[dir="rtl"] .batch-detail-item .status-badge,
+.batch-modal-container[dir="rtl"] .batch-detail-item .batch-alert-badge {
+  text-align: right;
+  align-self: flex-start;
+  justify-content: flex-start;
+}
+
+.batch-modal-container[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+}
+
+.batch-modal-container[dir="ltr"] .batch-modal-body,
+.batch-modal-container[dir="ltr"] .batch-details-sections,
+.batch-modal-container[dir="ltr"] .batch-details-grid {
+  direction: ltr;
+  text-align: left;
+}
+
+.batch-modal-container[dir="ltr"] .batch-details-section,
+.batch-modal-container[dir="ltr"] .batch-section-title,
+.batch-modal-container[dir="ltr"] .batch-detail-item {
+  direction: ltr;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.batch-modal-container[dir="ltr"] .batch-detail-item .label,
+.batch-modal-container[dir="ltr"] .batch-detail-item .value,
+.batch-modal-container[dir="ltr"] .batch-detail-item .value.ltr-value,
+.batch-modal-container[dir="ltr"] .batch-detail-item .value.final-price-value,
+.batch-modal-container[dir="ltr"] .batch-detail-item .status-badge,
+.batch-modal-container[dir="ltr"] .batch-detail-item .batch-alert-badge {
+  text-align: left;
+  align-self: flex-start;
+  justify-content: flex-start;
+}
+
+/* Batch Add / Edit Form Modal */
+.batch-form-modal-content {
+  max-width: 640px;
+  width: 95%;
+}
+
+.batch-form-modal-content .admin-modal-header {
+  padding: 20px 24px;
+}
+
+.batch-form-modal-content .admin-modal-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.batch-form-modal-content .admin-modal-footer {
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.batch-form-modal-content[dir="rtl"] .admin-modal-header > div,
+.batch-form-modal-content[dir="rtl"] .admin-form-group,
+.batch-form-modal-content[dir="rtl"] .admin-form-label {
+  text-align: right;
+  align-items: stretch;
+}
+
+.batch-form-modal-content[dir="rtl"] .admin-form-input {
+  text-align: right;
+  direction: rtl;
+}
+
+.batch-form-modal-content[dir="ltr"] .admin-modal-header > div,
+.batch-form-modal-content[dir="ltr"] .admin-form-group,
+.batch-form-modal-content[dir="ltr"] .admin-form-label {
+  text-align: left;
+  align-items: stretch;
+}
+
+.batch-form-modal-content[dir="ltr"] .admin-form-input {
+  text-align: left;
+  direction: ltr;
+}
+
+/* Searchable Product Selector inside BatchFormModal */
+.batch-product-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.batch-product-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.batch-product-search-icon {
+  position: absolute;
+  color: var(--text-secondary, #94a3b8);
+  pointer-events: none;
+}
+
+.batch-form-modal-content[dir="rtl"] .batch-product-search-icon {
+  right: 12px;
+}
+
+.batch-form-modal-content[dir="ltr"] .batch-product-search-icon {
+  left: 12px;
+}
+
+.batch-form-modal-content[dir="rtl"] .batch-product-search-input {
+  padding-right: 36px;
+}
+
+.batch-form-modal-content[dir="ltr"] .batch-product-search-input {
+  padding-left: 36px;
+}
+
+.batch-product-readonly-box {
+  padding: 12px 14px;
+  background-color: var(--background, #f8fafc);
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 8px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+}
+
+.batch-mobile-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-light, #e2e8f0);
+}
+
+.batch-mobile-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border-light, #e2e8f0);
+  background-color: var(--surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.batch-mobile-action-btn:hover {
+  background-color: var(--background, #f8fafc);
+  border-color: var(--brand-purple, #6558d3);
+  color: var(--brand-purple, #6558d3);
+}
+
+@media (max-width: 768px) {
+  .pharmacist-batches-header-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pharmacist-add-batch-btn {
+    width: 100%;
+  }
+
+  .batches-management-container .batches-filter-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .batches-management-container .batches-filter-actions .status-filter-select {
+    flex: 1;
+    min-width: 140px;
+  }
+}
+
+@media (max-width: 560px) {
+  .batch-form-modal-content .admin-modal-header {
+    padding: 16px 18px;
+  }
+
+  .batch-form-modal-content .admin-modal-body {
+    padding: 18px;
+  }
+
+  .batch-form-modal-content .admin-modal-footer {
+    padding: 14px 18px;
+  }
+}

@@ -71,13 +71,13 @@
 }
 
 .why-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-md);
-  border-color: rgba(15, 118, 110, 0.15);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px -4px rgba(36, 43, 54, 0.08), 0 4px 6px -2px rgba(36, 43, 54, 0.04);
+  border-color: rgba(101, 88, 211, 0.35);
 }
 
 .why-card:focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--brand-purple);
   outline-offset: 4px;
 }
 
@@ -85,8 +85,8 @@
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background-color: rgba(15, 118, 110, 0.05); /* Soft primary tint */
-  color: var(--primary);
+  background-color: var(--light-purple);
+  color: var(--brand-purple);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,7 +98,7 @@
 
 .why-card:hover .why-icon-wrapper {
   transform: scale(1.1) rotate(3deg);
-  background-color: var(--primary);
+  background-color: var(--brand-purple);
   color: var(--text-white);
 }
 

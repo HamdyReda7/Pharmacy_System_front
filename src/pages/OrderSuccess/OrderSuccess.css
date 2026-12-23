@@ -77,14 +77,14 @@
 }
 
 .success-order-badge {
-  background-color: rgba(15, 118, 110, 0.08);
-  color: var(--primary);
+  background-color: var(--light-purple);
+  color: var(--brand-purple);
   padding: 6px 14px;
   border-radius: var(--radius-round);
   font-weight: 700;
   font-size: 0.9rem;
   margin-bottom: 1rem;
-  border: 1px solid rgba(15, 118, 110, 0.15);
+  border: 1px solid rgba(101, 88, 211, 0.2);
 }
 
 .success-description {
@@ -126,15 +126,16 @@
 }
 
 .success-action-btn.primary-btn {
-  background-color: var(--primary);
+  background-color: var(--brand-purple);
   color: var(--text-white);
-  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
+  box-shadow: 0 4px 12px rgba(101, 88, 211, 0.25);
 }
 
 .success-action-btn.primary-btn:hover {
+  background-color: var(--brand-purple-hover);
   opacity: 0.95;
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.25);
+  box-shadow: 0 6px 18px rgba(101, 88, 211, 0.35);
 }
 
 .success-action-btn.secondary-btn {

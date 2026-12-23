@@ -46,22 +46,25 @@ export const normalizeOrder = (order) => {
 export const orderService = {
   /**
    * Submit checkout order to the backend.
-   * @param {Object} orderData - Order information with items list
+   * POST /api/orders
+   * @param {Object} orderData - Order payload matching API contract
    * @param {string} token - User's authorization token
+   * @param {string} [language="ar"] - Active UI language
    * @returns {Promise<Object>} API response
    */
-  async createOrder(orderData, token) {
-    const response = await api.post("/order", orderData, {
+  async createOrder(orderData, token, language = "ar") {
+    const response = await api.post("/orders", orderData, {
       headers: {
         Authorization: `Bearer ${token}`,
-        Accept: "application/json"
+        Accept: "application/json",
+        "Accept-Language": language,
       }
     });
     return response.data;
   },
 
   /**
-   * Get all orders of the authenticated user.
+   * Get all orders of the authenticated user (legacy helper preserved).
    * @param {string} token - User's authorization token
    * @returns {Promise<Array>} List of normalized orders
    */
@@ -76,6 +79,55 @@ export const orderService = {
       return response.data.data.map(normalizeOrder);
     }
     return [];
+  },
+
+  /**
+   * Get paginated orders for the authenticated customer.
+   * GET /api/orders?page={page}
+   */
+  async getCustomerOrders(page = 1, token, language = "ar") {
+    const response = await api.get(`/orders?page=${Number(page) || 1}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/json",
+        "Accept-Language": language,
+      },
+    });
+    return response.data;
+  },
+
+  /**
+   * Get full details for a single authenticated customer order.
+   * GET /api/orders/{order_id}
+   */
+  async getCustomerOrderById(orderId, token, language = "ar") {
+    const response = await api.get(`/orders/${orderId}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/json",
+        "Accept-Language": language,
+      },
+    });
+    return response.data;
+  },
+
+  /**
+   * Cancel a pending customer order.
+   * POST /api/orders/{order_id}/cancel
+   */
+  async cancelCustomerOrder(orderId, token, language = "ar") {
+    const response = await api.post(
+      `/orders/${orderId}/cancel`,
+      {},
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/json",
+          "Accept-Language": language,
+        },
+      }
+    );
+    return response.data;
   },
 
   /**

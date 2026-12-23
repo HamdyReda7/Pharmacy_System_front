@@ -1,9 +1,11 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import useTranslation from "../../hooks/useTranslation";
+import { usePublicPharmacy } from "../../context/PublicPharmacyContext";
 import { FiCheckCircle, FiShoppingBag, FiHome } from "react-icons/fi";
+import "../Shop/Shop.css";
 import "./OrderSuccess.css";
 
 const localTranslations = {
@@ -11,7 +13,8 @@ const localTranslations = {
     heroTitle: "Order Success",
     title: "Order Submitted Successfully 🎉",
     description: "Your order has been sent successfully. Our team will contact you shortly to confirm your order.",
-    thankYou: "Thank you for shopping with PharmaCare!",
+    thankYouWithName: "Thank you for shopping with {name}!",
+    thankYou: "Thank you for shopping with us!",
     orderNumber: "Order #{id}",
     continueShopping: "Continue Shopping",
     backToHome: "Back to Home"
@@ -20,7 +23,8 @@ const localTranslations = {
     heroTitle: "نجاح الطلب",
     title: "تم تقديم الطلب بنجاح 🎉",
     description: "تم إرسال طلبك بنجاح. سيتصل بك فريقنا قريبًا لتأكيد طلبك.",
-    thankYou: "شكراً لتسوقك مع فارماكير!",
+    thankYouWithName: "شكراً لتسوقك مع {name}!",
+    thankYou: "شكراً لتسوقك معنا!",
     orderNumber: "طلب رقم #{id}",
     continueShopping: "الاستمرار في التسوق",
     backToHome: "العودة للرئيسية"
@@ -29,6 +33,7 @@ const localTranslations = {
 
 export default function OrderSuccess() {
   const { language } = useTranslation();
+  const { pharmacyName } = usePublicPharmacy();
   const location = useLocation();
 
   const isRTL = useMemo(() => {
@@ -43,8 +48,17 @@ export default function OrderSuccess() {
     return text;
   };
 
-  // Prepare component to handle optional order number from router state or query parameters
+  // Prepare component to handle optional order number and toast message from router state
   const orderId = location.state?.orderId || null;
+  const [toastMessage, setToastMessage] = useState(
+    () => location.state?.toastMessage || null
+  );
+
+  useEffect(() => {
+    if (!toastMessage) return undefined;
+    const timer = setTimeout(() => setToastMessage(null), 5000);
+    return () => clearTimeout(timer);
+  }, [toastMessage]);
 
   return (
     <div className="order-success-page" dir={isRTL ? "rtl" : "ltr"}>
@@ -73,7 +87,11 @@ export default function OrderSuccess() {
           )}
 
           <p className="success-description">{t("description")}</p>
-          <p className="success-thankyou-text">{t("thankYou")}</p>
+          <p className="success-thankyou-text">
+            {pharmacyName
+              ? t("thankYouWithName", { name: pharmacyName })
+              : t("thankYou")}
+          </p>
 
           <div className="success-actions-container">
             <Link to="/shop" className="success-action-btn primary-btn">
@@ -90,6 +108,15 @@ export default function OrderSuccess() {
       </main>
 
       <Footer />
+
+      {toastMessage && (
+        <div className="toast-notification success animate-toast-slide" role="status">
+          <div className="toast-content">
+            <FiCheckCircle className="toast-icon" style={{ color: "var(--success)" }} />
+            <span>{toastMessage}</span>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

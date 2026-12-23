@@ -1,12 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import useTranslation from "../../hooks/useTranslation";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { 
   FiMail, 
   FiLock, 
   FiEye, 
   FiEyeOff, 
-  FiArrowLeft, 
   FiLogIn, 
   FiActivity,
   FiAlertCircle,
@@ -14,13 +13,22 @@ import {
 } from "react-icons/fi";
 import { authService } from "../../services/authService";
 import { useAuth } from "../../context/AuthContext";
-import { getRoleRedirectPath } from "../../utils/roleRedirect";
+import { getRoleRedirectPath, normalizeRole } from "../../utils/roleRedirect";
+import AuthBrand from "../../components/AuthBrand/AuthBrand";
 import "../Shop/Shop.css";
 import "./Login.css";
+
+const getSafeRedirectFrom = (fromState) => {
+  if (typeof fromState !== "string") return null;
+  const trimmed = fromState.trim();
+  if (!trimmed.startsWith("/") || trimmed.startsWith("//")) return null;
+  return trimmed;
+};
 
 export default function Login() {
   const { t, language } = useTranslation();
   const navigate = useNavigate();
+  const location = useLocation();
   const { login, isAuthenticated, user } = useAuth();
 
   const [email, setEmail] = useState("");
@@ -31,21 +39,43 @@ export default function Login() {
 
   useEffect(() => {
     if (isAuthenticated && user) {
-      const redirectPath = getRoleRedirectPath(user.role);
+      const safeFrom = getSafeRedirectFrom(location.state?.from);
+      const redirectPath =
+        normalizeRole(user.role) === "user" && safeFrom
+          ? safeFrom
+          : getRoleRedirectPath(user.role);
       navigate(redirectPath, { replace: true });
     }
-  }, [isAuthenticated, user, navigate]);
+  }, [isAuthenticated, user, navigate, location.state?.from]);
 
   const [isLoading, setIsLoading] = useState(false);
-  const [toast, setToast] = useState(null);
+  const [toast, setToast] = useState(() =>
+    location.state?.toastError
+      ? { message: location.state.toastError, type: "error" }
+      : null
+  );
+  const toastTimerRef = useRef(null);
   const [errors, setErrors] = useState({
     email: "",
     password: ""
   });
 
+  useEffect(() => {
+    if (location.state?.toastError) {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+      toastTimerRef.current = setTimeout(() => {
+        setToast(null);
+      }, 5000);
+    }
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, [location.state?.toastError]);
+
   const showToastMessage = (message, type = "success") => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     setToast({ message, type });
-    setTimeout(() => {
+    toastTimerRef.current = setTimeout(() => {
       setToast(null);
     }, 4000);
   };
@@ -107,18 +137,36 @@ export default function Login() {
       const responseData = await authService.login({ email, password });
 
       if (responseData.success) {
-        // Save to AuthContext which handles state & localStorage sync
-        login(responseData.data, responseData.token);
+        let resolvedUser = responseData.data || null;
+
+        // Fallback: if login response does not include role, fetch profile before redirecting
+        if (!resolvedUser?.role && responseData.token) {
+          try {
+            const profileRes = await authService.getProfile(responseData.token, language);
+            if (profileRes?.data) {
+              resolvedUser = profileRes.data;
+            }
+          } catch (profileErr) {
+            console.error("Failed to fetch user profile after login:", profileErr);
+          }
+        }
+
+        // Save to AuthContext which handles state & sessionStorage sync
+        login(resolvedUser, responseData.token);
 
         showToastMessage(
           language === "ar" ? "تم تسجيل الدخول بنجاح!" : "Login successful!",
           "success"
         );
 
-        // Determine redirection route based on user role and navigate immediately
-        const userRole = responseData.data?.role;
-        const redirectPath = getRoleRedirectPath(userRole);
-        navigate(redirectPath);
+        // Determine redirection route based on user role (or safe checkout return path for customers)
+        const userRole = resolvedUser?.role;
+        const safeFrom = getSafeRedirectFrom(location.state?.from);
+        const redirectPath =
+          normalizeRole(userRole) === "user" && safeFrom
+            ? safeFrom
+            : getRoleRedirectPath(userRole);
+        navigate(redirectPath, { replace: true });
       } else {
         showToastMessage(responseData.message || (language === "ar" ? "فشل تسجيل الدخول." : "Login failed."), "error");
       }
@@ -171,15 +219,9 @@ export default function Login() {
       {/* Left Side: Form Section */}
       <div className="login-form-side">
         <div className="login-form-wrapper">
-          
-          {/* Back to Home Link */}
-          <Link to="/" className="login-back-btn" aria-label={t("login.backHome")}>
-            <FiArrowLeft className="back-arrow-icon" size={16} />
-            <span>{t("login.backHome")}</span>
-          </Link>
-
           {/* Login Card Panel */}
           <div className="login-card">
+            <AuthBrand />
             
             {/* Premium Badge */}
             <div className="login-badge" role="status">

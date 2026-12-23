@@ -20,8 +20,8 @@
    SaaS-style Subscription Card Layout
    ========================================================================== */
 .subscription-card {
-  background: linear-gradient(135deg, #F3FAF9 0%, #E6F3F1 100%); /* Pale cyan theme gradient */
-  border: 1px solid var(--border-light);
+  background: linear-gradient(135deg, #FFFFFF 0%, #F1F0FF 100%);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   padding: 4rem 3rem;
   display: flex;
@@ -45,13 +45,13 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background-color: var(--primary);
+  background-color: var(--brand-purple);
   color: var(--text-white);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 1.75rem;
-  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.2);
+  box-shadow: 0 8px 20px rgba(101, 88, 211, 0.25);
   transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
@@ -110,13 +110,13 @@
 }
 
 .subscription-input:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.1);
+  border-color: var(--brand-purple);
+  box-shadow: 0 0 0 4px rgba(101, 88, 211, 0.15);
   outline: none;
 }
 
 .subscription-btn {
-  background-color: var(--primary);
+  background-color: var(--brand-purple);
   color: var(--text-white);
   border: none;
   height: 56px;
@@ -125,7 +125,7 @@
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
+  box-shadow: 0 4px 12px rgba(101, 88, 211, 0.25);
   transition: background-color var(--transition), transform 0.2s ease, box-shadow var(--transition);
   display: flex;
   align-items: center;
@@ -135,8 +135,8 @@
 }
 
 .subscription-btn:hover {
-  background-color: var(--primary-hover);
-  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.3);
+  background-color: var(--brand-purple-hover);
+  box-shadow: 0 6px 16px rgba(101, 88, 211, 0.35);
   transform: translateY(-2px);
 }
 

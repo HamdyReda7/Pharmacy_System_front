@@ -1,31 +1,26 @@
-import React, { useState, useEffect, useRef } from "react";
-import { useCart } from "react-use-cart";
+import { useState, useEffect, useRef } from "react";
+import { useCart } from "../../context/CartContext";
 import {
   FiX,
-  FiCheckCircle,
-  FiInfo,
   FiShoppingBag,
   FiStar,
   FiHeart as FiHeartOutline,
-  FiAlertTriangle,
-  FiThermometer,
-  FiList,
   FiBookOpen,
-  FiArchive,
   FiShare2,
   FiPlus,
   FiMinus,
-  FiLayers,
-  FiTrendingUp,
   FiChevronDown,
   FiActivity
 } from "react-icons/fi";
 import "./QuickViewModal.css";
+import { PRODUCT_FALLBACK_IMAGE } from "../../services/productService";
+import { resolveProductDescription } from "../../utils/productDescription";
 
 export default function QuickViewModal({
   product,
   language,
   wishlist,
+  isWishlistPending = false,
   onToggleWishlist,
   onAddToCart,
   onClose
@@ -39,17 +34,10 @@ export default function QuickViewModal({
 
   const [openAccordions, setOpenAccordions] = useState({
     overview: true,
-    benefits: false,
-    usage: false,
-    ingredients: false,
-    warnings: false,
-    storage: false,
-    specifications: false,
-    seo: false,
-    related: false
+    usage: false
   });
 
-  const isWishlisted = wishlist.includes(activeProduct.id);
+  const isWishlisted = wishlist.some((id) => String(id) === String(activeProduct.id));
   const isRtl = language === "ar";
 
   // Keep local active product updated if the prop changes
@@ -181,7 +169,7 @@ export default function QuickViewModal({
 
   // Add to Cart Coordination with Quantities
   const handleAddToCartClick = (e) => {
-    if (activeProduct.stock === 0) return;
+    if (activeProduct.in_stock === false || activeProduct.stock === 0) return;
 
     // Incremental addition of items (quantity - 1) directly using react-use-cart
     if (quantity > 1) {
@@ -192,95 +180,44 @@ export default function QuickViewModal({
     onAddToCart(activeProduct, e);
   };
 
-  // Related product click handler
-  const handleRelatedClick = (relatedProd) => {
-    setActiveProduct(relatedProd);
-    setModalActiveImageIdx(0);
-    setQuantity(1);
-    setIsZoomed(false);
-    
-    // Smooth scroll modal back to top when switching products
-    if (modalRef.current) {
-      modalRef.current.scrollTo({ top: 0, behavior: "smooth" });
-    }
-  };
-
   // Local Translations Helper
   const t = (key) => {
     const translations = {
       en: {
-        brand: "Brand",
-        category: "Category",
-        country: "Origin",
         usage: "How to Use",
-        warnings: "Warnings & Precautions",
-        storage: "Storage Instructions",
-        benefits: "Benefits & Features",
         sizes: "Available Sizes",
-        activeIngredients: "Active Ingredients",
         prescriptionRequired: "Prescription Required",
         prescriptionNotRequired: "Over-the-Counter",
-        specifications: "Specifications",
         currency: "EGP",
         inStock: "In Stock",
         outOfStock: "Out of Stock",
         addToCart: "Add to Cart",
         off: "OFF",
         overview: "Product Overview",
-        ingredients: "Active Ingredients",
-        seoDescription: "SEO Description & Details",
-        relatedProducts: "Related Products",
-        sku: "SKU",
-        form: "Form",
         reviews: "reviews",
-        prescription: "Prescription Status",
         quantity: "Quantity",
         wishlist: "Wishlist",
         share: "Share",
         linkCopied: "Link Copied!",
-        noWarnings: "No specific warnings. Consult a doctor if you have specific medical conditions.",
-        noStorage: "Store in a dry place below 25°C. Keep out of reach of children.",
-        noUsage: "Follow standard directions or doctor instructions.",
-        noBenefits: "Premium quality pharmaceutical formulation.",
-        noIngredients: "Standard pharmaceutical components.",
-        seoText: "Buy {product} online at the best price. {brand} pharmacy products are highly effective. Category: {category}. Sku: {sku}. Form: {form}. Made in {country}."
+        noUsage: "Follow standard directions or doctor instructions."
       },
       ar: {
-        brand: "العلامة التجارية",
-        category: "الفئة",
-        country: "بلد المنشأ",
         usage: "طريقة الاستخدام",
-        warnings: "التحذيرات والاحتياطات",
-        storage: "تعليمات التخزين",
-        benefits: "الفوائد والمميزات",
         sizes: "الأحجام المتوفرة",
-        activeIngredients: "المواد الفعالة",
         prescriptionRequired: "يتطلب وصفة طبية",
         prescriptionNotRequired: "بدون وصفة طبية",
-        specifications: "المواصفات",
         currency: "ج.م",
         inStock: "متوفر",
         outOfStock: "نفذت الكمية",
         addToCart: "أضف إلى السلة",
         off: "خصم",
         overview: "نظرة عامة على المنتج",
-        ingredients: "المواد الفعالة والتركيب",
-        seoDescription: "تفاصيل ووصف السيو",
-        relatedProducts: "منتجات ذات صلة",
-        sku: "رمز المنتج (SKU)",
-        form: "الشكل الدوائي",
         reviews: "تقييمات",
-        prescription: "حالة الوصفة الطبية",
         quantity: "الكمية",
         wishlist: "المفضلة",
         share: "مشاركة",
         linkCopied: "تم نسخ الرابط!",
-        noWarnings: "لا توجد تحذيرات خاصة. استشر الطبيب إذا كان لديك حالة صحية خاصة.",
-        noStorage: "يُحفظ في مكان جاف أقل من 25 درجة مئوية. يُحفظ بعيداً عن متناول الأطفال.",
-        noUsage: "اتبع الإرشادات الطبية أو الطريقة المدونة على العبوة.",
-        noBenefits: "تركيبة دوائية ممتازة عالية الجودة.",
-        noIngredients: "المكونات الدوائية القياسية للمنتج.",
-        seoText: "اشترِ {product} عبر الإنترنت بأفضل سعر. منتجات صيدلية {brand} عالية الفعالية. الفئة: {category}. الرمز: {sku}. الشكل الدوائي: {form}. صنع في {country}."
+        noUsage: "اتبع الإرشادات الطبية أو الطريقة المدونة على العبوة."
       }
     };
     return translations[language]?.[key] || translations["en"][key] || key;
@@ -326,125 +263,17 @@ export default function QuickViewModal({
     return stars;
   };
 
-  // Generate related products
-  const getRelatedProducts = (prod) => {
-    const brandStr = getBrand(prod, "en");
-    const brandAr = getBrand(prod, "ar");
-    const categoryStr = getCategory(prod, "en");
-    const categoryAr = getCategory(prod, "ar");
-    
-    return [
-      {
-        id: `${prod.id}-rel1`,
-        name: {
-          en: `${brandStr} Advanced Care Formula`,
-          ar: `${brandAr} تركيبة العناية المتقدمة`
-        },
-        brand: prod.brand,
-        category: prod.category,
-        price: Math.round(prod.price * 0.85),
-        old_price: prod.price,
-        discount_percentage: 15,
-        rating: 4.7,
-        reviews_count: 32,
-        stock: 15,
-        thumbnail: prod.thumbnail,
-        images: prod.images || [prod.thumbnail],
-        description: {
-          en: `High-efficacy daily formula matching standard ${categoryStr} guidelines. Engineered for maximum absorption and safety.`,
-          ar: `تركيبة يومية عالية الفعالية تطابق معايير ${categoryAr}. مصممة لأقصى درجات الامتصاص والأمان.`
-        },
-        country: prod.country || "UK",
-        sku: `${prod.sku || "PROD"}-REL1`,
-        usage: {
-          en: `Take one capsule daily with food, or as directed by a healthcare professional.`,
-          ar: `تناول كبسولة واحدة يوميًا مع الطعام، أو حسب إرشادات الطبيب.`
-        },
-        storage: {
-          en: `Store in a cool dry place. Keep container tightly closed.`,
-          ar: `يحفظ في مكان بارد وجاف. حافظ على إغلاق العبوة بإحكام.`
-        },
-        benefits: {
-          en: ["Improves overall health", "Fast absorption rate", "Clinically tested"],
-          ar: ["يحسن الصحة العامة", "معدل امتصاص سريع", "مختبر سريرياً"]
-        },
-        warnings: {
-          en: `Keep out of reach of children. Consult a physician before use if pregnant or nursing.`,
-          ar: `يُحفظ بعيدًا عن متناول الأطفال. استشر الطبيب قبل الاستخدام في حالة الحمل أو الرضاعة.`
-        },
-        specifications: {
-          Prescription: "Not Required",
-          Form: prod.specifications?.Form || "Capsules",
-          "Active Ingredient": prod.specifications?.["Active Ingredient"] || "Multivitamins"
-        }
-      },
-      {
-        id: `${prod.id}-rel2`,
-        name: {
-          en: `${brandStr} Professional Strength`,
-          ar: `${brandAr} القوة المهنية`
-        },
-        brand: prod.brand,
-        category: prod.category,
-        price: Math.round(prod.price * 1.2),
-        rating: 4.9,
-        reviews_count: 15,
-        stock: 5,
-        thumbnail: prod.thumbnail,
-        images: prod.images || [prod.thumbnail],
-        description: {
-          en: `Professional strength dosage recommended for therapeutic administration. Formulated under strict pharmaceutical standards.`,
-          ar: `جرعة علاجية احترافية يوصى بها للاستخدام العلاجي. تم تركيبها وفقاً لمعايير الصيدلة الصارمة.`
-        },
-        country: prod.country || "UK",
-        sku: `${prod.sku || "PROD"}-REL2`,
-        usage: {
-          en: `To be taken under medical supervision. Avoid doubling doses.`,
-          ar: `يؤخذ تحت إشراف طبي. تجنب مضاعفة الجرعات.`
-        },
-        storage: {
-          en: `Store between 15°C and 25°C away from direct moisture.`,
-          ar: `يحفظ في درجة حرارة بين 15 و 25 درجة مئوية بعيداً عن الرطوبة المباشرة.`
-        },
-        benefits: {
-          en: ["Maximum potency", "Recommended by doctors", "Quality guaranteed"],
-          ar: ["أقصى قدر من الفعالية", "موصى به من قبل الأطباء", "جودة مضمونة"]
-        },
-        warnings: {
-          en: `Do not exceed the recommended dose. Report any side effects immediately.`,
-          ar: `لا تتجاوز الجرعة الموصى بها. أبلغ عن أي أعراض جانبية فوراً.`
-        },
-        specifications: {
-          Prescription: "Required",
-          Form: prod.specifications?.Form || "Tablets",
-          "Active Ingredient": prod.specifications?.["Active Ingredient"] || "Active Formula"
-        }
-      }
-    ];
+  const displayImages = activeProduct.images?.length ? activeProduct.images : [activeProduct.thumbnail || PRODUCT_FALLBACK_IMAGE];
+  const activeImage = displayImages[modalActiveImageIdx] || activeProduct.thumbnail || PRODUCT_FALLBACK_IMAGE;
+  const hasDiscount = Boolean(activeProduct.has_discount);
+  const hasStockCount = activeProduct.stock !== null && activeProduct.stock !== undefined;
+  const inStock = activeProduct.in_stock ?? (hasStockCount ? activeProduct.stock > 0 : true);
+  const { text: productDescription, dir: descriptionDir } = resolveProductDescription(activeProduct, language);
+
+  const handleImageError = (e) => {
+    e.currentTarget.onerror = null;
+    e.currentTarget.src = PRODUCT_FALLBACK_IMAGE;
   };
-
-  // SEO Description Text Generator
-  const getSeoText = () => {
-    const textTemplate = t("seoText");
-    const nameStr = activeProduct.name[language] || activeProduct.name.en;
-    const brandStr = getBrand(activeProduct, language);
-    const catStr = getCategory(activeProduct, language);
-    const skuStr = activeProduct.sku || "N/A";
-    const formStr = activeProduct.specifications?.Form || "N/A";
-    const countryStr = activeProduct.country || (language === "ar" ? "المملكة المتحدة" : "UK");
-
-    return textTemplate
-      .replace("{product}", nameStr)
-      .replace("{brand}", brandStr)
-      .replace("{category}", catStr)
-      .replace("{sku}", skuStr)
-      .replace("{form}", formStr)
-      .replace("{country}", countryStr);
-  };
-
-  const displayImages = activeProduct.images || [activeProduct.thumbnail];
-  const activeImage = displayImages[modalActiveImageIdx] || activeProduct.thumbnail;
-  const relatedProducts = getRelatedProducts(activeProduct);
 
   return (
     <div
@@ -484,15 +313,16 @@ export default function QuickViewModal({
               <img
                 key={modalActiveImageIdx}
                 src={activeImage}
-                alt={activeProduct.name[language] || activeProduct.name.en}
+                alt={activeProduct.name?.[language] || activeProduct.name?.en || activeProduct.name?.ar || ""}
                 className="modal-main-image"
                 style={{
                   transformOrigin: zoomOrigin,
                   transform: isZoomed ? "scale(1.8)" : "scale(1)",
                 }}
                 loading="lazy"
+                onError={handleImageError}
               />
-              {activeProduct.discount_percentage > 0 && (
+              {hasDiscount && activeProduct.discount_percentage > 0 && (
                 <span className="modal-discount-badge">
                   {activeProduct.discount_percentage}% {t("off")}
                 </span>
@@ -509,7 +339,7 @@ export default function QuickViewModal({
                     onClick={() => setModalActiveImageIdx(idx)}
                     aria-label={`View image ${idx + 1}`}
                   >
-                    <img src={imgUrl} alt={`Thumbnail view ${idx + 1}`} loading="lazy" />
+                    <img src={imgUrl} alt={`Thumbnail view ${idx + 1}`} loading="lazy" onError={handleImageError} />
                   </button>
                 ))}
               </div>
@@ -519,22 +349,32 @@ export default function QuickViewModal({
           {/* 2. Primary Information Pane */}
           <div className="modal-info-area">
             <div className="modal-meta-row">
-              <span className="brand-badge">{getBrand(activeProduct, language)}</span>
-              <span className="category-text">{getCategory(activeProduct, language)}</span>
+              {getBrand(activeProduct, language) && (
+                <span className="brand-badge">{getBrand(activeProduct, language)}</span>
+              )}
+              {getCategory(activeProduct, language) && (
+                <span className="category-text">{getCategory(activeProduct, language)}</span>
+              )}
             </div>
 
             <h2 className="modal-product-title">
-              {activeProduct.name[language] || activeProduct.name.en}
+              {activeProduct.name?.[language] || activeProduct.name?.en || activeProduct.name?.ar || ""}
             </h2>
 
             <div className="modal-rating-row">
-              <div className="stars-wrapper">
-                {renderStars(activeProduct.rating)}
-              </div>
-              <span className="reviews-text">
-                {activeProduct.rating} ({activeProduct.reviews_count} {t("reviews")})
-              </span>
-              <span className="meta-separator">•</span>
+              {activeProduct.rating !== null && activeProduct.rating !== undefined && activeProduct.rating > 0 && (
+                <>
+                  <div className="stars-wrapper">
+                    {renderStars(activeProduct.rating)}
+                  </div>
+                  {activeProduct.reviews_count !== null && activeProduct.reviews_count !== undefined && (
+                    <span className="reviews-text">
+                      {activeProduct.rating} ({activeProduct.reviews_count} {t("reviews")})
+                    </span>
+                  )}
+                  <span className="meta-separator">•</span>
+                </>
+              )}
               <span
                 className={`prescription-badge ${
                   activeProduct.specifications?.Prescription === "Required" ? "required" : "free"
@@ -550,27 +390,22 @@ export default function QuickViewModal({
             <div className="modal-pricing-box">
               <div className="prices">
                 <span className="current-price">
-                  {activeProduct.price} {t("currency")}
+                  {activeProduct.final_price ?? activeProduct.price} {t("currency")}
                 </span>
-                {activeProduct.old_price && (
+                {hasDiscount && (activeProduct.selling_price ?? activeProduct.old_price) !== null && (
                   <span className="old-price">
-                    {activeProduct.old_price} {t("currency")}
+                    {activeProduct.selling_price ?? activeProduct.old_price} {t("currency")}
                   </span>
                 )}
               </div>
 
-              <span className={`stock-indicator ${activeProduct.stock > 0 ? "in-stock" : "out-of-stock"}`}>
-                {activeProduct.stock > 0
-                  ? `${t("inStock")} (${activeProduct.stock})`
+              <span className={`stock-indicator ${inStock ? "in-stock" : "out-of-stock"}`}>
+                {inStock
+                  ? hasStockCount
+                    ? `${t("inStock")} (${activeProduct.stock})`
+                    : t("inStock")
                   : t("outOfStock")}
               </span>
-            </div>
-
-            {/* Short Description */}
-            <div className="short-description-box">
-              <p>
-                {activeProduct.description?.[language] || activeProduct.description?.en || ""}
-              </p>
             </div>
 
             {/* Sizes Selection Row */}
@@ -598,7 +433,7 @@ export default function QuickViewModal({
                 <button
                   className="qty-btn"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  disabled={quantity <= 1 || activeProduct.stock === 0}
+                  disabled={quantity <= 1 || !inStock}
                   aria-label="Decrease quantity"
                 >
                   <FiMinus />
@@ -607,7 +442,7 @@ export default function QuickViewModal({
                 <button
                   className="qty-btn"
                   onClick={() => setQuantity((q) => q + 1)}
-                  disabled={quantity >= activeProduct.stock || activeProduct.stock === 0}
+                  disabled={!inStock || (hasStockCount && quantity >= activeProduct.stock)}
                   aria-label="Increase quantity"
                 >
                   <FiPlus />
@@ -631,16 +466,36 @@ export default function QuickViewModal({
               <button
                 className="modal-add-to-cart-btn"
                 onClick={handleAddToCartClick}
-                disabled={activeProduct.stock === 0}
+                disabled={!inStock}
               >
                 <FiShoppingBag size={20} />
                 <span>{t("addToCart")}</span>
               </button>
 
               <button
+                type="button"
                 className={`modal-wishlist-btn ${isWishlisted ? "active" : ""}`}
                 onClick={(e) => onToggleWishlist(activeProduct.id, e)}
-                aria-label={t("wishlist")}
+                disabled={isWishlistPending}
+                aria-busy={isWishlistPending}
+                aria-label={
+                  isWishlisted
+                    ? language === "ar"
+                      ? "إزالة من المفضلة"
+                      : "Remove from Favorites"
+                    : language === "ar"
+                    ? "إضافة إلى المفضلة"
+                    : "Add to Favorites"
+                }
+                title={
+                  isWishlisted
+                    ? language === "ar"
+                      ? "إزالة من المفضلة"
+                      : "Remove from Favorites"
+                    : language === "ar"
+                    ? "إضافة إلى المفضلة"
+                    : "Add to Favorites"
+                }
               >
                 <FiHeartOutline
                   className="heart-icon"
@@ -654,67 +509,39 @@ export default function QuickViewModal({
           {/* 3. Accordions Content Area */}
           <div className="modal-accordions-area">
             <div className="accordions-list">
-              {/* Accordion 1: Overview */}
-              <div className={`accordion-item ${openAccordions.overview ? "open" : ""}`}>
-                <button
-                  className="accordion-header"
-                  onClick={() => toggleAccordion("overview")}
-                  aria-expanded={openAccordions.overview}
-                >
-                  <span className="accordion-header-title">
-                    <FiBookOpen />
-                    {t("overview")}
-                  </span>
-                  <FiChevronDown className="accordion-chevron" />
-                </button>
-                <div className="accordion-content">
-                  <div className="accordion-card">
-                    <p className="accordion-card-text">
-                      {activeProduct.description?.[language] || activeProduct.description?.en || ""}
-                    </p>
+              {/* Accordion 1: Overview (only rendered when actual product description exists) */}
+              {productDescription && (
+                <div className={`accordion-item ${openAccordions.overview ? "open" : ""}`}>
+                  <button
+                    className="accordion-header"
+                    onClick={() => toggleAccordion("overview")}
+                    aria-expanded={openAccordions.overview}
+                  >
+                    <span className="accordion-header-title">
+                      <FiBookOpen />
+                      {t("overview")}
+                    </span>
+                    <FiChevronDown className="accordion-chevron" />
+                  </button>
+                  <div className="accordion-content">
+                    <div
+                      className={`accordion-card ${descriptionDir === "rtl" ? "is-rtl" : "is-ltr"}`}
+                      dir={descriptionDir}
+                    >
+                      <p
+                        className={`accordion-card-text product-description-text ${
+                          descriptionDir === "rtl" ? "is-rtl" : "is-ltr"
+                        }`}
+                        dir={descriptionDir}
+                      >
+                        {productDescription}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
 
-              {/* Accordion 2: Benefits */}
-              <div className={`accordion-item ${openAccordions.benefits ? "open" : ""}`}>
-                <button
-                  className="accordion-header"
-                  onClick={() => toggleAccordion("benefits")}
-                  aria-expanded={openAccordions.benefits}
-                >
-                  <span className="accordion-header-title">
-                    <FiCheckCircle />
-                    {t("benefits")}
-                  </span>
-                  <FiChevronDown className="accordion-chevron" />
-                </button>
-                <div className="accordion-content">
-                  <div className="benefits-grid">
-                    {activeProduct.benefits?.[language] && activeProduct.benefits[language].length > 0 ? (
-                      activeProduct.benefits[language].map((benefit, idx) => (
-                        <div key={idx} className="benefit-card-bullet">
-                          <FiCheckCircle className="benefit-check-icon" />
-                          <span className="benefit-text">{benefit}</span>
-                        </div>
-                      ))
-                    ) : activeProduct.benefits?.en && activeProduct.benefits.en.length > 0 ? (
-                      activeProduct.benefits.en.map((benefit, idx) => (
-                        <div key={idx} className="benefit-card-bullet">
-                          <FiCheckCircle className="benefit-check-icon" />
-                          <span className="benefit-text">{benefit}</span>
-                        </div>
-                      ))
-                    ) : (
-                      <div className="accordion-card">
-                        <p className="accordion-card-text">{t("noBenefits")}</p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Accordion 3: Usage */}
+              {/* Accordion 2: Usage */}
               <div className={`accordion-item ${openAccordions.usage ? "open" : ""}`}>
                 <button
                   className="accordion-header"
@@ -728,194 +555,16 @@ export default function QuickViewModal({
                   <FiChevronDown className="accordion-chevron" />
                 </button>
                 <div className="accordion-content">
-                  <div className="accordion-card">
-                    <p className="accordion-card-text">
+                  <div
+                    className={`accordion-card ${isRtl ? "is-rtl" : "is-ltr"}`}
+                    dir={isRtl ? "rtl" : "ltr"}
+                  >
+                    <p
+                      className={`accordion-card-text usage-text ${isRtl ? "is-rtl" : "is-ltr"}`}
+                      dir={isRtl ? "rtl" : "ltr"}
+                    >
                       {activeProduct.usage?.[language] || activeProduct.usage?.en || t("noUsage")}
                     </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Accordion 4: Ingredients */}
-              <div className={`accordion-item ${openAccordions.ingredients ? "open" : ""}`}>
-                <button
-                  className="accordion-header"
-                  onClick={() => toggleAccordion("ingredients")}
-                  aria-expanded={openAccordions.ingredients}
-                >
-                  <span className="accordion-header-title">
-                    <FiLayers />
-                    {t("ingredients")}
-                  </span>
-                  <FiChevronDown className="accordion-chevron" />
-                </button>
-                <div className="accordion-content">
-                  <div className="accordion-card">
-                    <p className="accordion-card-text">
-                      <strong>{t("activeIngredients")}:</strong>{" "}
-                      {activeProduct.specifications?.["Active Ingredient"] || t("noIngredients")}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Accordion 5: Warnings */}
-              <div className={`accordion-item ${openAccordions.warnings ? "open" : ""}`}>
-                <button
-                  className="accordion-header"
-                  onClick={() => toggleAccordion("warnings")}
-                  aria-expanded={openAccordions.warnings}
-                >
-                  <span className="accordion-header-title">
-                    <FiAlertTriangle />
-                    {t("warnings")}
-                  </span>
-                  <FiChevronDown className="accordion-chevron" />
-                </button>
-                <div className="accordion-content">
-                  <div className="safety-warning-card">
-                    <FiAlertTriangle className="warning-icon" size={24} />
-                    <p className="accordion-card-text" style={{ color: "var(--danger)" }}>
-                      {activeProduct.warnings?.[language] || activeProduct.warnings?.en || t("noWarnings")}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Accordion 6: Storage */}
-              <div className={`accordion-item ${openAccordions.storage ? "open" : ""}`}>
-                <button
-                  className="accordion-header"
-                  onClick={() => toggleAccordion("storage")}
-                  aria-expanded={openAccordions.storage}
-                >
-                  <span className="accordion-header-title">
-                    <FiThermometer />
-                    {t("storage")}
-                  </span>
-                  <FiChevronDown className="accordion-chevron" />
-                </button>
-                <div className="accordion-content">
-                  <div className="storage-info-card">
-                    <FiThermometer className="storage-icon" size={24} />
-                    <p className="accordion-card-text">
-                      {activeProduct.storage?.[language] || activeProduct.storage?.en || t("noStorage")}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Accordion 7: Specifications */}
-              <div className={`accordion-item ${openAccordions.specifications ? "open" : ""}`}>
-                <button
-                  className="accordion-header"
-                  onClick={() => toggleAccordion("specifications")}
-                  aria-expanded={openAccordions.specifications}
-                >
-                  <span className="accordion-header-title">
-                    <FiList />
-                    {t("specifications")}
-                  </span>
-                  <FiChevronDown className="accordion-chevron" />
-                </button>
-                <div className="accordion-content">
-                  <div className="specifications-table-grid">
-                    <div className="spec-table-row">
-                      <span className="spec-label">{t("brand")}</span>
-                      <span className="spec-value">{getBrand(activeProduct, language)}</span>
-                    </div>
-                    <div className="spec-table-row">
-                      <span className="spec-label">{t("category")}</span>
-                      <span className="spec-value">{getCategory(activeProduct, language)}</span>
-                    </div>
-                    <div className="spec-table-row">
-                      <span className="spec-label">{t("country")}</span>
-                      <span className="spec-value">{activeProduct.country || "UK"}</span>
-                    </div>
-                    <div className="spec-table-row">
-                      <span className="spec-label">{t("prescription")}</span>
-                      <span className="spec-value">
-                        {activeProduct.specifications?.Prescription === "Required"
-                          ? t("prescriptionRequired")
-                          : t("prescriptionNotRequired")}
-                      </span>
-                    </div>
-                    {activeProduct.specifications?.Form && (
-                      <div className="spec-table-row">
-                        <span className="spec-label">{t("form")}</span>
-                        <span className="spec-value">{activeProduct.specifications.Form}</span>
-                      </div>
-                    )}
-                    {activeProduct.sku && (
-                      <div className="spec-table-row">
-                        <span className="spec-label">{t("sku")}</span>
-                        <span className="spec-value">{activeProduct.sku}</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Accordion 8: SEO Description */}
-              <div className={`accordion-item ${openAccordions.seo ? "open" : ""}`}>
-                <button
-                  className="accordion-header"
-                  onClick={() => toggleAccordion("seo")}
-                  aria-expanded={openAccordions.seo}
-                >
-                  <span className="accordion-header-title">
-                    <FiTrendingUp />
-                    {t("seoDescription")}
-                  </span>
-                  <FiChevronDown className="accordion-chevron" />
-                </button>
-                <div className="accordion-content">
-                  <div className="accordion-card">
-                    <p className="accordion-card-text" style={{ fontStyle: "italic" }}>
-                      {getSeoText()}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Accordion 9: Related Products */}
-              <div className={`accordion-item ${openAccordions.related ? "open" : ""}`}>
-                <button
-                  className="accordion-header"
-                  onClick={() => toggleAccordion("related")}
-                  aria-expanded={openAccordions.related}
-                >
-                  <span className="accordion-header-title">
-                    <FiShoppingBag />
-                    {t("relatedProducts")}
-                  </span>
-                  <FiChevronDown className="accordion-chevron" />
-                </button>
-                <div className="accordion-content">
-                  <div className="related-products-grid">
-                    {relatedProducts.map((relProd) => (
-                      <div
-                        key={relProd.id}
-                        className="related-product-card"
-                        onClick={() => handleRelatedClick(relProd)}
-                      >
-                        <img
-                          src={relProd.thumbnail}
-                          alt={relProd.name[language] || relProd.name.en}
-                          className="related-product-thumb"
-                          loading="lazy"
-                        />
-                        <span className="related-product-brand">
-                          {getBrand(relProd, language)}
-                        </span>
-                        <h4 className="related-product-title">
-                          {relProd.name[language] || relProd.name.en}
-                        </h4>
-                        <div className="related-product-price">
-                          {relProd.price} {t("currency")}
-                        </div>
-                      </div>
-                    ))}
                   </div>
                 </div>
               </div>

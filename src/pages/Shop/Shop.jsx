@@ -1,19 +1,18 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Shop.css";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import useTranslation from "../../hooks/useTranslation";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import QuickViewModal from "../../components/QuickViewModal/QuickViewModal";
-import { useCart } from "react-use-cart";
+import MobileViewToggle from "../../components/MobileViewToggle/MobileViewToggle";
+import { useCart } from "../../context/CartContext";
 import { useWishlist } from "../../context/WishlistContext";
 import { productService } from "../../services/productService";
 import {
   FiSearch,
   FiX,
-  FiChevronLeft,
-  FiChevronRight,
   FiShoppingBag,
   FiStar,
   FiTrendingUp,
@@ -33,8 +32,12 @@ const shopTranslations = {
     categories: "Categories",
     offers: "Offers Only",
     featured: "Featured Products",
-    searchPlaceholder: "Search by product name, brand, or category...",
-    all: "All Categories",
+    searchPlaceholder: "Search products...",
+    all: "All Products",
+    viewMode: "View mode",
+    gridView: "Two columns",
+    singleView: "Single column",
+    filterByCategory: "Categories",
     sortLabel: "Sort By",
     sortNewest: "Newest",
     sortPriceLowHigh: "Price: Low to High",
@@ -73,8 +76,12 @@ const shopTranslations = {
     categories: "الفئات",
     offers: "العروض فقط",
     featured: "المنتجات المميزة",
-    searchPlaceholder: "ابحث باسم المنتج، العلامة التجارية، أو الفئة...",
-    all: "جميع الفئات",
+    searchPlaceholder: "ابحث عن منتج...",
+     all: "كل المنتجات",
+    viewMode: "طريقة العرض",
+    gridView: "عمودين (منتجين)",
+    singleView: "عمود واحد (منتج)",
+    filterByCategory: "الأقسام",
     sortLabel: "ترتيب حسب",
     sortNewest: "الأحدث",
     sortPriceLowHigh: "السعر: من الأقل إلى الأعلى",
@@ -108,10 +115,10 @@ const shopTranslations = {
 
 export default function Shop() {
   const navigate = useNavigate();
-  const { language } = useTranslation();
+  const { language, t: globalT } = useTranslation();
   const { addItem } = useCart();
-  const { wishlistItems, isFavorite, toggleWishlist } = useWishlist();
-  
+  const { wishlistItems, isFavorite, isPending, toggleWishlist } = useWishlist();
+
   const isRTL = useMemo(() => {
     return language === "ar" || document.documentElement.dir === "rtl";
   }, [language]);
@@ -119,15 +126,15 @@ export default function Shop() {
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
-  
+
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [sortBy, setSortBy] = useState("newest");
-  const [currentPage, setCurrentPage] = useState(1);
-  
+  const [mobileViewMode, setMobileViewMode] = useState("grid"); // "grid" (2 cols default) | "single" (1 col)
+
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [cartToast, setCartToast] = useState(null); 
-  const [toastType, setToastType] = useState("success"); 
+  const [cartToast, setCartToast] = useState(null);
+  const [toastType, setToastType] = useState("success");
 
   const gridRef = useRef(null);
 
@@ -139,11 +146,11 @@ export default function Shop() {
     return text;
   };
 
-  const fetchProducts = async () => {
+  const fetchProducts = async ({ force = false } = {}) => {
     setIsLoading(true);
     setError(null);
     try {
-      const data = await productService.getProducts();
+      const data = await productService.getProducts({ force });
       setProducts(data);
     } catch (err) {
       console.error("Error loading products:", err);
@@ -165,39 +172,55 @@ export default function Shop() {
     }, 3000);
   };
 
-  const handleToggleWishlist = (productId, e) => {
+  const handleToggleWishlist = async (productId, e) => {
     e.stopPropagation();
-    const product = products.find(p => p.id === productId);
+    const product = products.find(p => String(p.id) === String(productId)) || selectedProduct;
     if (!product) return;
-    const isFav = isFavorite(productId);
-    toggleWishlist(product);
-    showToast(t(isFav ? "removedFromWishlist" : "addedToWishlist"), isFav ? "info" : "success");
+    const result = await toggleWishlist(product);
+    if (result?.reason === "unauthenticated") {
+      navigate("/login", { state: { toastError: globalT("favorites.loginRequired") } });
+      return;
+    }
+    if (result?.ok) {
+      showToast(result.message, result.action === "removed" ? "info" : "success");
+    } else if (result?.reason === "error") {
+      showToast(result.message || globalT("favorites.actionError"), "error");
+    }
   };
 
   const handleAddToCart = (product, e) => {
     e.stopPropagation();
-    if (product.stock === 0) return;
+    if (product.in_stock === false || product.stock === 0) return;
     addItem(product);
-    showToast(`${t("addedToCart")} - ${product.name[language] || product.name.en}`, "success");
+    showToast(
+      `${t("addedToCart")} - ${product.name?.[language] || product.name?.en || product.name?.ar || ""}`,
+      "success"
+    );
   };
 
   const categoriesList = useMemo(() => {
     const map = new Map();
     products.forEach(p => {
       if (p.category && p.category.slug) {
-        map.set(p.category.slug, p.category.name);
+        const existing = map.get(p.category.slug);
+        if (existing) {
+          existing.count += 1;
+        } else {
+          map.set(p.category.slug, {
+            slug: p.category.slug,
+            name: p.category.name,
+            count: 1,
+          });
+        }
       }
     });
-    return Array.from(map.entries()).map(([slug, name]) => ({
-      slug,
-      name
-    }));
+    return Array.from(map.values());
   }, [products]);
 
   const stats = useMemo(() => {
     const total = products.length;
     const catCount = categoriesList.length;
-    const offers = products.filter(p => p.is_offer).length;
+    const offers = products.filter(p => p.has_discount).length;
     const featured = products.filter(p => p.is_featured).length;
     return { total, catCount, offers, featured };
   }, [products, categoriesList]);
@@ -215,36 +238,38 @@ export default function Shop() {
         const nameEn = (p.name?.en || "").toLowerCase();
         const nameAr = (p.name?.ar || "").toLowerCase();
         const brand = (p.brand || "").toLowerCase();
+        const barcode = (p.barcode || "").toLowerCase();
         const catEn = (p.category?.name?.en || "").toLowerCase();
         const catAr = (p.category?.name?.ar || "").toLowerCase();
-        const subEn = (p.subcategory?.en || "").toLowerCase();
-        const subAr = (p.subcategory?.ar || "").toLowerCase();
+        const descEn = (p.description?.en || "").toLowerCase();
+        const descAr = (p.description?.ar || "").toLowerCase();
 
-        return nameEn.includes(q) || 
-               nameAr.includes(q) || 
-               brand.includes(q) || 
-               catEn.includes(q) || 
-               catAr.includes(q) ||
-               subEn.includes(q) ||
-               subAr.includes(q);
+        return nameEn.includes(q) ||
+          nameAr.includes(q) ||
+          brand.includes(q) ||
+          barcode.includes(q) ||
+          catEn.includes(q) ||
+          catAr.includes(q) ||
+          descEn.includes(q) ||
+          descAr.includes(q);
       });
     }
 
     switch (sortBy) {
       case "price-asc":
-        result.sort((a, b) => a.price - b.price);
+        result.sort((a, b) => (a.final_price ?? a.price) - (b.final_price ?? b.price));
         break;
       case "price-desc":
-        result.sort((a, b) => b.price - a.price);
+        result.sort((a, b) => (b.final_price ?? b.price) - (a.final_price ?? a.price));
         break;
       case "rating":
-        result.sort((a, b) => b.rating - a.rating);
+        result.sort((a, b) => (b.rating || 0) - (a.rating || 0));
         break;
       case "reviews":
-        result.sort((a, b) => b.reviews_count - a.reviews_count);
+        result.sort((a, b) => (b.reviews_count || 0) - (a.reviews_count || 0));
         break;
       case "offers":
-        result.sort((a, b) => (b.is_offer ? 1 : 0) - (a.is_offer ? 1 : 0));
+        result.sort((a, b) => (b.has_discount ? 1 : 0) - (a.has_discount ? 1 : 0));
         break;
       case "featured":
         result.sort((a, b) => (b.is_featured ? 1 : 0) - (a.is_featured ? 1 : 0));
@@ -258,34 +283,15 @@ export default function Shop() {
     return result;
   }, [products, selectedCategory, searchQuery, sortBy]);
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [selectedCategory, searchQuery, sortBy]);
-
-  const itemsPerPage = 8;
-  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
-  
-  const paginatedProducts = useMemo(() => {
-    const start = (currentPage - 1) * itemsPerPage;
-    return filteredProducts.slice(start, start + itemsPerPage);
-  }, [filteredProducts, currentPage]);
-
-  const handlePageChange = (page) => {
-    setCurrentPage(page);
-    if (gridRef.current) {
-      gridRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   const openQuickView = (product, e) => {
     e.stopPropagation();
-    
+
     // Check if the click target or its parent matches the "View Details" button, the card title, 
     // or the card image wrapper (excluding the hover quick-view button)
-    const isViewDetailsClick = e.target.closest(".btn-view-details") || 
-                               e.target.closest(".card-title") ||
-                               (e.target.closest(".card-image-wrapper") && !e.target.closest(".quick-view-hover-btn"));
-    
+    const isViewDetailsClick = e.target.closest(".btn-view-details") ||
+      e.target.closest(".card-title") ||
+      (e.target.closest(".card-image-wrapper") && !e.target.closest(".quick-view-hover-btn"));
+
     if (isViewDetailsClick) {
       navigate(`/product/${product.id}`);
     } else {
@@ -317,10 +323,10 @@ export default function Shop() {
             </span>
             <h1 className="shop-hero-title">{t("title")}</h1>
             <p className="shop-hero-description">{t("subtitle")}</p>
-            
+
             {/* Breadcrumb */}
             <div className="shop-hero-breadcrumb">
-              <span className="breadcrumb-link" onClick={handleClearFilters}>{t("home")}</span>
+              <Link to="/" className="breadcrumb-link">{t("home")}</Link>
               <span className="breadcrumb-separator">/</span>
               <span className="breadcrumb-active">{t("shop")}</span>
             </div>
@@ -386,7 +392,7 @@ export default function Shop() {
       {/* Main Grid Wrapper for scrolling */}
       <div ref={gridRef} className="shop-main-content">
         <div className="shop-container">
-          
+
           {/* 3. SEARCH + SORT BAR */}
           <div className="shop-toolbar-wrapper">
             <div className="search-bar-box">
@@ -405,45 +411,65 @@ export default function Shop() {
               )}
             </div>
 
-            {/* 5. SORT DROPDOWN */}
-            <div className="sort-dropdown-box">
-              <label htmlFor="shop-sort-select" className="sort-label">
-                {t("sortLabel")}:
-              </label>
-              <select
-                id="shop-sort-select"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
-                className="sort-select"
-              >
-                <option value="newest">{t("sortNewest")}</option>
-                <option value="price-asc">{t("sortPriceLowHigh")}</option>
-                <option value="price-desc">{t("sortPriceHighLow")}</option>
-                <option value="rating">{t("sortRating")}</option>
-                <option value="reviews">{t("sortReviews")}</option>
-                <option value="offers">{t("sortOffers")}</option>
-                <option value="featured">{t("sortFeatured")}</option>
-              </select>
+            {/* 5. SORT DROPDOWN + MOBILE VIEW TOGGLE */}
+            <div className="shop-controls-row">
+              <div className="sort-dropdown-box">
+                <label htmlFor="shop-sort-select" className="sort-label">
+                  {t("sortLabel")}:
+                </label>
+                <select
+                  id="shop-sort-select"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="sort-select"
+                >
+                  <option value="newest">{t("sortNewest")}</option>
+                  <option value="price-asc">{t("sortPriceLowHigh")}</option>
+                  <option value="price-desc">{t("sortPriceHighLow")}</option>
+                  <option value="rating">{t("sortRating")}</option>
+                  <option value="reviews">{t("sortReviews")}</option>
+                  <option value="offers">{t("sortOffers")}</option>
+                  <option value="featured">{t("sortFeatured")}</option>
+                </select>
+              </div>
+
+              <MobileViewToggle
+                value={mobileViewMode}
+                onChange={setMobileViewMode}
+                language={language}
+              />
             </div>
           </div>
 
-          {/* 4. CATEGORIES FILTER */}
-          <div className="categories-filter-wrapper">
-            <button
-              onClick={() => setSelectedCategory("all")}
-              className={`category-filter-btn ${selectedCategory === "all" ? "active" : ""}`}
-            >
-              {t("all")}
-            </button>
-            {categoriesList.map((cat) => (
+          {/* 4. REDESIGNED CATEGORIES FILTER */}
+          <div className="categories-filter-card" role="region" aria-label={t("filterByCategory")}>
+            <div className="categories-filter-wrapper">
               <button
-                key={cat.slug}
-                onClick={() => setSelectedCategory(cat.slug)}
-                className={`category-filter-btn ${selectedCategory === cat.slug ? "active" : ""}`}
+                type="button"
+                onClick={() => setSelectedCategory("all")}
+                aria-pressed={selectedCategory === "all"}
+                className={`category-filter-btn ${selectedCategory === "all" ? "active" : ""}`}
               >
-                {cat.name[language] || cat.name.en}
+                <span className="category-filter-label">{t("all")}</span>
+                {!isLoading && products.length > 0 && (
+                  <span className="category-filter-count">{products.length}</span>
+                )}
               </button>
-            ))}
+              {categoriesList.map((cat) => (
+                <button
+                  type="button"
+                  key={cat.slug}
+                  onClick={() => setSelectedCategory(cat.slug)}
+                  aria-pressed={selectedCategory === cat.slug}
+                  className={`category-filter-btn ${selectedCategory === cat.slug ? "active" : ""}`}
+                >
+                  <span className="category-filter-label">
+                    {cat.name?.[language] || cat.name?.en || cat.name?.ar}
+                  </span>
+                  <span className="category-filter-count">{cat.count}</span>
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* 6. PRODUCTS COUNTER */}
@@ -482,7 +508,7 @@ export default function Shop() {
                 <FiAlertCircle className="error-icon" />
                 <h3 className="error-title">{t("errorTitle")}</h3>
                 <p className="error-description">{error}</p>
-                <button className="error-retry-btn" onClick={fetchProducts}>
+                <button className="error-retry-btn" onClick={() => fetchProducts({ force: true })}>
                   {t("retryBtn")}
                 </button>
               </div>
@@ -502,13 +528,17 @@ export default function Shop() {
             )}
 
             {!isLoading && !error && filteredProducts.length > 0 && (
-              <div className="products-grid">
-                {paginatedProducts.map((product) => (
+              <div
+                className={`products-grid ${mobileViewMode === "single" ? "mobile-single-col" : "mobile-grid-col"
+                  }`}
+              >
+                {filteredProducts.map((product) => (
                   <ProductCard
                     key={product.id}
                     product={product}
                     language={language}
                     isWishlisted={isFavorite(product.id)}
+                    isWishlistPending={isPending(product.id)}
                     onToggleWishlist={handleToggleWishlist}
                     onQuickView={openQuickView}
                     onAddToCart={handleAddToCart}
@@ -517,43 +547,6 @@ export default function Shop() {
               </div>
             )}
           </div>
-
-          {/* 8. PAGINATION */}
-          {!isLoading && !error && totalPages > 1 && (
-            <div className="shop-pagination-wrapper">
-              <button
-                className="pagination-btn arrow-btn"
-                onClick={() => handlePageChange(currentPage - 1)}
-                disabled={currentPage === 1}
-                aria-label="Previous Page"
-              >
-                {isRTL ? <FiChevronRight /> : <FiChevronLeft />}
-                <span>{t("prev")}</span>
-              </button>
-
-              <div className="page-numbers-list">
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                  <button
-                    key={page}
-                    className={`pagination-btn page-num-btn ${currentPage === page ? "active" : ""}`}
-                    onClick={() => handlePageChange(page)}
-                  >
-                    {page}
-                  </button>
-                ))}
-              </div>
-
-              <button
-                className="pagination-btn arrow-btn"
-                onClick={() => handlePageChange(currentPage + 1)}
-                disabled={currentPage === totalPages}
-                aria-label="Next Page"
-              >
-                <span>{t("next")}</span>
-                {isRTL ? <FiChevronLeft /> : <FiChevronRight />}
-              </button>
-            </div>
-          )}
         </div>
       </div>
 
@@ -561,7 +554,11 @@ export default function Shop() {
       {cartToast && (
         <div className={`toast-notification ${toastType} animate-toast-slide`}>
           <div className="toast-content">
-            <FiCheckCircle className="toast-icon" />
+            {toastType === "error" ? (
+              <FiAlertCircle className="toast-icon" />
+            ) : (
+              <FiCheckCircle className="toast-icon" />
+            )}
             <span>{cartToast}</span>
           </div>
         </div>
@@ -573,6 +570,7 @@ export default function Shop() {
           product={selectedProduct}
           language={language}
           wishlist={wishlistItems.map(item => item.id)}
+          isWishlistPending={isPending(selectedProduct.id)}
           onToggleWishlist={handleToggleWishlist}
           onAddToCart={handleAddToCart}
           onClose={closeQuickView}

@@ -15,7 +15,51 @@ export function AuthProvider({ children }) {
     return savedToken;
   });
 
+  // Block protected routes only while resolving missing user/role from a stored token
+  const [isAuthLoading, setIsAuthLoading] = useState(() => {
+    const { user: savedUser, token: savedToken } = loadSession();
+    return Boolean(savedToken && (!savedUser || !savedUser.role));
+  });
+
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  // Hydrate and verify user profile/role on mount when a token exists
+  useEffect(() => {
+    let isMounted = true;
+
+    const verifySession = async () => {
+      if (!token) {
+        if (isMounted) setIsAuthLoading(false);
+        return;
+      }
+
+      try {
+        const res = await authService.getProfile(token);
+        const profileData = res?.data;
+        if (isMounted && profileData) {
+          setUser(profileData);
+          saveSession(profileData, token);
+        }
+      } catch (err) {
+        // 401/403 is handled by api.js interceptor; clear local state if unauthenticated
+        if (err?.response?.status === 401 || err?.response?.status === 403) {
+          if (isMounted) {
+            setUser(null);
+            setToken(null);
+            clearSession();
+          }
+        }
+      } finally {
+        if (isMounted) setIsAuthLoading(false);
+      }
+    };
+
+    verifySession();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [token]);
 
   // Monitor session token changes or deletion
   useEffect(() => {
@@ -43,6 +87,7 @@ export function AuthProvider({ children }) {
   const login = (userData, tokenValue) => {
     setUser(userData);
     setToken(tokenValue);
+    setIsAuthLoading(false);
     saveSession(userData, tokenValue);
   };
 
@@ -72,7 +117,18 @@ export function AuthProvider({ children }) {
   const isAuthenticated = !!token;
 
   return (
-    <AuthContext.Provider value={{ user, token, isAuthenticated, login, logout, updateUser, isLoggingOut }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        token,
+        isAuthenticated,
+        isAuthLoading,
+        login,
+        logout,
+        updateUser,
+        isLoggingOut,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

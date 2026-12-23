@@ -1,0 +1,111 @@
+@import "../../admin/Categories/Categories.css";
+
+/* Ensure RTL alignment on CategoryDetailsModal header when portaled to body */
+.category-modal-content[dir="rtl"],
+.category-modal-content[dir="rtl"] .category-modal-header,
+.category-modal-content[dir="rtl"] .category-modal-header > div,
+.category-modal-content[dir="rtl"] .category-modal-header h3,
+.category-modal-content[dir="rtl"] .category-modal-subtitle {
+  text-align: right;
+}
+
+.category-modal-content[dir="ltr"],
+.category-modal-content[dir="ltr"] .category-modal-header,
+.category-modal-content[dir="ltr"] .category-modal-header > div,
+.category-modal-content[dir="ltr"] .category-modal-header h3,
+.category-modal-content[dir="ltr"] .category-modal-subtitle {
+  text-align: left;
+}
+
+.category-modal-header > div {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   Responsive Enhancements for Pharmacist Categories
+   ========================================================================== */
+@media (max-width: 640px) {
+  .categories-management-container .categories-header-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .categories-management-container .categories-filters-group {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .categories-management-container .status-filter-select,
+  .categories-management-container .dashboard-refresh-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .category-modal-overlay {
+    padding: 0.65rem;
+  }
+
+  .category-modal-content {
+    max-height: 92vh;
+  }
+
+  .category-modal-header,
+  .category-modal-body {
+    padding: 1rem;
+  }
+
+  .category-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .category-modal-footer {
+    padding: 0.85rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .categories-management-container .pagination-row {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    gap: 0.65rem;
+  }
+
+  .categories-management-container .pagination-btn {
+    justify-content: center;
+  }
+
+  .category-modal-footer .category-btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Modal Details Loading Spinner (matching OfflineInvoices.css) */
+.invoice-modal-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  gap: 0.75rem;
+  text-align: center;
+  color: var(--text-secondary, #64748b);
+}
+
+.invoice-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border-light, #e2e8f0);
+  border-top-color: var(--brand-purple, #6558d3);
+  border-radius: 50%;
+  animation: invoiceSpin 0.8s linear infinite;
+}
+
+@keyframes invoiceSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

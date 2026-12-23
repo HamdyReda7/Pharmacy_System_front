@@ -1,9 +1,12 @@
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import useTranslation from "../../hooks/useTranslation";
-import { Link } from "react-router-dom";
-import { useCart } from "react-use-cart";
+import { Link, useNavigate } from "react-router-dom";
+import { useCart } from "../../context/CartContext";
+import { useAuth } from "../../context/AuthContext";
+import { usePublicPharmacy } from "../../context/PublicPharmacyContext";
+import { PRODUCT_FALLBACK_IMAGE } from "../../services/productService";
 import "./Card.css";
 import {
   FiTrash2,
@@ -11,7 +14,8 @@ import {
   FiPlus,
   FiShoppingBag,
   FiArrowLeft,
-  FiCheckCircle
+  FiCheckCircle,
+  FiRefreshCw
 } from "react-icons/fi";
 
 const localTranslations = {
@@ -36,6 +40,10 @@ const localTranslations = {
     grandTotal: "Grand Total",
     checkoutBtn: "Proceed to Checkout",
     free: "Free",
+    shippingLoading: "Loading...",
+    shippingError: "Unable to load shipping fee",
+    retry: "Retry",
+    guestCheckoutToast: "Please log in first to place your order.",
     currency: "EGP",
     outOfStock: "Out of Stock",
     inStock: "In Stock",
@@ -62,6 +70,10 @@ const localTranslations = {
     grandTotal: "المجموع الكلي",
     checkoutBtn: "متابعة عملية الدفع",
     free: "مجاني",
+    shippingLoading: "جاري التحميل...",
+    shippingError: "تعذر تحميل رسوم الشحن",
+    retry: "إعادة المحاولة",
+    guestCheckoutToast: "يجب تسجيل الدخول أولًا لإتمام الطلب.",
     currency: "ج.م",
     outOfStock: "نفذت الكمية",
     inStock: "متوفر",
@@ -71,6 +83,14 @@ const localTranslations = {
 
 export default function Card() {
   const { language } = useTranslation();
+  const navigate = useNavigate();
+  const { isAuthenticated, token } = useAuth();
+  const {
+    shippingFee,
+    loading: pharmacyLoading,
+    error: pharmacyError,
+    refetchSettings
+  } = usePublicPharmacy();
 
   const isRTL = useMemo(() => {
     return language === "ar" || document.documentElement.dir === "rtl";
@@ -127,14 +147,31 @@ export default function Card() {
     }, 0);
   }, [items]);
 
-  // Shipping Cost: Free over 300 EGP, otherwise 30 EGP
-  const shippingCost = useMemo(() => {
-    return cartTotal > 300 ? 0 : 30;
-  }, [cartTotal]);
+  // Shipping fee loaded dynamically from Public Pharmacy Settings API
+  const hasShippingFee =
+    !pharmacyLoading &&
+    !pharmacyError &&
+    typeof shippingFee === "number" &&
+    Number.isFinite(shippingFee) &&
+    shippingFee >= 0;
 
   const grandTotal = useMemo(() => {
-    return cartTotal + shippingCost;
-  }, [cartTotal, shippingCost]);
+    if (!hasShippingFee) return null;
+    return Number((cartTotal + shippingFee).toFixed(2));
+  }, [cartTotal, shippingFee, hasShippingFee]);
+
+  const handleProceedToCheckout = () => {
+    if (!isAuthenticated || !token) {
+      navigate("/login", {
+        state: {
+          toastError: t("guestCheckoutToast"),
+          from: "/checkout"
+        }
+      });
+      return;
+    }
+    navigate("/checkout");
+  };
 
   return (
     <div className="shop-page-wrapper" dir={isRTL ? "rtl" : "ltr"}>
@@ -187,18 +224,22 @@ export default function Card() {
 
                 <div className="cart-items-list-container">
                   {items.map((item) => {
-                    const hasDiscount = item.discount_percentage > 0;
+                    const hasDiscount = Boolean(item.has_discount ?? (item.discount_percentage > 0));
                     
                     return (
                       <article key={item.id} className="cart-item-card">
                         {/* Item Media */}
                         <div className="cart-item-image-wrapper">
                           <img
-                            src={item.thumbnail}
+                            src={item.thumbnail || PRODUCT_FALLBACK_IMAGE}
                             alt={getTranslated(item.name)}
                             className="cart-item-image"
+                            onError={(e) => {
+                              e.currentTarget.onerror = null;
+                              e.currentTarget.src = PRODUCT_FALLBACK_IMAGE;
+                            }}
                           />
-                          {hasDiscount && (
+                          {hasDiscount && item.discount_percentage > 0 && (
                             <span className="cart-item-discount-badge">
                               {item.discount_percentage}% {t("off")}
                             </span>
@@ -207,13 +248,17 @@ export default function Card() {
 
                         {/* Item Details */}
                         <div className="cart-item-details-pane">
-                          <div className="cart-item-meta">
-                            <span className="cart-item-brand">{item.brand}</span>
-                            <span className="cart-item-meta-dot">•</span>
-                            <span className="cart-item-category">
-                              {getTranslated(item.category?.name || item.category)}
-                            </span>
-                          </div>
+                          {(item.brand || item.category) && (
+                            <div className="cart-item-meta">
+                              {item.brand && <span className="cart-item-brand">{item.brand}</span>}
+                              {item.brand && item.category && <span className="cart-item-meta-dot">•</span>}
+                              {item.category && (
+                                <span className="cart-item-category">
+                                  {getTranslated(item.category?.name || item.category)}
+                                </span>
+                              )}
+                            </div>
+                          )}
 
                           <h3 className="cart-item-name">
                             {getTranslated(item.name)}
@@ -317,10 +362,24 @@ export default function Card() {
                     <div className="summary-line">
                       <span className="summary-line-label">{t("shipping")}</span>
                       <span className="summary-line-val">
-                        {shippingCost === 0 ? (
+                        {pharmacyLoading ? (
+                          <span className="shipping-status-text">{t("shippingLoading")}</span>
+                        ) : !hasShippingFee ? (
+                          <span className="shipping-error-inline">
+                            <span>{t("shippingError")}</span>
+                            <button
+                              type="button"
+                              className="shipping-retry-btn"
+                              onClick={() => refetchSettings({ force: true })}
+                            >
+                              <FiRefreshCw size={12} />
+                              <span>{t("retry")}</span>
+                            </button>
+                          </span>
+                        ) : shippingFee === 0 ? (
                           <span className="shipping-free-badge">{t("free")}</span>
                         ) : (
-                          `${formatPrice(shippingCost)} ${t("currency")}`
+                          `${formatPrice(shippingFee)} ${t("currency")}`
                         )}
                       </span>
                     </div>
@@ -328,17 +387,27 @@ export default function Card() {
                     <div className="summary-line grand-total-line">
                       <span className="summary-line-label">{t("grandTotal")}</span>
                       <span className="summary-line-val grand-total-price">
-                        {formatPrice(grandTotal)} {t("currency")}
+                        {pharmacyLoading ? (
+                          <span className="shipping-status-text">{t("shippingLoading")}</span>
+                        ) : grandTotal === null ? (
+                          "—"
+                        ) : (
+                          `${formatPrice(grandTotal)} ${t("currency")}`
+                        )}
                       </span>
                     </div>
                   </div>
 
                   {/* Summary CTA Buttons */}
                   <div className="summary-action-buttons-box">
-                    <Link to="/checkout" className="summary-checkout-btn primary-action-btn text-center">
+                    <button
+                      type="button"
+                      onClick={handleProceedToCheckout}
+                      className="summary-checkout-btn primary-action-btn text-center"
+                    >
                       <FiCheckCircle />
                       <span>{t("checkoutBtn")}</span>
-                    </Link>
+                    </button>
                     
                     <Link to="/shop" className="summary-continue-shopping-btn secondary-action-btn">
                       <FiArrowLeft />

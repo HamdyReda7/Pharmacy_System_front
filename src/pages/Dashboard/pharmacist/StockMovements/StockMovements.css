@@ -1,0 +1,157 @@
+@import "../../admin/Batches/Batches.css";
+
+.batches-management-container .batches-search-input {
+  height: 39px;
+  box-sizing: border-box;
+}
+
+.batches-management-container[dir="rtl"] .batches-search-input {
+  text-align: right;
+}
+
+.batches-management-container[dir="ltr"] .batches-search-input {
+  text-align: left;
+}
+
+.batches-barcode-cell {
+  font-family: monospace;
+  font-size: 0.84rem;
+  color: var(--text-secondary, #64748b);
+  white-space: nowrap;
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+/* Stock Movement Details Modal RTL/LTR Container & Item Alignment */
+.batch-modal-container[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+.batch-modal-container[dir="rtl"] .batch-modal-body,
+.batch-modal-container[dir="rtl"] .batch-details-sections,
+.batch-modal-container[dir="rtl"] .batch-details-grid {
+  direction: rtl;
+  text-align: right;
+}
+
+.batch-modal-container[dir="rtl"] .batch-details-section,
+.batch-modal-container[dir="rtl"] .batch-section-title,
+.batch-modal-container[dir="rtl"] .batch-detail-item,
+.batch-modal-container[dir="rtl"] .movement-notes-box {
+  direction: rtl;
+  align-items: flex-start;
+  text-align: right;
+}
+
+.batch-modal-container[dir="rtl"] .batch-detail-item .label,
+.batch-modal-container[dir="rtl"] .batch-detail-item .value,
+.batch-modal-container[dir="rtl"] .batch-detail-item .value.ltr-value,
+.batch-modal-container[dir="rtl"] .batch-detail-item .movement-type-badge,
+.batch-modal-container[dir="rtl"] .batch-detail-item .qty-change-pill,
+.batch-modal-container[dir="rtl"] .movement-notes-label,
+.batch-modal-container[dir="rtl"] .movement-notes-text {
+  text-align: right;
+  align-self: flex-start;
+  justify-content: flex-start;
+}
+
+.batch-modal-container[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+}
+
+.batch-modal-container[dir="ltr"] .batch-modal-body,
+.batch-modal-container[dir="ltr"] .batch-details-sections,
+.batch-modal-container[dir="ltr"] .batch-details-grid {
+  direction: ltr;
+  text-align: left;
+}
+
+.batch-modal-container[dir="ltr"] .batch-details-section,
+.batch-modal-container[dir="ltr"] .batch-section-title,
+.batch-modal-container[dir="ltr"] .batch-detail-item,
+.batch-modal-container[dir="ltr"] .movement-notes-box {
+  direction: ltr;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.batch-modal-container[dir="ltr"] .batch-detail-item .label,
+.batch-modal-container[dir="ltr"] .batch-detail-item .value,
+.batch-modal-container[dir="ltr"] .batch-detail-item .value.ltr-value,
+.batch-modal-container[dir="ltr"] .batch-detail-item .movement-type-badge,
+.batch-modal-container[dir="ltr"] .batch-detail-item .qty-change-pill,
+.batch-modal-container[dir="ltr"] .movement-notes-label,
+.batch-modal-container[dir="ltr"] .movement-notes-text {
+  text-align: left;
+  align-self: flex-start;
+  justify-content: flex-start;
+}
+
+.movement-notes-box {
+  padding: 0.9rem 1rem;
+  background-color: var(--background, #f8fafc);
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 8px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.movement-notes-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary, #64748b);
+}
+
+.movement-notes-text {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-primary, #0f172a);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.stock-movement-mobile-actions {
+  display: flex;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-light, #e2e8f0);
+}
+
+.stock-movement-mobile-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border-light, #e2e8f0);
+  background-color: var(--surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.stock-movement-mobile-action-btn:hover {
+  background-color: var(--background, #f8fafc);
+  border-color: var(--brand-purple, #6558d3);
+  color: var(--brand-purple, #6558d3);
+}
+
+@media (max-width: 768px) {
+  .batches-management-container .batches-filter-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .batches-management-container .batches-filter-actions .status-filter-select {
+    flex: 1;
+    min-width: 140px;
+  }
+}

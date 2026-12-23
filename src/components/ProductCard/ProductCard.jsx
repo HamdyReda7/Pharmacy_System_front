@@ -1,16 +1,18 @@
-import React from "react";
 import { FiEye, FiShoppingBag, FiStar, FiHeart as FiHeartOutline } from "react-icons/fi";
+import { PRODUCT_FALLBACK_IMAGE } from "../../services/productService";
 
 export default function ProductCard({
   product,
   language,
   isWishlisted,
+  isWishlistPending = false,
   onToggleWishlist,
   onQuickView,
   onAddToCart
 }) {
-  const hasDiscount = product.discount_percentage > 0;
-  const inStock = product.stock > 0;
+  const hasDiscount = Boolean(product.has_discount);
+  const hasStockCount = product.stock !== null && product.stock !== undefined;
+  const inStock = product.in_stock ?? (hasStockCount ? product.stock > 0 : true);
 
   const renderStars = (rating) => {
     const stars = [];
@@ -35,21 +37,32 @@ export default function ProductCard({
     return stars;
   };
 
-  const getBrand = (product, lang) => {
-    if (typeof product?.brand === "object") {
-      return product.brand[lang] ?? product.brand.en ?? "";
+  const getLocalized = (field) => {
+    if (!field) return "";
+    if (typeof field === "object") {
+      return field[language] || field.en || field.ar || "";
     }
-    return product?.brand ?? "";
+    return String(field);
   };
 
-  const getCategory = (product, lang) => {
-    if (product?.category?.name) {
-      return product.category.name[lang] ?? product.category.name.en ?? "";
+  const getCategory = (prod) => {
+    if (prod?.category?.name) {
+      return getLocalized(prod.category.name);
     }
-    if (typeof product?.category === "object") {
-      return product.category[lang] ?? product.category.en ?? "";
-    }
-    return product?.category ?? "";
+    return getLocalized(prod?.category);
+  };
+
+  const brandText = getLocalized(product?.brand || product?.manufacturer);
+  const categoryText = getCategory(product);
+  const productName = getLocalized(product?.name);
+  const shortDesc = getLocalized(product?.short_description);
+  const finalPrice = product?.final_price ?? product?.price ?? 0;
+  const oldPrice = product?.selling_price ?? product?.old_price;
+  const currencyLabel = language === "ar" ? "ج.م" : "EGP";
+
+  const handleImageError = (e) => {
+    e.currentTarget.onerror = null;
+    e.currentTarget.src = PRODUCT_FALLBACK_IMAGE;
   };
 
   return (
@@ -57,21 +70,41 @@ export default function ProductCard({
       {/* Card Badges */}
       <div className="card-header-actions">
         <div className="badge-container">
-          {product.is_offer && (
+          {hasDiscount && (
             <span className="badge offer-badge">
-              {language === "ar" ? "عروض" : "Offers"}
+              {language === "ar" ? "عرض" : "Offer"}
             </span>
           )}
-          {hasDiscount && (
+          {hasDiscount && product.discount_percentage > 0 && (
             <span className="badge discount-badge">
               {product.discount_percentage}% {language === "ar" ? "خصم" : "OFF"}
             </span>
           )}
         </div>
         <button
+          type="button"
           className={`wishlist-toggle-btn ${isWishlisted ? "active" : ""}`}
           onClick={(e) => onToggleWishlist(product.id, e)}
-          aria-label="Add to Wishlist"
+          disabled={isWishlistPending}
+          aria-busy={isWishlistPending}
+          aria-label={
+            isWishlisted
+              ? language === "ar"
+                ? "إزالة من المفضلة"
+                : "Remove from Favorites"
+              : language === "ar"
+              ? "إضافة إلى المفضلة"
+              : "Add to Favorites"
+          }
+          title={
+            isWishlisted
+              ? language === "ar"
+                ? "إزالة من المفضلة"
+                : "Remove from Favorites"
+              : language === "ar"
+              ? "إضافة إلى المفضلة"
+              : "Add to Favorites"
+          }
         >
           <FiHeartOutline className="heart-icon" fill={isWishlisted ? "var(--danger)" : "transparent"} />
         </button>
@@ -80,10 +113,11 @@ export default function ProductCard({
       {/* Image Zoom */}
       <div className="card-image-wrapper" onClick={(e) => onQuickView(product, e)}>
         <img
-          src={product.thumbnail}
-          alt={product.name[language] || product.name.en}
+          src={product.thumbnail || PRODUCT_FALLBACK_IMAGE}
+          alt={productName}
           className="product-thumbnail"
           loading="lazy"
+          onError={handleImageError}
         />
         <div className="card-quick-overlay">
           <button className="quick-view-hover-btn" onClick={(e) => onQuickView(product, e)}>
@@ -95,50 +129,58 @@ export default function ProductCard({
 
       {/* Card Content */}
       <div className="card-body">
-        <div className="card-meta">
-          <span className="card-brand">{getBrand(product, language)}</span>
-          <span className="card-meta-dot">•</span>
-          <span className="card-category">
-            {getCategory(product, language)}
-          </span>
-        </div>
+        {(brandText || categoryText) && (
+          <div className="card-meta">
+            {brandText && <span className="card-brand">{brandText}</span>}
+            {brandText && categoryText && <span className="card-meta-dot">•</span>}
+            {categoryText && <span className="card-category">{categoryText}</span>}
+          </div>
+        )}
 
         <h3 className="card-title" onClick={(e) => onQuickView(product, e)}>
-          {product.name[language] || product.name.en}
+          {productName}
         </h3>
 
-        <p className="card-short-desc">
-          {product.short_description[language] || product.short_description.en}
-        </p>
+        {shortDesc && (
+          <p className="card-short-desc">{shortDesc}</p>
+        )}
 
-        {/* Rating Row */}
-        <div className="card-rating-row">
-          <div className="stars-wrapper">
-            {renderStars(product.rating)}
+        {/* Rating Row (only when backend provides rating) */}
+        {product.rating !== null && product.rating !== undefined && product.rating > 0 && (
+          <div className="card-rating-row">
+            <div className="stars-wrapper">
+              {renderStars(product.rating)}
+            </div>
+            {product.reviews_count !== null && product.reviews_count !== undefined && (
+              <span className="reviews-count">({product.reviews_count})</span>
+            )}
           </div>
-          <span className="reviews-count">({product.reviews_count})</span>
-        </div>
+        )}
 
         {/* Stock & Price */}
         <div className="card-footer-details">
           <div className="price-box">
             <span className="new-price">
-              {product.price} {language === "ar" ? "ج.م" : "EGP"}
+              {finalPrice} {currencyLabel}
             </span>
-            {hasDiscount && product.old_price && (
+            {hasDiscount && oldPrice !== null && oldPrice !== undefined && (
               <span className="old-price">
-                {product.old_price} {language === "ar" ? "ج.م" : "EGP"}
+                {oldPrice} {currencyLabel}
               </span>
             )}
           </div>
           <div className="stock-box">
             {inStock ? (
               <span className="stock-status in-stock">
-                {language === "ar" ? "متوفر" : "In Stock"} ({product.stock})
+                {hasStockCount
+                  ? `${language === "ar" ? "متوفر" : "In Stock"} (${product.stock})`
+                  : language === "ar"
+                  ? "متوفر"
+                  : "In Stock"}
               </span>
             ) : (
               <span className="stock-status out-of-stock">
-                {language === "ar" ? "نفذت الكمية" : "Out of Stock"}
+                {language === "ar" ? "غير متوفر" : "Out of Stock"}
               </span>
             )}
           </div>

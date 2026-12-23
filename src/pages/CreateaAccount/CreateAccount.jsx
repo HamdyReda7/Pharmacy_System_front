@@ -9,13 +9,13 @@ import {
   FiLock, 
   FiEye, 
   FiEyeOff, 
-  FiArrowLeft, 
   FiUserPlus, 
   FiActivity,
   FiAlertCircle,
   FiCheckCircle
 } from "react-icons/fi";
 import { authService } from "../../services/authService";
+import AuthBrand from "../../components/AuthBrand/AuthBrand";
 import "../Shop/Shop.css";
 import "./CreateAccount.css";
 
@@ -270,15 +270,9 @@ export default function CreateAccount() {
       {/* Right Side: Form Section */}
       <div className="register-form-side">
         <div className="register-form-wrapper">
-          
-          {/* Back to Home Link */}
-          <Link to="/" className="register-back-btn" aria-label={t("createAccount.backHome")}>
-            <FiArrowLeft className="back-arrow-icon" size={16} />
-            <span>{t("createAccount.backHome")}</span>
-          </Link>
-
           {/* Register Card Panel */}
           <div className="register-card">
+            <AuthBrand />
             
             {/* Premium Badge */}
             <div className="register-badge" role="status">

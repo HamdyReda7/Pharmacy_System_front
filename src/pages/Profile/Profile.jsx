@@ -1,10 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import useTranslation from "../../hooks/useTranslation";
-import { clearSession } from "../../utils/authSession";
+import { getRoleRedirectPath, normalizeRole } from "../../utils/roleRedirect";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
-import { FiUser, FiMail, FiPhone, FiCalendar, FiShield, FiToggleLeft, FiLogOut, FiCamera, FiCheckCircle, FiAlertCircle, FiActivity } from "react-icons/fi";
+import { FiUser, FiMail, FiPhone, FiCalendar, FiShield, FiToggleLeft, FiLogOut, FiCamera, FiCheckCircle, FiAlertCircle, FiActivity, FiGrid } from "react-icons/fi";
 import { authService } from "../../services/authService";
 import MyOrders from "../../components/MyOrders/MyOrders";
 import "../../pages/Shop/Shop.css";
@@ -25,8 +26,21 @@ export default function UserProfile() {
   const [isLoading, setIsLoading] = useState(false);
   const [toast, setToast] = useState(null);
   const [errors, setErrors] = useState({ name: "", email: "", phone: "" });
-  const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
-  const [isDeletingAccount, setIsDeletingAccount] = useState(false);
+  const toastTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  const showToastMessage = useCallback((message, type = "success") => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    setToast({ message, type });
+    toastTimerRef.current = setTimeout(() => {
+      setToast(null);
+    }, 4000);
+  }, []);
 
   // Sync state with user data from context when it updates (only when not editing)
   /* eslint-disable react-hooks/set-state-in-effect */
@@ -43,13 +57,6 @@ export default function UserProfile() {
   if (!user) {
     return null; // ProtectedRoute will redirect to /login
   }
-
-  const showToastMessage = (message, type = "success") => {
-    setToast({ message, type });
-    setTimeout(() => {
-      setToast(null);
-    }, 4000);
-  };
 
   const handleLogout = () => {
     logout();
@@ -71,43 +78,6 @@ export default function UserProfile() {
     setTimeout(() => {
       setIsEditing(true);
     }, 100);
-  };
-
-  const handleDeleteAccount = async () => {
-    setIsDeletingAccount(true);
-    try {
-      const responseData = await authService.deleteAccount(token);
-      
-      if (responseData.success) {
-        // Clear AuthContext immediately
-        logout();
-        
-        // Remove sessionStorage keys (though logout already does it, let's explicitly make sure)
-        clearSession();
-        
-        // Show success toast on homepage or redirect
-        showToastMessage(isRTL ? "تم حذف الحساب بنجاح." : "Account deleted successfully.", "success");
-        
-        // Redirect to /login
-        setTimeout(() => {
-          window.location.href = "/login";
-        }, 1500);
-      } else {
-        showToastMessage(responseData.message || (isRTL ? "فشل حذف الحساب." : "Failed to delete account."), "error");
-      }
-    } catch (error) {
-      console.error("Delete account error:", error);
-      
-      if (error.response && error.response.status === 401) {
-        showToastMessage(isRTL ? "جلسة العمل منتهية. يرجى تسجيل الدخول مجدداً." : "Session expired. Please log in again.", "error");
-      } else {
-        const errorMsg = error.response?.data?.message || error.message;
-        showToastMessage(errorMsg || (isRTL ? "حدث خطأ أثناء حذف الحساب." : "An error occurred while deleting your account."), "error");
-      }
-    } finally {
-      setIsDeletingAccount(false);
-      setIsConfirmModalOpen(false);
-    }
   };
 
   const handleCancel = () => {
@@ -223,6 +193,39 @@ export default function UserProfile() {
       .toUpperCase();
   };
 
+  const DASHBOARD_ROLES = new Set(["admin", "pharmacist", "cashier"]);
+  const normalizedRole = normalizeRole(user.role);
+  const canAccessDashboard = DASHBOARD_ROLES.has(normalizedRole);
+  const dashboardPath = canAccessDashboard ? getRoleRedirectPath(normalizedRole) : null;
+
+  const getProfileRoleLabel = (roleValue) => {
+    const key = normalizeRole(roleValue);
+    if (key === "user" || key === "admin" || key === "pharmacist" || key === "cashier") {
+      return t(`profilePage.roles.${key}`);
+    }
+    return roleValue ? String(roleValue).replace(/_/g, " ") : "—";
+  };
+
+  const getUserStatusMeta = (statusValue) => {
+    if (statusValue === true || statusValue === 1) {
+      return { className: "active", label: t("profilePage.statusActive") };
+    }
+    if (statusValue === false || statusValue === 0) {
+      return { className: "inactive", label: t("profilePage.statusInactive") };
+    }
+    const normalized = String(statusValue ?? "").trim().toLowerCase();
+    if (normalized === "active" || normalized === "1" || normalized === "true") {
+      return { className: "active", label: t("profilePage.statusActive") };
+    }
+    if (normalized === "inactive" || normalized === "0" || normalized === "false") {
+      return { className: "inactive", label: t("profilePage.statusInactive") };
+    }
+    return { className: "unknown", label: t("profilePage.statusUnknown") };
+  };
+
+  const roleDisplayLabel = getProfileRoleLabel(user.role);
+  const statusMeta = getUserStatusMeta(user.status);
+
   return (
     <div className="profile-page-wrapper" dir={isRTL ? "rtl" : "ltr"}>
       <Navbar />
@@ -274,7 +277,7 @@ export default function UserProfile() {
               )}
             </div>
             <h1 className="profile-user-name">{user.name}</h1>
-            <span className="profile-user-badge">{user.role || "user"}</span>
+            <span className="profile-user-badge">{roleDisplayLabel}</span>
           </div>
 
           <div className="profile-info-grid">
@@ -372,8 +375,8 @@ export default function UserProfile() {
                 <FiShield size={18} />
               </div>
               <div className="info-text-wrapper">
-                <span className="info-label">{isRTL ? "الدور" : "Role"}</span>
-                <span className="info-value capitalize">{user.role}</span>
+                <span className="info-label">{t("profilePage.roleLabel")}</span>
+                <span className="info-value">{roleDisplayLabel}</span>
               </div>
             </div>
 
@@ -383,11 +386,10 @@ export default function UserProfile() {
                 <FiToggleLeft size={18} />
               </div>
               <div className="info-text-wrapper">
-                <span className="info-label">{isRTL ? "الحالة" : "Status"}</span>
-                <span className={`status-badge-value ${user.status ? "active" : "inactive"}`}>
-                  {user.status 
-                    ? (isRTL ? "نشط" : "Active") 
-                    : (isRTL ? "غير نشط" : "Inactive")}
+                <span className="info-label">{t("profilePage.statusLabel")}</span>
+                <span className={`status-badge-value ${statusMeta.className}`}>
+                  <span className="status-badge-dot" aria-hidden="true" />
+                  <span>{statusMeta.label}</span>
                 </span>
               </div>
             </div>
@@ -448,7 +450,13 @@ export default function UserProfile() {
               </button>
             </div>
           ) : (
-            <div className="profile-actions-section" style={{ display: "flex", gap: "1rem" }}>
+            <div className="profile-actions-section" style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+              {canAccessDashboard && dashboardPath && (
+                <Link to={dashboardPath} className="profile-dashboard-btn">
+                  <FiGrid size={18} />
+                  <span>{t("profilePage.goToDashboard")}</span>
+                </Link>
+              )}
               <button type="button" className="profile-edit-btn" onClick={handleEditClick}>
                 <span>{isRTL ? "تعديل الملف" : "Edit Profile"}</span>
               </button>
@@ -467,70 +475,9 @@ export default function UserProfile() {
 
         </form>
 
-        {/* Danger Zone Section */}
-        <div className="profile-danger-zone">
-          <h2 className="danger-zone-title">{isRTL ? "منطقة الخطر" : "Danger Zone"}</h2>
-          <div className="danger-zone-content">
-            <p className="danger-zone-description">
-              {isRTL 
-                ? "بمجرد حذف حسابك، لا يمكن التراجع عن هذا الإجراء. يرجى توخي الحذر." 
-                : "Once you delete your account, there is no going back. Please be certain."}
-            </p>
-            <button 
-              type="button" 
-              className="danger-zone-btn"
-              onClick={() => setIsConfirmModalOpen(true)}
-            >
-              {isRTL ? "حذف الحساب" : "Delete Account"}
-            </button>
-          </div>
-        </div>
-
         {/* My Orders Section */}
-        <MyOrders />
+        <MyOrders showToast={showToastMessage} />
       </div>
-
-      {/* Confirmation Modal */}
-      {isConfirmModalOpen && (
-        <div className="modal-overlay" onClick={() => !isDeletingAccount && setIsConfirmModalOpen(false)}>
-          <div className="modal-content danger-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-header">
-              <h3>{isRTL ? "حذف الحساب" : "Delete Account"}</h3>
-            </div>
-            <div className="modal-body">
-              <p>
-                {isRTL 
-                  ? "هل أنت متأكد من أنك تريد حذف حسابك نهائياً؟ لا يمكن التراجع عن هذا الإجراء."
-                  : "Are you sure you want to permanently delete your account? This action cannot be undone."}
-              </p>
-            </div>
-            <div className="modal-footer">
-              <button 
-                type="button"
-                className="modal-cancel-btn" 
-                onClick={() => setIsConfirmModalOpen(false)}
-                disabled={isDeletingAccount}
-              >
-                {isRTL ? "إلغاء" : "Cancel"}
-              </button>
-              <button 
-                type="button"
-                className="modal-delete-btn" 
-                onClick={handleDeleteAccount}
-                disabled={isDeletingAccount}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.5rem"
-                }}
-              >
-                {isDeletingAccount && <FiActivity size={16} className="animate-spin" />}
-                <span>{isDeletingAccount ? (isRTL ? "جاري الحذف..." : "Deleting...") : (isRTL ? "حذف الحساب" : "Delete Account")}</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Toast Notification */}
       {toast && (

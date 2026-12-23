@@ -1,11 +1,12 @@
 import { useEffect, useState, useCallback, useMemo } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import useTranslation from "../../hooks/useTranslation";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import QuickViewModal from "../../components/QuickViewModal/QuickViewModal";
-import { useCart } from "react-use-cart";
+import MobileViewToggle from "../../components/MobileViewToggle/MobileViewToggle";
+import { useCart } from "../../context/CartContext";
 import { useWishlist } from "../../context/WishlistContext";
 import { productService } from "../../services/productService";
 
@@ -15,8 +16,7 @@ import "./Offer.css";
 
 import {
   FiCheckCircle,
-  FiChevronLeft,
-  FiChevronRight,
+  FiAlertCircle,
   FiTag,
   FiInfo,
   FiTrendingUp
@@ -27,6 +27,8 @@ const localTranslations = {
     heroBadge: "Limited-Time Deals",
     heroTitle: "Special Offers",
     heroSubtitle: "Genuine medicine, vitamins & care essentials — discounted prices, checked and refilled every day.",
+    home: "Home",
+    offersLabel: "Offers",
     allOffers: "All Special Offers",
     showingResults: "Showing {count} offers",
     outOfStock: "Out of Stock",
@@ -52,6 +54,8 @@ const localTranslations = {
     heroBadge: "صفقات لفترة محدودة",
     heroTitle: "عروض خاصة",
     heroSubtitle: "أدوية وفيتامينات ومستلزمات رعاية أصلية - بأسعار مخفضة، يتم فحصها وتحديثها كل يوم.",
+    home: "الرئيسية",
+    offersLabel: "العروض",
     allOffers: "جميع العروض الخاصة",
     showingResults: "عرض {count} عرض خاص",
     outOfStock: "نفذت الكمية",
@@ -77,9 +81,9 @@ const localTranslations = {
 
 const Offer = () => {
   const navigate = useNavigate();
-  const { language } = useTranslation();
+  const { language, t: globalT } = useTranslation();
   const { addItem } = useCart();
-  const { wishlistItems, isFavorite, toggleWishlist } = useWishlist();
+  const { wishlistItems, isFavorite, isPending, toggleWishlist } = useWishlist();
   
   const isRTL = useMemo(() => {
     return language === "ar" || document.documentElement.dir === "rtl";
@@ -87,12 +91,12 @@ const Offer = () => {
 
   const [status, setStatus] = useState("loading"); // loading | success | empty | error
   const [offers, setOffers] = useState([]);
-  const [currentPage, setCurrentPage] = useState(1);
   
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [cartToast, setCartToast] = useState(null); 
   const [toastType, setToastType] = useState("success"); 
   const [retryToken, setRetryToken] = useState(0);
+  const [mobileViewMode, setMobileViewMode] = useState("grid"); // "grid" (2 cols default) | "single" (1 col)
 
   const t = useCallback((key, params = {}) => {
     let text = localTranslations[language]?.[key] || localTranslations["en"][key] || key;
@@ -109,7 +113,7 @@ const Offer = () => {
     const loadOffers = async () => {
       setStatus("loading");
       try {
-        const offerProducts = await productService.getOffers();
+        const offerProducts = await productService.getOffers({ force: retryToken > 0 });
 
         if (ignore) return;
 
@@ -139,14 +143,21 @@ const Offer = () => {
     }, 3000);
   }, []);
 
-  const handleToggleWishlist = useCallback((id, e) => {
+  const handleToggleWishlist = useCallback(async (id, e) => {
     e.stopPropagation();
-    const product = offers.find(p => p.id === id);
+    const product = offers.find(p => String(p.id) === String(id)) || selectedProduct;
     if (!product) return;
-    const isFav = isFavorite(id);
-    toggleWishlist(product);
-    showToast(t(isFav ? "removedFromWishlist" : "addedToWishlist"), isFav ? "info" : "success");
-  }, [offers, isFavorite, toggleWishlist, t, showToast]);
+    const result = await toggleWishlist(product);
+    if (result?.reason === "unauthenticated") {
+      navigate("/login", { state: { toastError: globalT("favorites.loginRequired") } });
+      return;
+    }
+    if (result?.ok) {
+      showToast(result.message, result.action === "removed" ? "info" : "success");
+    } else if (result?.reason === "error") {
+      showToast(result.message || globalT("favorites.actionError"), "error");
+    }
+  }, [offers, selectedProduct, toggleWishlist, navigate, globalT, showToast]);
 
   const handleQuickView = useCallback((product, e) => {
     e.stopPropagation();
@@ -166,24 +177,13 @@ const Offer = () => {
 
   const handleAddToCart = useCallback((product, e) => {
     e.stopPropagation();
-    if (product.stock === 0) return;
+    if (product.in_stock === false || product.stock === 0) return;
     addItem(product);
-    showToast(`${t("addedToCart")} - ${product.name[language] || product.name.en}`, "success");
+    showToast(
+      `${t("addedToCart")} - ${product.name?.[language] || product.name?.en || product.name?.ar || ""}`,
+      "success"
+    );
   }, [t, language, addItem, showToast]);
-
-  // Pagination matching the Shop page (8 items per page)
-  const itemsPerPage = 8;
-  const totalPages = Math.ceil(offers.length / itemsPerPage);
-  
-  const paginatedOffers = useMemo(() => {
-    const start = (currentPage - 1) * itemsPerPage;
-    return offers.slice(start, start + itemsPerPage);
-  }, [offers, currentPage]);
-
-  const handlePageChange = (page) => {
-    setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   return (
     <div className="shop-page-wrapper" dir={isRTL ? "rtl" : "ltr"}>
@@ -202,6 +202,20 @@ const Offer = () => {
               <span className="offer-hero__title-text">{t("heroTitle")}</span>
             </h1>
             <p className="offer-hero__subtitle">{t("heroSubtitle")}</p>
+
+            {/* Breadcrumb */}
+            <nav
+              className="shop-hero-breadcrumb offer-hero-breadcrumb"
+              aria-label="Breadcrumb"
+            >
+              <Link to="/" className="breadcrumb-link">
+                {t("home")}
+              </Link>
+              <span className="breadcrumb-separator">/</span>
+              <span className="breadcrumb-active" aria-current="page">
+                {t("offersLabel")}
+              </span>
+            </nav>
           </div>
         </section>
 
@@ -229,63 +243,38 @@ const Offer = () => {
             {status === "success" && (
               <>
                 <div className="offer-products__head">
-                  <h2>{t("allOffers")}</h2>
-                  <span className="offer-products__count">
-                    {t("showingResults", { count: offers.length })}
-                  </span>
+                  <div className="offer-products__head-info">
+                    <h2>{t("allOffers")}</h2>
+                    <span className="offer-products__count">
+                      {t("showingResults", { count: offers.length })}
+                    </span>
+                  </div>
+                  <MobileViewToggle
+                    value={mobileViewMode}
+                    onChange={setMobileViewMode}
+                    language={language}
+                  />
                 </div>
                 
-                {/* Products Grid matches the Shop grid styling */}
-                <div className="products-grid">
-                  {paginatedOffers.map((product) => (
+                {/* Products Grid displays all discounted products returned by API */}
+                <div
+                  className={`products-grid ${
+                    mobileViewMode === "single" ? "mobile-single-col" : "mobile-grid-col"
+                  }`}
+                >
+                  {offers.map((product) => (
                     <ProductCard
                       key={product.id}
                       product={product}
                       language={language}
                       isWishlisted={isFavorite(product.id)}
+                      isWishlistPending={isPending(product.id)}
                       onToggleWishlist={handleToggleWishlist}
                       onQuickView={handleQuickView}
                       onAddToCart={handleAddToCart}
                     />
                   ))}
                 </div>
-
-                {/* Pagination identical to Shop */}
-                {totalPages > 1 && (
-                  <div className="shop-pagination-wrapper" style={{ marginTop: "40px" }}>
-                    <button
-                      className="pagination-btn arrow-btn"
-                      onClick={() => handlePageChange(currentPage - 1)}
-                      disabled={currentPage === 1}
-                      aria-label="Previous Page"
-                    >
-                      {isRTL ? <FiChevronRight /> : <FiChevronLeft />}
-                      <span>{t("prev")}</span>
-                    </button>
-
-                    <div className="page-numbers-list">
-                      {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                        <button
-                          key={page}
-                          className={`pagination-btn page-num-btn ${currentPage === page ? "active" : ""}`}
-                          onClick={() => handlePageChange(page)}
-                        >
-                          {page}
-                        </button>
-                      ))}
-                    </div>
-
-                    <button
-                      className="pagination-btn arrow-btn"
-                      onClick={() => handlePageChange(currentPage + 1)}
-                      disabled={currentPage === totalPages}
-                      aria-label="Next Page"
-                    >
-                      <span>{t("next")}</span>
-                      {isRTL ? <FiChevronLeft /> : <FiChevronRight />}
-                    </button>
-                  </div>
-                )}
               </>
             )}
 
@@ -319,7 +308,11 @@ const Offer = () => {
       {cartToast && (
         <div className={`toast-notification ${toastType} animate-toast-slide`}>
           <div className="toast-content">
-            <FiCheckCircle className="toast-icon" />
+            {toastType === "error" ? (
+              <FiAlertCircle className="toast-icon" />
+            ) : (
+              <FiCheckCircle className="toast-icon" />
+            )}
             <span>{cartToast}</span>
           </div>
         </div>
@@ -331,6 +324,7 @@ const Offer = () => {
           product={selectedProduct}
           language={language}
           wishlist={wishlistItems.map(item => item.id)}
+          isWishlistPending={isPending(selectedProduct.id)}
           onToggleWishlist={handleToggleWishlist}
           onAddToCart={handleAddToCart}
           onClose={() => setSelectedProduct(null)}

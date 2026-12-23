@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link, useLocation } from "react-router-dom";
 import {
   FiMenu,
   FiX,
@@ -7,11 +7,15 @@ import {
   FiShoppingCart,
   FiUser,
   FiGlobe,
+  FiChevronDown,
 } from "react-icons/fi";
 import useTranslation from "../../hooks/useTranslation";
-import { useCart } from "react-use-cart";
+import { useCart } from "../../context/CartContext";
 import { useWishlist } from "../../context/WishlistContext";
 import { useAuth } from "../../context/AuthContext";
+import { usePublicPharmacy } from "../../context/PublicPharmacyContext";
+import { usePublicCategories } from "../../context/PublicCategoriesContext";
+import NotificationCenter from "../NotificationCenter/NotificationCenter";
 import "./Navbar.css";
 
 // Reusable navigation schema to prevent duplication and maximize performance
@@ -19,19 +23,34 @@ const NAV_LINKS = [
   { key: "home", path: "/" },
   { key: "Offer", path: "/Offer" },
   { key: "Shop", path: "/shop" },
-  { key: "brands", path: "/brands" }
+  { key: "myOrders", path: "/my-orders" }
 ];
 
 export default function Navbar() {
   const { t, language, toggleLanguage } = useTranslation();
   const { user, isAuthenticated, logout, isLoggingOut } = useAuth();
+  const { pharmacyName, logoUrl } = usePublicPharmacy();
+  const {
+    categories,
+    loading: categoriesLoading,
+    error: categoriesError,
+    refetchCategories,
+    getCategoryName,
+  } = usePublicCategories();
+  const location = useLocation();
+  const [failedLogoUrl, setFailedLogoUrl] = useState(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [isMobileUserMenuOpen, setIsMobileUserMenuOpen] = useState(false);
+  const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
+  const [isMobileCategoriesOpen, setIsMobileCategoriesOpen] = useState(false);
   const sidebarRef = useRef(null);
   const menuButtonRef = useRef(null);
   const userMenuRef = useRef(null);
   const mobileUserMenuRef = useRef(null);
+  const categoriesMenuRef = useRef(null);
+
+  const isCategoryRouteActive = location.pathname.startsWith("/categories/");
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -41,10 +60,21 @@ export default function Navbar() {
       if (mobileUserMenuRef.current && !mobileUserMenuRef.current.contains(e.target)) {
         setIsMobileUserMenuOpen(false);
       }
+      if (categoriesMenuRef.current && !categoriesMenuRef.current.contains(e.target)) {
+        setIsCategoriesOpen(false);
+      }
+    };
+    const handleEscape = (e) => {
+      if (e.key === "Escape") {
+        setIsCategoriesOpen(false);
+        setIsUserMenuOpen(false);
+      }
     };
     document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
     };
   }, []);
 
@@ -54,6 +84,24 @@ export default function Navbar() {
   const { wishlistCount } = useWishlist();
 
   const isRTL = language === "ar";
+  const showLogoImage = Boolean(logoUrl && failedLogoUrl !== logoUrl);
+  const brandAriaLabel = pharmacyName || t("navbar.home");
+
+  const renderBrandContent = () => (
+    <>
+      {showLogoImage && (
+        <img
+          src={logoUrl}
+          alt={brandAriaLabel}
+          className="navbar-logo-img"
+          onError={() => setFailedLogoUrl(logoUrl)}
+        />
+      )}
+      {pharmacyName && (
+        <span className="navbar-logo-text">{pharmacyName}</span>
+      )}
+    </>
+  );
 
   // Toggle Sidebar Handlers
   const handleOpenSidebar = () => {
@@ -94,8 +142,11 @@ export default function Navbar() {
   };
 
   // Shared Link Renderer to keep JSX clean and unified
-  const renderNavLinks = () => (
-    NAV_LINKS.map((link) => (
+  const renderNavLinks = (isMobile = false) => {
+    const linksBeforeCategories = NAV_LINKS.slice(0, 3); // home, Offer, Shop
+    const linksAfterCategories = NAV_LINKS.slice(3); // myOrders
+
+    const renderLink = (link) => (
       <NavLink
         key={link.key}
         to={link.path}
@@ -104,8 +155,154 @@ export default function Navbar() {
       >
         {t(`navbar.${link.key}`)}
       </NavLink>
-    ))
-  );
+    );
+
+    const renderCategoriesControl = () => {
+      if (isMobile) {
+        return (
+          <div key="mobile-categories" className="mobile-categories-accordion">
+            <button
+              type="button"
+              className={`nav-item-link mobile-categories-trigger ${isCategoryRouteActive ? "active" : ""}`}
+              onClick={() => setIsMobileCategoriesOpen((prev) => !prev)}
+              aria-expanded={isMobileCategoriesOpen}
+              aria-controls="mobile-categories-list"
+            >
+              <span>{t("navbar.categories")}</span>
+              <FiChevronDown
+                size={18}
+                className={`categories-chevron ${isMobileCategoriesOpen ? "is-open" : ""}`}
+              />
+            </button>
+
+            {isMobileCategoriesOpen && (
+              <div id="mobile-categories-list" className="mobile-categories-list">
+                {categoriesLoading && (
+                  <div className="categories-dropdown-status">
+                    {t("categories.loading")}
+                  </div>
+                )}
+                {!categoriesLoading && categoriesError && (
+                  <div className="categories-dropdown-status is-error">
+                    <span>{t("navbar.categoriesError")}</span>
+                    <button
+                      type="button"
+                      className="categories-dropdown-retry"
+                      onClick={() => refetchCategories({ force: true })}
+                    >
+                      {t("categories.retry")}
+                    </button>
+                  </div>
+                )}
+                {!categoriesLoading && !categoriesError && categories.length === 0 && (
+                  <div className="categories-dropdown-status">
+                    {t("navbar.noCategories")}
+                  </div>
+                )}
+                {!categoriesLoading && !categoriesError && categories.map((cat) => {
+                  const displayName = getCategoryName(cat);
+                  const target = `/categories/${encodeURIComponent(cat.slug || cat.id)}`;
+                  return (
+                    <NavLink
+                      key={cat.id}
+                      to={target}
+                      className={({ isActive }) =>
+                        `mobile-category-link ${isActive ? "active" : ""}`
+                      }
+                      onClick={() => {
+                        setIsMobileCategoriesOpen(false);
+                        handleCloseSidebar();
+                      }}
+                    >
+                      {displayName}
+                    </NavLink>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      return (
+        <div
+          key="desktop-categories"
+          ref={categoriesMenuRef}
+          className="nav-categories-dropdown"
+        >
+          <button
+            type="button"
+            className={`nav-item-link nav-categories-trigger ${isCategoryRouteActive || isCategoriesOpen ? "active" : ""}`}
+            onClick={() => setIsCategoriesOpen((prev) => !prev)}
+            aria-haspopup="menu"
+            aria-expanded={isCategoriesOpen}
+          >
+            <span>{t("navbar.categories")}</span>
+            <FiChevronDown
+              size={16}
+              className={`categories-chevron ${isCategoriesOpen ? "is-open" : ""}`}
+            />
+          </button>
+
+          {isCategoriesOpen && (
+            <div
+              className="categories-dropdown-menu"
+              role="menu"
+              aria-label={t("navbar.categories")}
+            >
+              {categoriesLoading && (
+                <div className="categories-dropdown-status">
+                  {t("categories.loading")}
+                </div>
+              )}
+              {!categoriesLoading && categoriesError && (
+                <div className="categories-dropdown-status is-error">
+                  <span>{t("navbar.categoriesError")}</span>
+                  <button
+                    type="button"
+                    className="categories-dropdown-retry"
+                    onClick={() => refetchCategories({ force: true })}
+                  >
+                    {t("categories.retry")}
+                  </button>
+                </div>
+              )}
+              {!categoriesLoading && !categoriesError && categories.length === 0 && (
+                <div className="categories-dropdown-status">
+                  {t("navbar.noCategories")}
+                </div>
+              )}
+              {!categoriesLoading && !categoriesError && categories.map((cat) => {
+                const displayName = getCategoryName(cat);
+                const target = `/categories/${encodeURIComponent(cat.slug || cat.id)}`;
+                return (
+                  <NavLink
+                    key={cat.id}
+                    to={target}
+                    role="menuitem"
+                    className={({ isActive }) =>
+                      `categories-dropdown-item ${isActive ? "active" : ""}`
+                    }
+                    onClick={() => setIsCategoriesOpen(false)}
+                  >
+                    {displayName}
+                  </NavLink>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    return (
+      <>
+        {linksBeforeCategories.map(renderLink)}
+        {renderCategoriesControl()}
+        {linksAfterCategories.map(renderLink)}
+      </>
+    );
+  };
 
   return (
     <header className="navbar-header" dir={isRTL ? "rtl" : "ltr"}>
@@ -124,8 +321,14 @@ export default function Navbar() {
             <FiMenu size={24} />
           </button>
 
-          <Link to="/" className="navbar-logo" onClick={() => isSidebarOpen && handleCloseSidebar()}>
-            PharmaCare
+          <Link
+            to="/"
+            className="navbar-logo"
+            aria-label={brandAriaLabel}
+            title={pharmacyName || undefined}
+            onClick={() => isSidebarOpen && handleCloseSidebar()}
+          >
+            {renderBrandContent()}
           </Link>
         </div>
 
@@ -154,6 +357,8 @@ export default function Navbar() {
             <FiGlobe size={20} />
             <span className="lang-text">{t("navbar.language")}</span>
           </button>
+
+          {isAuthenticated && <NotificationCenter />}
 
           {isAuthenticated ? (
             <div ref={userMenuRef} className="user-menu-wrapper" style={{ position: "relative" }}>
@@ -261,8 +466,14 @@ export default function Navbar() {
         aria-hidden={!isSidebarOpen}
       >
         <div className="sidebar-header">
-          <Link to="/" className="navbar-logo" onClick={handleCloseSidebar}>
-            PharmaCare
+          <Link
+            to="/"
+            className="navbar-logo"
+            aria-label={brandAriaLabel}
+            title={pharmacyName || undefined}
+            onClick={handleCloseSidebar}
+          >
+            {renderBrandContent()}
           </Link>
           <button
             className="sidebar-close-btn"
@@ -274,7 +485,7 @@ export default function Navbar() {
         </div>
 
         <nav className="sidebar-nav" aria-label="Mobile Navigation">
-          {renderNavLinks()}
+          {renderNavLinks(true)}
         </nav>
 
         <div className="sidebar-footer">

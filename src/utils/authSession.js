@@ -31,3 +31,33 @@ export const clearSession = () => {
     console.error("Failed to clear session:", e);
   }
 };
+
+const RESET_TOKEN_KEY = "snaabble_reset_token";
+
+export const saveResetToken = (resetToken) => {
+  try {
+    if (resetToken && String(resetToken).trim()) {
+      sessionStorage.setItem(RESET_TOKEN_KEY, String(resetToken).trim());
+    }
+  } catch (e) {
+    console.error("Failed to save reset token:", e);
+  }
+};
+
+export const loadResetToken = () => {
+  try {
+    const token = sessionStorage.getItem(RESET_TOKEN_KEY);
+    return token && token.trim() ? token.trim() : null;
+  } catch (e) {
+    console.error("Failed to load reset token:", e);
+    return null;
+  }
+};
+
+export const clearResetToken = () => {
+  try {
+    sessionStorage.removeItem(RESET_TOKEN_KEY);
+  } catch (e) {
+    console.error("Failed to clear reset token:", e);
+  }
+};

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
 /**
@@ -6,13 +6,30 @@ import { createPortal } from "react-dom";
  * Renders the dropdown list to document.body and dynamically positions it
  * relative to the trigger element using getBoundingClientRect().
  */
-export default function FloatingDropdown({ triggerRef, isOpen, onClose, dir = "ltr", children }) {
-  const [coords, setCoords] = useState({ top: 0, left: 0 });
+export default function FloatingDropdown({
+  triggerRef,
+  isOpen,
+  onClose,
+  dir = "ltr",
+  className = "",
+  children,
+}) {
+  const [coords, setCoords] = useState({
+    top: 0,
+    left: 0,
+    inPharmacist: false,
+    inAdmin: false,
+  });
   const dropdownRef = useRef(null);
 
   const updatePosition = () => {
     if (!triggerRef.current) return;
     const rect = triggerRef.current.getBoundingClientRect();
+    const wrapper = triggerRef.current.closest?.(".dashboard-layout-wrapper");
+    const inPharmacist = Boolean(
+      wrapper?.classList?.contains("pharmacist-dashboard-wrapper")
+    );
+    const inAdmin = Boolean(wrapper && !inPharmacist);
     
     // Default fallback dropdown width and height
     const dropdownWidth = dropdownRef.current ? dropdownRef.current.offsetWidth : 140;
@@ -59,10 +76,10 @@ export default function FloatingDropdown({ triggerRef, isOpen, onClose, dir = "l
 
     const left = viewportLeft + window.scrollX;
     
-    setCoords({ top, left });
+    setCoords({ top, left, inPharmacist, inAdmin });
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOpen) return;
 
     // Perform immediate calculation
@@ -118,7 +135,14 @@ export default function FloatingDropdown({ triggerRef, isOpen, onClose, dir = "l
   return createPortal(
     <div 
       ref={dropdownRef}
-      className="actions-dropdown"
+      className={[
+        "actions-dropdown",
+        coords.inPharmacist ? "pharmacist-actions-dropdown" : "",
+        coords.inAdmin ? "admin-actions-dropdown" : "",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
       dir={dir}
       style={{
         position: "absolute",

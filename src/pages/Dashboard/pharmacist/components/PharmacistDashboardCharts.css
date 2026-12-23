@@ -1,0 +1,206 @@
+/* Shared Analytics & Charts styles (reused by Pharmacist & Admin dashboards) */
+
+.pharmacist-section-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.pharmacist-limit-toggle {
+  display: inline-flex;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 8px);
+  background-color: var(--surface, #ffffff);
+  overflow: hidden;
+}
+
+.pharmacist-limit-btn {
+  padding: 0.38rem 0.7rem;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #64748b);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.pharmacist-limit-btn.active {
+  background-color: var(--brand-purple, #6558d3);
+  color: #ffffff;
+}
+
+.pharmacist-charts-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 1.15rem;
+}
+
+.pharmacist-chart-card {
+  background-color: var(--surface, #ffffff);
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-lg, 12px);
+  padding: 1.2rem;
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0, 0, 0, 0.05));
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.pharmacist-chart-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.pharmacist-chart-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+}
+
+.pharmacist-chart-subtitle {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary, #64748b);
+  margin-top: 2px;
+  display: block;
+}
+
+.pharmacist-trend-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  direction: ltr;
+}
+
+.pharmacist-trend-delta.positive {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.pharmacist-trend-delta.negative {
+  background-color: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+}
+
+.pharmacist-trend-delta.neutral {
+  background-color: rgba(100, 116, 139, 0.12);
+  color: #475569;
+}
+
+.pharmacist-bar-chart-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pharmacist-bar-chart-svg {
+  width: 100%;
+  min-width: 340px;
+  height: 205px;
+  display: block;
+}
+
+.pharmacist-donut-layout {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+}
+
+.pharmacist-donut-svg-wrap {
+  position: relative;
+  width: 126px;
+  height: 126px;
+  flex-shrink: 0;
+  margin-inline: auto;
+}
+
+.pharmacist-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.pharmacist-donut-total {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
+  line-height: 1.1;
+}
+
+.pharmacist-donut-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary, #64748b);
+  max-width: 78px;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.pharmacist-chart-legend {
+  flex: 1;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.pharmacist-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.pharmacist-legend-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-primary, #0f172a);
+  font-weight: 600;
+}
+
+.pharmacist-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pharmacist-legend-val {
+  font-weight: 700;
+  color: var(--text-secondary, #64748b);
+  white-space: nowrap;
+}
+
+@media (max-width: 1320px) {
+  .pharmacist-charts-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pharmacist-charts-grid > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .pharmacist-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}

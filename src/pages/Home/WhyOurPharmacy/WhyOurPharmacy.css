@@ -1,0 +1,150 @@
+/* ==========================================================================
+   WhyOurPharmacy - Clean horizontal feature cards band on Home page
+   ========================================================================== */
+
+.wop-section {
+  background-color: var(--surface, #ffffff);
+  padding: 4.5rem 1.5rem;
+  border-top: 1px solid var(--border-light, #f3f4f6);
+  border-bottom: 1px solid var(--border-light, #f3f4f6);
+  box-sizing: border-box;
+}
+
+.wop-container {
+  max-width: var(--container, 1320px);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.wop-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 3rem;
+}
+
+.wop-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 1.1rem;
+  border-radius: var(--radius-round, 999px);
+  background-color: var(--light-purple, #f1f0ff);
+  color: var(--brand-purple, #6558d3);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.wop-title {
+  margin: 0 0 0.65rem;
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--text-primary, #202735);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.wop-subtitle {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--text-secondary, #737b8c);
+  line-height: 1.65;
+}
+
+.wop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.wop-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+  gap: 1rem;
+  padding: 1.5rem;
+  background-color: var(--background, #f5f6f8);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: var(--radius-lg, 16px);
+  transition: transform var(--transition), box-shadow var(--transition),
+    border-color var(--transition), background-color var(--transition);
+}
+
+.wop-card:hover {
+  transform: translateY(-4px);
+  background-color: var(--surface, #ffffff);
+  border-color: rgba(101, 88, 211, 0.35);
+  box-shadow: var(--shadow-md);
+}
+
+.wop-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md, 10px);
+  background-color: var(--light-purple, #f1f0ff);
+  color: var(--brand-purple, #6558d3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.wop-card:hover .wop-icon-wrap {
+  background-color: var(--brand-purple, #6558d3);
+  color: var(--text-white, #ffffff);
+}
+
+.wop-card-content {
+  min-width: 0;
+}
+
+.wop-card-title {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary, #202735);
+  line-height: 1.35;
+}
+
+.wop-card-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary, #737b8c);
+  line-height: 1.6;
+}
+
+@media (max-width: 1024px) {
+  .wop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .wop-section {
+    padding: 3.25rem 1rem;
+  }
+
+  .wop-header {
+    margin-bottom: 2rem;
+  }
+
+  .wop-title {
+    font-size: 1.65rem;
+  }
+
+  .wop-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .wop-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .wop-card {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 1.2rem;
+  }
+}

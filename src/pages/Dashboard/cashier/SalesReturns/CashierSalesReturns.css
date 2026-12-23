@@ -1,0 +1,122 @@
+@import "../../admin/SalesReturns/SalesReturns.css";
+@import "../Invoices/CashierInvoices.css";
+
+/* ==========================================================================
+   Cashier Sales Returns Page Extensions
+   (Reuses Admin SalesReturns.css & CashierInvoices.css cleanly)
+   ========================================================================== */
+
+.cashier-sales-returns-container .returns-header {
+  justify-content: space-between;
+}
+
+.cashier-sales-returns-container .returns-header-title-area {
+  width: auto;
+  flex: 1;
+  min-width: 220px;
+}
+
+.cashier-sales-returns-container .add-employee-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 42px;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--brand-purple, #6558d3);
+  background-color: var(--brand-purple, #6558d3);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(101, 88, 211, 0.25);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cashier-sales-returns-container .add-employee-primary-btn:hover:not(:disabled) {
+  background-color: var(--brand-purple-hover, #5244c5);
+  border-color: var(--brand-purple-hover, #5244c5);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(101, 88, 211, 0.35);
+}
+
+.cashier-sales-returns-container .status-filter-select {
+  min-height: 42px;
+  box-sizing: border-box;
+}
+
+.cashier-sales-returns-container .date-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 42px;
+  padding: 0 0.95rem;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border-light, #e2e8f0);
+  background-color: var(--surface, #ffffff);
+  color: var(--text-secondary, #64748b);
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.cashier-sales-returns-container .date-clear-btn:hover:not(:disabled) {
+  border-color: #dc2626;
+  color: #dc2626;
+  background-color: rgba(239, 68, 68, 0.06);
+}
+
+.cashier-sales-returns-container .date-clear-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cashier-sales-returns-container .animate-spin {
+  animation: cashier-spin 0.85s linear infinite;
+}
+
+.cashier-return-info-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-md, 8px);
+  background-color: rgba(101, 88, 211, 0.06);
+  border: 1px solid rgba(101, 88, 211, 0.22);
+  color: var(--text-secondary, #475569);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.cashier-return-info-notice svg {
+  color: var(--brand-purple, #6558d3);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+  .cashier-sales-returns-container .search-box-wrapper {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .cashier-sales-returns-container .returns-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cashier-sales-returns-container .add-employee-primary-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

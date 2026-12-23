@@ -1,0 +1,89 @@
+/* Targeted layout refinements for CategoryProducts page (reuses Shop.css) */
+.category-products-page .category-hero-section {
+  padding-block: 3.5rem 3rem;
+}
+
+.category-products-page .shop-hero-title {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.category-products-page .breadcrumb-link {
+  text-decoration: none;
+}
+
+.category-products-page .category-main-content {
+  padding-top: 2.5rem;
+  min-height: 45vh;
+}
+
+.category-page-state {
+  max-width: 620px;
+  margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.category-empty-icon {
+  color: var(--brand-purple);
+  background-color: var(--light-purple, rgba(101, 88, 211, 0.1));
+}
+
+.category-empty-title {
+  color: var(--text-primary);
+}
+
+.category-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.category-action-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.category-secondary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.category-secondary-link:hover {
+  border-color: var(--brand-purple);
+  color: var(--brand-purple);
+  background-color: var(--light-purple, rgba(101, 88, 211, 0.06));
+}
+
+@media (max-width: 767.98px) {
+  .category-products-page .category-hero-section {
+    padding-block: 2.5rem 2rem;
+  }
+
+  .category-products-page .category-main-content {
+    padding-top: 1.75rem;
+  }
+
+  .category-page-state {
+    margin: 1rem auto;
+    padding: 2rem 1.25rem;
+  }
+}

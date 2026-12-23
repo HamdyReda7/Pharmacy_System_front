@@ -1,0 +1,1435 @@
+@import "../../admin/OfflineInvoices/OfflineInvoices.css";
+
+/* ==========================================================================
+   Cashier Invoices Extensions (reuses Admin OfflineInvoices.css cleanly)
+   ========================================================================== */
+
+.cashier-invoices-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.cashier-invoices-header .invoices-header-title-area {
+  width: auto;
+  flex: 1;
+  min-width: 220px;
+}
+
+.cashier-invoices-container .add-employee-primary-btn,
+.cashier-delivery-orders-container .add-employee-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 42px;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--brand-purple, #6558d3);
+  background-color: var(--brand-purple, #6558d3);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(101, 88, 211, 0.25);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.cashier-invoices-container .add-employee-primary-btn:hover:not(:disabled),
+.cashier-delivery-orders-container .add-employee-primary-btn:hover:not(:disabled) {
+  background-color: var(--brand-purple-hover, #5244c5);
+  border-color: var(--brand-purple-hover, #5244c5);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(101, 88, 211, 0.35);
+}
+
+.cashier-invoices-container .search-box-wrapper,
+.cashier-delivery-orders-container .search-box-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+  max-width: 440px;
+}
+
+.cashier-invoices-container .search-input-field,
+.cashier-delivery-orders-container .search-input-field {
+  width: 100%;
+  height: 42px;
+  padding-block: 0.65rem;
+  font-size: 0.9rem;
+  border-radius: var(--radius-md, 8px);
+  box-sizing: border-box;
+}
+
+.cashier-invoices-container .status-filter-select,
+.cashier-delivery-orders-container .status-filter-select {
+  min-height: 42px;
+  box-sizing: border-box;
+}
+
+.remaining-amount-cell {
+  color: #d97706;
+  font-weight: 700;
+}
+
+.remaining-amount-cell.is-zero {
+  color: var(--text-secondary, #64748b);
+  font-weight: 600;
+}
+
+.cashier-filter-scope-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary, #64748b);
+  background-color: var(--surface, #ffffff);
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 8px);
+  padding: 0.45rem 0.85rem;
+  align-self: flex-start;
+}
+
+/* Unified Toast Icon Colors & Spin Fallback (matches Admin & Pharmacist) */
+.toast-notification.success .toast-icon {
+  color: #10b981;
+}
+
+.toast-notification.error .toast-icon {
+  color: #ef4444;
+}
+
+.cashier-invoices-container .animate-spin,
+.cashier-delivery-orders-container .animate-spin {
+  animation: cashier-spin 0.85s linear infinite;
+}
+
+@keyframes cashier-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cashier-mobile-actions-split {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+}
+
+.cashier-collect-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1rem;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #047857;
+  font-size: 0.86rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cashier-collect-btn:hover:not(:disabled) {
+  background-color: #059669;
+  border-color: #059669;
+  color: #ffffff;
+}
+
+/* Modal Form Overrides for Cashier Create Invoice & Collect Payment */
+.admin-modal-overlay.cashier-create-invoice-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.admin-modal-content.cashier-form-modal-content,
+.cashier-form-modal-content {
+  background-color: var(--surface, #ffffff);
+  width: min(920px, 95vw);
+  max-width: 920px;
+  max-height: 92vh;
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-light, #e2e8f0);
+}
+
+.cashier-form-modal-content > form {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cashier-form-modal-content.is-compact {
+  width: min(560px, 94vw);
+  max-width: 560px;
+}
+
+.cashier-form-modal-content .admin-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.5rem;
+  border-bottom: 1px solid var(--border-light, #e2e8f0);
+  background-color: var(--surface, #ffffff);
+  flex-shrink: 0;
+}
+
+.cashier-form-modal-content .admin-modal-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
+}
+
+.cashier-form-modal-content .admin-modal-subtitle {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary, #64748b);
+}
+
+.cashier-form-modal-content .admin-modal-close-btn {
+  background: none;
+  border: 1px solid var(--border-light, #e2e8f0);
+  color: var(--text-secondary, #64748b);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md, 8px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.cashier-form-modal-content .admin-modal-close-btn:hover:not(:disabled) {
+  background-color: var(--background, #f8fafc);
+  color: var(--text-primary, #0f172a);
+}
+
+.cashier-form-modal-content .admin-modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 1.35rem 1.5rem;
+  overflow-y: auto;
+  background-color: var(--background, #f8fafc);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.cashier-form-modal-content .admin-modal-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border-light, #e2e8f0);
+  background-color: var(--surface, #ffffff);
+  box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.cashier-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 10px);
+  background-color: var(--surface, #ffffff);
+}
+
+.cashier-form-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.cashier-form-section-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cashier-form-grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.cashier-form-modal-content .admin-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.cashier-form-modal-content .admin-form-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+  display: block;
+}
+
+.cashier-form-modal-content .admin-form-label .req {
+  color: #dc2626;
+}
+
+.cashier-form-modal-content .admin-form-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 8px);
+  background-color: var(--surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cashier-form-modal-content .admin-form-input:focus {
+  border-color: var(--brand-purple, #6558d3);
+  box-shadow: 0 0 0 3px rgba(101, 88, 211, 0.12);
+}
+
+.cashier-form-modal-content .admin-form-input.has-error {
+  border-color: #dc2626;
+}
+
+.cashier-form-modal-content textarea.admin-form-input {
+  min-height: 76px;
+  resize: vertical;
+}
+
+.cashier-form-modal-content .form-field-error {
+  color: #dc2626;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.cashier-form-banner-error {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md, 8px);
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.cashier-form-product-search {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+}
+
+.cashier-form-product-search .search-icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  inset-inline-start: 11px;
+  color: var(--text-muted, #94a3b8);
+  pointer-events: none;
+}
+
+.cashier-form-product-search input {
+  width: 100%;
+  height: 38px;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 8px);
+  padding-inline-start: 34px;
+  padding-inline-end: 10px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  color: var(--text-primary, #0f172a);
+  background-color: var(--background, #f8fafc);
+  box-sizing: border-box;
+  outline: none;
+}
+
+.cashier-add-product-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 38px;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid rgba(101, 88, 211, 0.35);
+  background-color: rgba(101, 88, 211, 0.08);
+  color: var(--brand-purple, #6558d3);
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cashier-add-product-btn:hover:not(:disabled) {
+  background-color: var(--brand-purple, #6558d3);
+  color: #ffffff;
+}
+
+.cashier-invoice-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cashier-invoice-item-card {
+  background-color: var(--background, #f8fafc);
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 10px);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.cashier-invoice-item-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px auto;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.cashier-qty-stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.cashier-qty-step-btn {
+  width: 34px;
+  height: 42px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border-light, #e2e8f0);
+  background-color: var(--surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.cashier-qty-step-btn:hover:not(:disabled) {
+  border-color: var(--brand-purple, #6558d3);
+  color: var(--brand-purple, #6558d3);
+  background-color: rgba(101, 88, 211, 0.06);
+}
+
+.cashier-qty-step-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cashier-form-modal-content .cashier-qty-stepper-input {
+  text-align: center !important;
+  padding-inline: 0.35rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.cashier-max-stock-hint {
+  color: #b45309;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.cashier-remove-item-btn {
+  width: 42px;
+  height: 42px;
+  margin-top: 25px;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  background-color: #ffffff;
+  color: #dc2626;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cashier-remove-item-btn:hover:not(:disabled) {
+  background-color: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+.cashier-remove-item-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cashier-item-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.15rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border-light, #cbd5e1);
+  font-size: 0.8rem;
+  color: var(--text-secondary, #64748b);
+}
+
+.cashier-item-meta-strip strong {
+  color: var(--text-primary, #0f172a);
+}
+
+.cashier-summary-box {
+  background-color: var(--surface, #ffffff);
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 10px);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.cashier-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--text-secondary, #64748b);
+}
+
+.cashier-summary-row strong {
+  color: var(--text-primary, #0f172a);
+}
+
+.cashier-summary-row.total-row {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border-light, #e2e8f0);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
+}
+
+.cashier-summary-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary, #64748b);
+}
+
+/* Product Selector Popover (same design as DeliveryProductSelector) */
+.cashier-product-selector {
+  position: relative;
+  width: 100%;
+}
+
+.cashier-product-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  background-color: var(--surface, #ffffff);
+  min-height: 42px;
+  height: auto;
+  text-align: start;
+}
+
+.cashier-product-trigger.is-open {
+  border-color: var(--brand-purple, #6558d3);
+  box-shadow: 0 0 0 3px rgba(101, 88, 211, 0.12);
+}
+
+.cashier-product-trigger:disabled {
+  background-color: var(--background, #f8fafc);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.cashier-product-trigger.is-placeholder .cashier-product-trigger-label {
+  color: var(--text-muted, #94a3b8);
+  font-weight: 500;
+}
+
+.cashier-product-chevron {
+  color: var(--text-secondary, #64748b);
+  transition: transform 0.15s ease;
+}
+
+.cashier-product-trigger.is-open .cashier-product-chevron {
+  transform: rotate(180deg);
+}
+
+.cashier-product-trigger-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cashier-product-trigger-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cashier-product-popover {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--surface, #ffffff);
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 10px);
+  box-shadow: 0 14px 30px -6px rgba(15, 23, 42, 0.18),
+    0 4px 12px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+
+.cashier-product-popover-search {
+  position: relative;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-light, #e2e8f0);
+  background-color: var(--background, #f8fafc);
+  display: flex;
+  align-items: center;
+}
+
+.cashier-product-popover-search .search-icon {
+  position: absolute;
+  inset-inline-start: 20px;
+  color: var(--text-muted, #94a3b8);
+  pointer-events: none;
+}
+
+.cashier-product-popover-search input {
+  width: 100%;
+  height: 36px;
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-sm, 6px);
+  padding-inline-start: 30px;
+  padding-inline-end: 10px;
+  font-size: 0.84rem;
+  font-family: inherit;
+  color: var(--text-primary, #0f172a);
+  background-color: var(--surface, #ffffff);
+  outline: none;
+}
+
+.cashier-product-options-list {
+  overflow-y: auto;
+  flex: 1;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cashier-product-empty-options {
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary, #64748b);
+}
+
+.cashier-product-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm, 8px);
+  background-color: transparent;
+  color: var(--text-primary, #0f172a);
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.cashier-product-option:hover:not(:disabled) {
+  background-color: var(--background, #f8fafc);
+  border-color: var(--border-light, #e2e8f0);
+}
+
+.cashier-product-option.is-selected {
+  background-color: rgba(101, 88, 211, 0.08);
+  border-color: rgba(101, 88, 211, 0.28);
+}
+
+.cashier-product-option.is-disabled,
+.cashier-product-option:disabled {
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+  color: var(--text-muted, #94a3b8);
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.cashier-product-option-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.cashier-product-option-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: inherit;
+  word-break: break-word;
+}
+
+.cashier-product-option .selected-check-icon {
+  color: var(--brand-purple, #6558d3);
+  flex-shrink: 0;
+}
+
+.cashier-product-option-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--text-secondary, #64748b);
+}
+
+.cashier-product-option.is-disabled .cashier-product-option-meta {
+  color: var(--text-muted, #94a3b8);
+}
+
+.cashier-stock-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cashier-stock-pill.in-stock {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.cashier-stock-pill.out-of-stock {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.cashier-stock-pill.unavailable {
+  background-color: #f1f5f9;
+  color: #64748b;
+}
+
+.cashier-product-option-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.form-submit-btn {
+  background-color: var(--brand-purple, #6558d3);
+  color: #ffffff;
+  border: 1px solid var(--brand-purple, #6558d3);
+  padding: 0.62rem 1.25rem;
+  border-radius: var(--radius-md, 8px);
+  font-weight: 700;
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.form-submit-btn:hover:not(:disabled) {
+  background-color: var(--brand-purple-hover, #5244c5);
+}
+
+.form-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.form-cancel-btn {
+  background-color: transparent;
+  border: 1px solid var(--border-light, #e2e8f0);
+  color: var(--text-secondary, #64748b);
+  padding: 0.62rem 1.2rem;
+  border-radius: var(--radius-md, 8px);
+  font-weight: 700;
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.form-cancel-btn:hover:not(:disabled) {
+  background-color: var(--background, #f8fafc);
+  color: var(--text-primary, #0f172a);
+}
+
+/* ==========================================================================
+   Invoice Type Selection Cards (Direct Sale vs Delivery)
+   ========================================================================== */
+.cashier-invoice-type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.cashier-invoice-type-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md, 10px);
+  border: 1.5px solid var(--border-light, #e2e8f0);
+  background-color: var(--background, #f8fafc);
+  color: var(--text-primary, #0f172a);
+  cursor: pointer;
+  font-family: inherit;
+  text-align: start;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cashier-invoice-type-option:hover:not(:disabled) {
+  border-color: rgba(101, 88, 211, 0.45);
+  background-color: var(--surface, #ffffff);
+}
+
+.cashier-invoice-type-option.is-active {
+  border-color: var(--brand-purple, #6558d3);
+  background-color: rgba(101, 88, 211, 0.08);
+  box-shadow: 0 0 0 3px rgba(101, 88, 211, 0.12);
+}
+
+.cashier-invoice-type-option:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.cashier-invoice-type-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm, 8px);
+  background-color: var(--surface, #ffffff);
+  border: 1px solid var(--border-light, #e2e8f0);
+  color: var(--text-secondary, #64748b);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cashier-invoice-type-option.is-active .cashier-invoice-type-icon {
+  background-color: var(--brand-purple, #6558d3);
+  border-color: var(--brand-purple, #6558d3);
+  color: #ffffff;
+}
+
+.cashier-invoice-type-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.cashier-invoice-type-text strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-primary, #0f172a);
+}
+
+.cashier-invoice-type-text span {
+  font-size: 0.78rem;
+  color: var(--text-secondary, #64748b);
+  line-height: 1.4;
+}
+
+.cashier-invoice-type-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border-light, #cbd5e1);
+  background-color: var(--surface, #ffffff);
+  flex-shrink: 0;
+  margin-top: 2px;
+  position: relative;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.cashier-invoice-type-radio.is-checked {
+  border-color: var(--brand-purple, #6558d3);
+  background-color: var(--brand-purple, #6558d3);
+  box-shadow: inset 0 0 0 3px #ffffff;
+}
+
+.cashier-delivery-type-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-md, 8px);
+  background-color: rgba(101, 88, 211, 0.06);
+  border: 1px solid rgba(101, 88, 211, 0.22);
+  color: var(--text-secondary, #475569);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.cashier-delivery-type-note svg {
+  color: var(--brand-purple, #6558d3);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cashier-optional-hint {
+  font-weight: 600;
+  font-size: 0.76rem;
+  color: var(--text-secondary, #64748b);
+  margin-inline-start: 4px;
+}
+
+.cashier-remaining-zero {
+  color: #dc2626;
+}
+
+/* ==========================================================================
+   Strict RTL / LTR Direction & Alignment Rules (Tables, Modals & Popovers)
+   ========================================================================== */
+.cashier-invoices-container[dir="rtl"],
+.cashier-invoices-container[dir="rtl"] .cashier-invoices-header,
+.cashier-invoices-container[dir="rtl"] .invoices-header-title-area,
+.cashier-invoices-container[dir="rtl"] .dashboard-page-title,
+.cashier-invoices-container[dir="rtl"] .dashboard-page-subtitle,
+.cashier-invoices-container[dir="rtl"] .admin-invoices-table,
+.cashier-invoices-container[dir="rtl"] .admin-invoices-table th,
+.cashier-invoices-container[dir="rtl"] .admin-invoices-table td {
+  direction: rtl;
+  text-align: right;
+}
+
+.cashier-invoices-container[dir="ltr"],
+.cashier-invoices-container[dir="ltr"] .admin-invoices-table,
+.cashier-invoices-container[dir="ltr"] .admin-invoices-table th,
+.cashier-invoices-container[dir="ltr"] .admin-invoices-table td {
+  direction: ltr;
+  text-align: left;
+}
+
+.cashier-form-modal-content[dir="rtl"],
+.cashier-form-modal-content[dir="rtl"] .admin-modal-header > div,
+.cashier-form-modal-content[dir="rtl"] .admin-modal-header h3,
+.cashier-form-modal-content[dir="rtl"] .admin-modal-subtitle,
+.cashier-form-modal-content[dir="rtl"] .admin-form-group,
+.cashier-form-modal-content[dir="rtl"] .admin-form-label,
+.cashier-form-modal-content[dir="rtl"] .form-field-error,
+.cashier-form-modal-content[dir="rtl"] .cashier-form-section-title,
+.cashier-form-modal-content[dir="rtl"] .cashier-invoice-type-option,
+.cashier-form-modal-content[dir="rtl"] .cashier-item-meta-strip,
+.cashier-form-modal-content[dir="rtl"] .cashier-summary-box,
+.cashier-form-modal-content[dir="rtl"] .cashier-summary-note,
+.cashier-form-modal-content[dir="rtl"] .cashier-form-banner-error {
+  direction: rtl;
+  text-align: right;
+}
+
+.cashier-form-modal-content[dir="rtl"] .admin-form-input,
+.cashier-form-modal-content[dir="rtl"] select.admin-form-input,
+.cashier-form-modal-content[dir="rtl"] textarea.admin-form-input,
+.cashier-form-modal-content[dir="rtl"] .cashier-product-trigger,
+.cashier-form-modal-content[dir="rtl"] .cashier-form-product-search input {
+  direction: rtl;
+  text-align: right;
+}
+
+.cashier-form-modal-content[dir="ltr"],
+.cashier-form-modal-content[dir="ltr"] .admin-modal-header > div,
+.cashier-form-modal-content[dir="ltr"] .admin-form-group,
+.cashier-form-modal-content[dir="ltr"] .admin-form-label,
+.cashier-form-modal-content[dir="ltr"] .form-field-error,
+.cashier-form-modal-content[dir="ltr"] .cashier-form-section-title,
+.cashier-form-modal-content[dir="ltr"] .cashier-invoice-type-option,
+.cashier-form-modal-content[dir="ltr"] .cashier-item-meta-strip,
+.cashier-form-modal-content[dir="ltr"] .cashier-summary-box {
+  direction: ltr;
+  text-align: left;
+}
+
+.cashier-form-modal-content[dir="ltr"] .admin-form-input,
+.cashier-form-modal-content[dir="ltr"] select.admin-form-input,
+.cashier-form-modal-content[dir="ltr"] textarea.admin-form-input,
+.cashier-form-modal-content[dir="ltr"] .cashier-product-trigger,
+.cashier-form-modal-content[dir="ltr"] .cashier-form-product-search input {
+  direction: ltr;
+  text-align: left;
+}
+
+.cashier-product-popover[dir="rtl"],
+.cashier-product-popover[dir="rtl"] .cashier-product-popover-search input,
+.cashier-product-popover[dir="rtl"] .cashier-product-option {
+  direction: rtl;
+  text-align: right;
+}
+
+/* Barcode Scanner & Instant Product Search (exact parity with Pharmacist CreatePurchaseModal) */
+.cashier-form-modal-content .purchase-create-items-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-height: 46px;
+}
+
+.cashier-form-modal-content .purchase-create-items-heading-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cashier-form-modal-content .purchase-create-items-toast-slot {
+  margin-inline-start: auto;
+  display: flex;
+  justify-content: flex-end;
+  max-width: 100%;
+}
+
+.cashier-form-modal-content .purchase-create-items-toast-slot .toast-notification {
+  position: static;
+  inset-block-start: auto;
+  inset-block-end: auto;
+  inset-inline-start: auto;
+  inset-inline-end: auto;
+  top: auto;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  z-index: auto;
+  max-width: 100%;
+}
+
+.cashier-form-modal-content .purchase-create-items-search-row {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.cashier-form-modal-content .purchase-product-search-wrapper {
+  position: relative;
+  min-width: 260px;
+  width: 340px;
+  max-width: 100%;
+}
+
+.cashier-form-modal-content .purchase-product-filter-box {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 38px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cashier-form-modal-content .purchase-product-filter-box:focus-within {
+  border-color: var(--brand-purple, #6558d3);
+  box-shadow: 0 0 0 3px rgba(101, 88, 211, 0.12);
+}
+
+.cashier-form-modal-content .purchase-product-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  padding-inline-start: 12px;
+  padding-inline-end: 6px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #0f172a;
+  background-color: transparent;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.cashier-form-modal-content .purchase-product-search-input:disabled {
+  background-color: #f8fafc;
+  cursor: not-allowed;
+}
+
+.cashier-form-modal-content .purchase-product-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cashier-form-modal-content .purchase-product-clear-btn:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.cashier-form-modal-content .purchase-product-search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 30px;
+  margin-inline-end: 4px;
+  margin-inline-start: 2px;
+  border: none;
+  border-radius: 6px;
+  background-color: rgba(101, 88, 211, 0.1);
+  color: var(--brand-purple, #6558d3);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cashier-form-modal-content .purchase-product-search-btn:hover:not(:disabled) {
+  background-color: var(--brand-purple, #6558d3);
+  color: #ffffff;
+}
+
+.cashier-form-modal-content .purchase-product-search-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cashier-form-modal-content .purchase-product-search-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline: 0;
+  z-index: 40;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cashier-form-modal-content .purchase-product-search-empty {
+  padding: 14px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.cashier-form-modal-content .purchase-product-search-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.cashier-form-modal-content .purchase-product-search-option:hover:not(:disabled),
+.cashier-form-modal-content .purchase-product-search-option:focus-visible:not(:disabled) {
+  background-color: #f5f3ff;
+  border-color: #ddd6fe;
+  outline: none;
+}
+
+.cashier-form-modal-content .purchase-product-search-option:disabled,
+.cashier-form-modal-content .purchase-product-search-option.is-disabled {
+  background-color: #f8fafc;
+  color: #94a3b8;
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.cashier-form-modal-content .purchase-search-option-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.cashier-form-modal-content .purchase-search-option-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.cashier-form-modal-content .purchase-product-search-option:disabled .purchase-search-option-name {
+  color: #64748b;
+}
+
+.cashier-form-modal-content .purchase-search-option-subname {
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.3;
+}
+
+.cashier-form-modal-content .purchase-search-option-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 2px;
+}
+
+.cashier-form-modal-content .purchase-search-option-barcode {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background-color: #f1f5f9;
+  color: #334155;
+  font-family: monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.cashier-form-modal-content .purchase-search-option-extra {
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.cashier-form-modal-content .purchase-search-option-end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.cashier-form-modal-content .purchase-search-option-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background-color: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0284c7;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.cashier-form-modal-content .purchase-search-option-add.is-disabled {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #94a3b8;
+}
+
+@media (max-width: 768px) {
+  .cashier-form-modal-content .purchase-product-search-wrapper {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+.cashier-product-popover[dir="ltr"],
+.cashier-product-popover[dir="ltr"] .cashier-product-popover-search input,
+.cashier-product-popover[dir="ltr"] .cashier-product-option {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Delivery Order Selector inside Create Invoice Modal */
+.cashier-delivery-pick-table .cashier-delivery-pick-row {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.cashier-delivery-pick-table .cashier-delivery-pick-row:hover {
+  background-color: rgba(101, 88, 211, 0.05);
+}
+
+.cashier-delivery-pick-table .cashier-delivery-pick-row.is-selected {
+  background-color: rgba(101, 88, 211, 0.1);
+  box-shadow: inset 3px 0 0 var(--brand-purple, #6558d3);
+}
+
+[dir="rtl"] .cashier-delivery-pick-table .cashier-delivery-pick-row.is-selected {
+  box-shadow: inset -3px 0 0 var(--brand-purple, #6558d3);
+}
+
+.cashier-delivery-address-cell {
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cashier-delivery-pick-pagination {
+  margin-top: 0.35rem;
+}
+
+.cashier-delivery-notes-text {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-primary, #0f172a);
+  line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+  .cashier-invoices-container .search-box-wrapper,
+  .cashier-delivery-orders-container .search-box-wrapper {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-modal-overlay.cashier-create-invoice-overlay {
+    padding: 0.75rem;
+  }
+
+  .admin-modal-content.cashier-form-modal-content,
+  .cashier-form-modal-content {
+    width: 100%;
+    max-height: 94vh;
+  }
+
+  .cashier-invoice-type-grid,
+  .cashier-form-grid-two,
+  .cashier-invoice-item-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .cashier-remove-item-btn {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .cashier-form-modal-content .admin-modal-footer {
+    flex-wrap: wrap;
+    padding: 0.85rem 1rem;
+  }
+
+  .cashier-form-modal-content .admin-modal-footer .form-cancel-btn,
+  .cashier-form-modal-content .admin-modal-footer .form-submit-btn {
+    flex: 1 1 140px;
+    justify-content: center;
+  }
+
+  .cashier-mobile-actions-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Print Action Button (Mobile Card) & Print Preparation Loading Overlay */
+.cashier-print-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid rgba(101, 88, 211, 0.35);
+  background-color: rgba(101, 88, 211, 0.08);
+  color: var(--brand-purple, #6558d3);
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.cashier-print-action-btn:hover:not(:disabled) {
+  background-color: var(--brand-purple, #6558d3);
+  color: #ffffff;
+}
+
+.cashier-print-action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cashier-print-loading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: 1.75rem 2.25rem;
+  border-radius: var(--radius-lg, 14px);
+  background-color: var(--surface, #ffffff);
+  color: var(--text-primary, #0f172a);
+  border: 1px solid var(--border-light, #e2e8f0);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+  text-align: center;
+}
+
+.cashier-print-loading-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+}

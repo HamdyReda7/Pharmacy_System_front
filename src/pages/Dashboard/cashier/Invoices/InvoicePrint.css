@@ -1,0 +1,456 @@
+/* Dedicated print-only portal for Cashier Sales Invoices (A4, RTL/LTR) */
+.invoice-print-portal {
+  display: none;
+}
+
+/* margin: 0 suppresses browser-injected header/footer (document.title & URL)
+   while .invoice-print-page-spacer + frame padding preserve clean A4 margins on every page */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body.cashier-printing-invoice {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body.cashier-printing-invoice.is-print-rtl {
+    direction: rtl !important;
+    text-align: right !important;
+  }
+
+  body.cashier-printing-invoice.is-print-ltr {
+    direction: ltr !important;
+    text-align: left !important;
+  }
+
+  body.cashier-printing-invoice > *:not(.invoice-print-portal) {
+    display: none !important;
+  }
+
+  body.cashier-printing-invoice > .invoice-print-portal {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-family: "Cairo", "Inter", system-ui, -apple-system, sans-serif;
+    font-size: 12.5px;
+    line-height: 1.5;
+    box-sizing: border-box !important;
+  }
+
+  .invoice-print-portal[dir="rtl"],
+  .invoice-print-portal[dir="rtl"] .invoice-print-sheet {
+    direction: rtl !important;
+    text-align: right !important;
+  }
+
+  .invoice-print-portal[dir="ltr"],
+  .invoice-print-portal[dir="ltr"] .invoice-print-sheet {
+    direction: ltr !important;
+    text-align: left !important;
+  }
+
+  .invoice-print-page-frame {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .invoice-print-page-frame > thead,
+  .invoice-print-page-frame > tfoot {
+    border: none !important;
+  }
+
+  .invoice-print-page-spacer {
+    height: 11mm !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  .invoice-print-frame-cell {
+    padding: 0 12mm !important;
+    border: none !important;
+    vertical-align: top;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .invoice-print-sheet {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #0f172a;
+    background: #ffffff;
+    box-sizing: border-box;
+  }
+
+  .invoice-print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #0f172a;
+    margin-bottom: 16px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .invoice-print-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .invoice-print-logo-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    max-width: 140px;
+    max-height: 68px;
+  }
+
+  .invoice-print-logo-img {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 140px !important;
+    max-height: 64px !important;
+    object-fit: contain !important;
+    border-radius: 6px;
+    background: transparent;
+  }
+
+  .invoice-print-logo-fallback {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6558d3;
+  }
+
+  .invoice-print-brand-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .invoice-print-pharmacy-name {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .invoice-print-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    font-size: 11.5px;
+    color: #475569;
+  }
+
+  .invoice-print-contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .invoice-print-title-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .invoice-print-doc-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    color: #1e293b;
+  }
+
+  .invoice-print-number-pill {
+    padding: 3px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #f8fafc;
+    font-weight: 700;
+    font-size: 12px;
+    color: #0f172a;
+  }
+
+  .invoice-print-ltr {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+  }
+
+  .invoice-print-section-heading {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    font-weight: 800;
+    color: #1e293b;
+  }
+
+  .invoice-print-meta-section {
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    box-sizing: border-box;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .invoice-print-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 14px;
+    width: 100%;
+  }
+
+  .invoice-print-meta-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .invoice-print-meta-item.invoice-print-meta-full {
+    grid-column: 1 / -1;
+    padding-top: 6px;
+    border-top: 1px dashed #cbd5e1;
+  }
+
+  .invoice-print-meta-item .label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #64748b;
+  }
+
+  .invoice-print-meta-item .value {
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    word-break: break-word;
+    max-width: 100%;
+  }
+
+  .invoice-print-table-section {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .invoice-print-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    border: 1px solid #cbd5e1;
+  }
+
+  .invoice-print-table thead {
+    display: table-header-group;
+  }
+
+  .invoice-print-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .invoice-print-table th,
+  .invoice-print-table td {
+    padding: 7px 8px;
+    border: 1px solid #cbd5e1;
+    vertical-align: middle;
+    font-size: 11.5px;
+    word-break: break-word;
+  }
+
+  .invoice-print-portal[dir="rtl"] .invoice-print-table th,
+  .invoice-print-portal[dir="rtl"] .invoice-print-table td {
+    text-align: right;
+  }
+
+  .invoice-print-portal[dir="ltr"] .invoice-print-table th,
+  .invoice-print-portal[dir="ltr"] .invoice-print-table td {
+    text-align: left;
+  }
+
+  .invoice-print-table th {
+    background-color: #f1f5f9;
+    color: #0f172a;
+    font-weight: 800;
+  }
+
+  .invoice-print-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+
+  .invoice-print-table .col-idx {
+    width: 7%;
+    text-align: center !important;
+    font-weight: 700;
+  }
+
+  .invoice-print-table .col-name {
+    width: 45%;
+  }
+
+  .invoice-print-table .col-qty {
+    width: 11%;
+    text-align: center !important;
+    font-weight: 700;
+  }
+
+  .invoice-print-table .col-price {
+    width: 18%;
+    white-space: nowrap;
+    font-weight: 700;
+  }
+
+  .invoice-print-table .col-total {
+    width: 19%;
+    white-space: nowrap;
+    font-weight: 700;
+  }
+
+  .invoice-print-empty-row {
+    text-align: center !important;
+    color: #64748b;
+    padding: 16px !important;
+  }
+
+  .invoice-print-summary {
+    width: 100%;
+    margin-bottom: 18px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .invoice-print-summary-box {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    background-color: #f8fafc;
+    box-sizing: border-box;
+  }
+
+  .invoice-print-summary-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+  }
+
+  .invoice-print-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: #334155;
+  }
+
+  .invoice-print-summary-row .label {
+    font-weight: 600;
+  }
+
+  .invoice-print-summary-row .value {
+    font-weight: 700;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+
+  .invoice-print-summary-row.is-grand-total {
+    margin-top: 4px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    border-top: 1.5px solid #0f172a;
+    border-bottom: 1.5px solid #0f172a;
+    font-size: 13.5px;
+    color: #0f172a;
+  }
+
+  .invoice-print-summary-row.is-grand-total .label,
+  .invoice-print-summary-row.is-grand-total .value {
+    font-weight: 800;
+  }
+
+  .invoice-print-footer {
+    width: 100%;
+    border-top: 1px solid #cbd5e1;
+    padding-top: 10px;
+    text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .invoice-print-notes {
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 6px;
+    background-color: #f8fafc;
+    font-size: 11.5px;
+    color: #334155;
+  }
+
+  .invoice-print-portal[dir="rtl"] .invoice-print-notes {
+    text-align: right;
+  }
+
+  .invoice-print-portal[dir="ltr"] .invoice-print-notes {
+    text-align: left;
+  }
+
+  .invoice-print-thank-you {
+    margin: 0 0 3px 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .invoice-print-footer-brand {
+    margin: 0;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #64748b;
+  }
+}

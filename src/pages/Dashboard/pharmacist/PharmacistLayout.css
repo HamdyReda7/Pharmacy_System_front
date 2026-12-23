@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Pharmacist Dashboard Responsive Enhancements
+   (Scoped to .pharmacist-dashboard-wrapper so Admin Dashboard is untouched)
+   ========================================================================== */
+
+.pharmacist-dashboard-wrapper {
+  overflow-x: clip;
+}
+
+.pharmacist-dashboard-wrapper .navbar-left {
+  min-width: 0;
+  flex: 1;
+}
+
+.pharmacist-dashboard-wrapper .navbar-page-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pharmacist-dashboard-wrapper .navbar-right {
+  flex-shrink: 0;
+}
+
+.pharmacist-dashboard-wrapper .sidebar-brand-logo-placeholder {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm, 6px);
+  background-color: rgba(101, 88, 211, 0.12);
+  color: var(--brand-purple, #6558d3);
+  border: 1px solid rgba(101, 88, 211, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pharmacist-dashboard-wrapper .sidebar-brand-skeleton-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm, 6px);
+  background-color: var(--border-light, #e2e8f0);
+  flex-shrink: 0;
+}
+
+.pharmacist-dashboard-wrapper .sidebar-brand-skeleton-text {
+  width: 112px;
+  height: 16px;
+  border-radius: 6px;
+  background-color: var(--border-light, #e2e8f0);
+}
+
+.pharmacist-dashboard-wrapper .sidebar-brand-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 991.98px) and (min-width: 768px) {
+  .pharmacist-dashboard-wrapper .profile-username {
+    display: block;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .pharmacist-dashboard-wrapper .dashboard-content-canvas {
+    padding: 1.15rem 0.9rem;
+  }
+
+  .pharmacist-dashboard-wrapper .dashboard-page-title {
+    font-size: 1.45rem;
+  }
+
+  .pharmacist-dashboard-wrapper .dashboard-page-subtitle {
+    font-size: 0.88rem;
+  }
+
+  .pharmacist-dashboard-wrapper .dashboard-navbar {
+    padding-inline: 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .pharmacist-dashboard-wrapper .navbar-page-title {
+    font-size: 1.05rem;
+  }
+
+  .pharmacist-dashboard-wrapper .navbar-right {
+    gap: 0.45rem;
+  }
+
+  .pharmacist-dashboard-wrapper .navbar-lang-pill {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.8rem;
+  }
+
+  .pharmacist-dashboard-wrapper .profile-text-group,
+  .pharmacist-dashboard-wrapper .profile-chevron {
+    display: none;
+  }
+
+  .pharmacist-dashboard-wrapper .navbar-user-profile {
+    padding: 4px;
+    gap: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .pharmacist-dashboard-wrapper .dashboard-content-canvas {
+    padding: 1rem 0.75rem;
+  }
+
+  .pharmacist-dashboard-wrapper .navbar-page-title {
+    font-size: 0.95rem;
+  }
+}
+
+/* ==========================================================================
+   Pharmacist Dashboard Actions Dropdown (Scoped to Pharmacist Tables/Cards)
+   ========================================================================== */
+.pharmacist-actions-dropdown {
+  background-color: var(--surface, #ffffff);
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 10px);
+  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+  padding: 0.35rem;
+  min-width: 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+}
+
+.pharmacist-actions-dropdown .actions-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  border: none;
+  border-radius: var(--radius-sm, 6px);
+  background-color: transparent;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-primary, #0f172a);
+  text-align: start;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pharmacist-actions-dropdown .actions-dropdown-item:hover {
+  background-color: var(--background, #f1f5f9);
+  color: var(--brand-purple, #6558d3);
+}
+
+.pharmacist-actions-dropdown .actions-dropdown-item.is-danger {
+  color: var(--danger, #dc2626);
+}
+
+.pharmacist-actions-dropdown .actions-dropdown-item.is-danger:hover {
+  background-color: rgba(239, 68, 68, 0.08);
+  color: var(--danger, #dc2626);
+}

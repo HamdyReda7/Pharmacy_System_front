@@ -1,0 +1,498 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  FiActivity,
+  FiAlertCircle,
+  FiArrowLeft,
+  FiArrowRight,
+  FiCalendar,
+  FiCreditCard,
+  FiDollarSign,
+  FiFilePlus,
+  FiFileText,
+  FiRefreshCw,
+  FiRotateCcw,
+  FiTrendingDown,
+  FiTrendingUp,
+  FiTruck,
+  FiUser,
+} from "react-icons/fi";
+import { useAuth } from "../../../context/AuthContext";
+import useTranslation from "../../../hooks/useTranslation";
+import { getTranslatedRoleLabel } from "../../../utils/roleRedirect";
+import { cashierDashboardService } from "../../../services/cashierDashboardService";
+import {
+  CASHIER_DASHBOARD_PERIODS,
+  computeCashierPeriodMetrics,
+  validateCustomDateRange,
+} from "./cashierDashboardHelpers";
+import "./CashierDashboard.css";
+
+const PERIOD_OPTIONS = [
+  { key: CASHIER_DASHBOARD_PERIODS.TODAY, labelKey: "cashierDashboard.periodToday" },
+  { key: CASHIER_DASHBOARD_PERIODS.WEEK, labelKey: "cashierDashboard.periodWeek" },
+  { key: CASHIER_DASHBOARD_PERIODS.MONTH, labelKey: "cashierDashboard.periodMonth" },
+];
+
+export default function CashierDashboard() {
+  const { user, token } = useAuth();
+  const { t, language } = useTranslation();
+  const isRTL = language === "ar";
+  const currency = t("orders.currency");
+
+  const [selectedPeriod, setSelectedPeriod] = useState(
+    CASHIER_DASHBOARD_PERIODS.TODAY
+  );
+  const [fromDateInput, setFromDateInput] = useState("");
+  const [toDateInput, setToDateInput] = useState("");
+  const [appliedCustomRange, setAppliedCustomRange] = useState(null);
+  const [dateRangeError, setDateRangeError] = useState("");
+  const [rawData, setRawData] = useState({ invoices: [], salesReturns: [] });
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [error, setError] = useState("");
+  const requestSeqRef = useRef(0);
+  const languageRef = useRef(language);
+
+  useEffect(() => {
+    languageRef.current = language;
+  }, [language]);
+
+  const rawRole =
+    user?.role ||
+    (Array.isArray(user?.roles)
+      ? user.roles[0]?.name || user.roles[0]
+      : "cashier");
+  const roleLabel = getTranslatedRoleLabel(rawRole || "cashier", t);
+  const ArrowIcon = isRTL ? FiArrowLeft : FiArrowRight;
+
+  const loadStats = useCallback(
+    async (isRefresh = false) => {
+      const seq = ++requestSeqRef.current;
+      if (!token) {
+        setLoading(false);
+        setRefreshing(false);
+        return;
+      }
+
+      if (isRefresh) setRefreshing(true);
+      else setLoading(true);
+      setError("");
+
+      try {
+        const result = await cashierDashboardService.getCashierDashboardData(
+          token,
+          languageRef.current
+        );
+        if (seq !== requestSeqRef.current) return;
+        setRawData(result);
+      } catch (err) {
+        if (seq !== requestSeqRef.current) return;
+        console.error("Failed to load cashier dashboard statistics:", err);
+        setError(
+          err?.response?.data?.message ||
+            t("cashierDashboard.errorDesc")
+        );
+      } finally {
+        if (seq === requestSeqRef.current) {
+          setLoading(false);
+          setRefreshing(false);
+        }
+      }
+    },
+    [token, t]
+  );
+
+  useEffect(() => {
+    const p = Promise.resolve().then(() => loadStats(false));
+    return () => {
+      void p;
+    };
+  }, [loadStats]);
+
+  const metrics = useMemo(
+    () =>
+      computeCashierPeriodMetrics({
+        invoices: rawData.invoices,
+        salesReturns: rawData.salesReturns,
+        period: selectedPeriod,
+        customRange: appliedCustomRange,
+        currentUser: user,
+      }),
+    [rawData.invoices, rawData.salesReturns, selectedPeriod, appliedCustomRange, user]
+  );
+
+  const handleSelectPreset = (periodKey) => {
+    setSelectedPeriod(periodKey);
+    setDateRangeError("");
+    setFromDateInput("");
+    setToDateInput("");
+    setAppliedCustomRange(null);
+  };
+
+  const handleApplyCustomRange = (e) => {
+    e?.preventDefault?.();
+    const validation = validateCustomDateRange(fromDateInput, toDateInput);
+    if (!validation.valid) {
+      setDateRangeError(t(`cashierDashboard.${validation.errorKey}`));
+      return;
+    }
+    setDateRangeError("");
+    setAppliedCustomRange({
+      fromDate: validation.fromDate,
+      toDate: validation.toDate,
+    });
+    setSelectedPeriod(CASHIER_DASHBOARD_PERIODS.CUSTOM);
+  };
+
+  const formatMoney = (val) => {
+    const num = Number(val) || 0;
+    return `${num.toFixed(2)} ${currency}`;
+  };
+
+  const formatShortDate = (ts) => {
+    if (!ts) return "";
+    try {
+      return new Date(ts).toLocaleDateString(isRTL ? "ar-EG" : "en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      });
+    } catch {
+      return "";
+    }
+  };
+
+  const periodRangeText = useMemo(() => {
+    const startLabel = formatShortDate(metrics.bounds?.start);
+    const endLabel = formatShortDate(metrics.bounds?.end);
+    if (!startLabel || !endLabel) return "";
+    if (startLabel === endLabel) return startLabel;
+    return `${startLabel} — ${endLabel}`;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [metrics.bounds?.start, metrics.bounds?.end, isRTL]);
+
+  return (
+    <div
+      className="cashier-home-container dashboard-home"
+      dir={isRTL ? "rtl" : "ltr"}
+    >
+      {/* Welcome Card matching Admin & Pharmacist styling */}
+      <section className="cashier-welcome-card">
+        <div className="cashier-welcome-main cashier-home-header-text">
+          <h1 className="dashboard-page-title">
+            {t("cashierDashboard.welcomeTitle")}
+          </h1>
+          <p className="dashboard-page-subtitle">
+            {t("cashierDashboard.welcomeSubtitle")}
+          </p>
+          <div className="cashier-account-meta-pill">
+            <FiUser size={14} />
+            <span>{user?.name || "—"}</span>
+            <span>•</span>
+            <span>{roleLabel}</span>
+          </div>
+        </div>
+
+        <Link
+          to="/cashier-dashboard/invoices?action=create"
+          className="cashier-quick-link-btn"
+        >
+          <FiFilePlus size={16} />
+          <span>{t("cashierInvoicesPage.createDirectInvoice")}</span>
+        </Link>
+      </section>
+
+      {/* Period Filter Bar matching Admin Dashboard */}
+      <section className="dashboard-section-block cashier-stats-section">
+        <div className="cashier-stats-header">
+          <h2 className="dashboard-section-heading">
+            {t("cashierDashboard.statsTitle")}
+          </h2>
+          {periodRangeText && (
+            <span className="cashier-period-range">
+              <FiCalendar size={14} />
+              {selectedPeriod === CASHIER_DASHBOARD_PERIODS.CUSTOM && (
+                <strong>{t("cashierDashboard.customPeriodLabel")}:</strong>
+              )}
+              <span>{periodRangeText}</span>
+            </span>
+          )}
+        </div>
+
+        <div className="controls-row dashboard-filter-bar cashier-filter-bar">
+          <div className="cashier-filter-single-row">
+            {/* 1. From Date, 2. To Date, Apply */}
+            <form
+              className="cashier-custom-range-group"
+              onSubmit={handleApplyCustomRange}
+              noValidate
+            >
+              <label className="dashboard-date-field">
+                <span className="date-label">
+                  <FiCalendar size={14} />
+                  <span>{t("cashierDashboard.fromDate")}</span>
+                </span>
+                <input
+                  type="date"
+                  className="date-input"
+                  value={fromDateInput}
+                  max={toDateInput || undefined}
+                  onChange={(e) => {
+                    setFromDateInput(e.target.value);
+                    if (dateRangeError) setDateRangeError("");
+                  }}
+                />
+              </label>
+
+              <label className="dashboard-date-field">
+                <span className="date-label">
+                  <FiCalendar size={14} />
+                  <span>{t("cashierDashboard.toDate")}</span>
+                </span>
+                <input
+                  type="date"
+                  className="date-input"
+                  value={toDateInput}
+                  min={fromDateInput || undefined}
+                  onChange={(e) => {
+                    setToDateInput(e.target.value);
+                    if (dateRangeError) setDateRangeError("");
+                  }}
+                />
+              </label>
+
+              <button
+                type="submit"
+                className={`dashboard-preset-btn cashier-apply-range-btn ${
+                  selectedPeriod === CASHIER_DASHBOARD_PERIODS.CUSTOM ? "active" : ""
+                }`}
+              >
+                {t("cashierDashboard.applyFilter")}
+              </button>
+            </form>
+
+            {/* 3. Today, 4. This Week, 5. This Month */}
+            <div
+              className="dashboard-date-controls cashier-preset-controls"
+              role="group"
+              aria-label={t("cashierDashboard.periodRangeLabel")}
+            >
+              {PERIOD_OPTIONS.map((opt) => {
+                const isActive = selectedPeriod === opt.key;
+                return (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    className={`dashboard-preset-btn ${isActive ? "active" : ""}`}
+                    aria-pressed={isActive}
+                    onClick={() => handleSelectPreset(opt.key)}
+                  >
+                    {t(opt.labelKey)}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              className="dashboard-refresh-btn"
+              onClick={() => loadStats(true)}
+              disabled={loading || refreshing}
+            >
+              <FiRefreshCw
+                size={15}
+                className={loading || refreshing ? "animate-spin" : ""}
+              />
+              <span>{t("cashierDashboard.refresh")}</span>
+            </button>
+          </div>
+
+          {dateRangeError && (
+            <p className="cashier-date-range-error" role="alert">
+              <FiAlertCircle size={14} />
+              <span>{dateRangeError}</span>
+            </p>
+          )}
+        </div>
+
+        {/* Loading State (exact Admin Dashboard loading overlay) */}
+        {(loading || refreshing) && (
+          <div className="dashboard-loading-overlay">
+            <FiActivity size={48} className="loading-icon animate-spin" />
+            <p>{t("cashierDashboard.loadingStats")}</p>
+          </div>
+        )}
+
+        {/* Error State (no fake zeros shown) */}
+        {!loading && !refreshing && error && (
+          <div className="cashier-stats-error-card" role="alert">
+            <div className="cashier-stats-error-icon">
+              <FiAlertCircle size={26} />
+            </div>
+            <div className="cashier-stats-error-body">
+              <h3>{t("cashierDashboard.errorTitle")}</h3>
+              <p>{error}</p>
+            </div>
+            <button
+              type="button"
+              className="dashboard-preset-btn active"
+              onClick={() => loadStats(false)}
+            >
+              {t("cashierDashboard.retry")}
+            </button>
+          </div>
+        )}
+
+        {/* Statistics Cards */}
+        {!loading && !refreshing && !error && (
+          <div className="cashier-stats-grid">
+            {/* 1. Sales Invoices Count */}
+            <div className="stat-card cashier-stat-card">
+              <div className="stat-icon-wrapper purchases">
+                <FiFileText />
+              </div>
+              <div className="stat-info">
+                <span className="stat-label">
+                  {t("cashierDashboard.salesInvoicesCount")}
+                </span>
+                <span className="stat-value">{metrics.invoicesCount}</span>
+                <span className="stat-sub">
+                  {t("cashierDashboard.activeInvoicesHint")}
+                </span>
+              </div>
+            </div>
+
+            {/* 2. Gross Sales */}
+            <div className="stat-card cashier-stat-card">
+              <div className="stat-icon-wrapper sales">
+                <FiDollarSign />
+              </div>
+              <div className="stat-info">
+                <span className="stat-label">
+                  {t("cashierDashboard.grossSales")}
+                </span>
+                <span className="stat-value">
+                  {formatMoney(metrics.grossSales)}
+                </span>
+                <span className="stat-sub">
+                  {t("cashierDashboard.paidLabel")}:{" "}
+                  {formatMoney(metrics.totalPaid)}
+                </span>
+              </div>
+            </div>
+
+            {/* 3. Sales Returns Count */}
+            <div className="stat-card cashier-stat-card">
+              <div className="stat-icon-wrapper returns">
+                <FiRotateCcw />
+              </div>
+              <div className="stat-info">
+                <span className="stat-label">
+                  {t("cashierDashboard.returnsCount")}
+                </span>
+                <span className="stat-value">{metrics.returnsCount}</span>
+                <span className="stat-sub">
+                  {metrics.totalReturnedUnits}{" "}
+                  {t("cashierDashboard.returnedUnitsLabel")}
+                </span>
+              </div>
+            </div>
+
+            {/* 4. Total Returns Value */}
+            <div className="stat-card cashier-stat-card">
+              <div className="stat-icon-wrapper loss">
+                <FiTrendingDown />
+              </div>
+              <div className="stat-info">
+                <span className="stat-label">
+                  {t("cashierDashboard.returnsValue")}
+                </span>
+                <span className="stat-value">
+                  {formatMoney(metrics.approvedReturnsRefund)}
+                </span>
+                {metrics.hasUnlinkedReturns && (
+                  <span className="stat-sub warning-sub">
+                    {t("cashierDashboard.unlinkedReturnsHint").replace(
+                      "{count}",
+                      String(metrics.unlinkedReturnsCount)
+                    )}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {/* 5. Net Sales */}
+            <div className="stat-card cashier-stat-card cashier-stat-card-highlight">
+              <div
+                className={`stat-icon-wrapper ${
+                  metrics.netSales >= 0 ? "profit" : "loss"
+                }`}
+              >
+                <FiTrendingUp />
+              </div>
+              <div className="stat-info">
+                <span className="stat-label">
+                  {t("cashierDashboard.netSales")}
+                </span>
+                <span
+                  className={`stat-value ${
+                    metrics.netSales >= 0 ? "profit-text" : "loss-text"
+                  }`}
+                >
+                  {formatMoney(metrics.netSales)}
+                </span>
+                <span className="stat-sub">
+                  {t("cashierDashboard.netSalesFormula")}
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* Quick Actions to Cashier Invoices (Offline & Delivery Collections) */}
+      <section className="cashier-quick-grid">
+        <div className="cashier-quick-card">
+          <div className="cashier-quick-card-top">
+            <div className="stat-icon-wrapper purchases">
+              <FiCreditCard size={22} />
+            </div>
+            <div className="cashier-action-card-body">
+              <h3>{t("cashierDashboard.invoicesCardTitle")}</h3>
+              <p>{t("cashierDashboard.invoicesCardSubtitle")}</p>
+            </div>
+          </div>
+
+          <Link
+            to="/cashier-dashboard/invoices"
+            className="cashier-quick-link-btn is-secondary"
+          >
+            <span>{t("cashierDashboard.openInvoices")}</span>
+            <ArrowIcon size={15} />
+          </Link>
+        </div>
+
+        <div className="cashier-quick-card">
+          <div className="cashier-quick-card-top">
+            <div className="stat-icon-wrapper orders">
+              <FiTruck size={22} />
+            </div>
+            <div className="cashier-action-card-body">
+              <h3>{t("cashierDashboard.deliveryCollectionsCardTitle")}</h3>
+              <p>{t("cashierDashboard.deliveryCollectionsCardSubtitle")}</p>
+            </div>
+          </div>
+
+          <Link
+            to="/cashier-dashboard/delivery-orders"
+            className="cashier-quick-link-btn is-secondary"
+          >
+            <span>{t("cashierDashboard.viewDeliveryInvoices")}</span>
+            <ArrowIcon size={15} />
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}

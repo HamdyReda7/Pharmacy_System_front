@@ -6,6 +6,9 @@
 .quickview-modal-overlay {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
   background-color: rgba(15, 23, 42, 0.55);
   backdrop-filter: blur(12px);
   z-index: 9999;
@@ -13,6 +16,9 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+  overscroll-behavior: contain;
   animation: qvFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -28,8 +34,13 @@
   max-width: 1200px;
   width: 100%;
   max-height: 90vh;
-  box-shadow: 0 25px 50px -12px rgba(15, 118, 110, 0.15), 0 0 0 1px rgba(15, 118, 110, 0.05);
+  max-height: 90dvh;
+  box-sizing: border-box;
+  box-shadow: 0 25px 50px -12px rgba(18, 60, 58, 0.15), 0 0 0 1px rgba(18, 60, 58, 0.05);
   overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -99,12 +110,15 @@
 /* Grid Layout Areas for Desktop */
 .modal-grid-container {
   display: grid;
-  grid-template-columns: 1.1fr 1.3fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
   grid-template-areas:
     "gallery info"
     "accordions accordions";
   gap: 40px;
   padding: 32px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   direction: inherit;
 }
 
@@ -114,6 +128,9 @@
   flex-direction: column;
   gap: 16px;
   position: relative;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .modal-info-area {
@@ -121,6 +138,9 @@
   display: flex;
   flex-direction: column;
   text-align: start;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .modal-accordions-area {
@@ -128,10 +148,16 @@
   margin-block-start: 20px;
   border-block-start: 1px solid var(--border-light);
   padding-block-start: 32px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 /* Gallery Pane: Image Zoom */
 .modal-main-image-box {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   border: 1px solid var(--border-light);
   background-color: #ffffff;
   border-radius: var(--radius-lg);
@@ -180,8 +206,15 @@
 /* Gallery Thumbnails */
 .modal-thumbnails-gallery {
   display: flex;
+  flex-wrap: nowrap;
   gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
   padding-block-end: 8px;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -219,8 +252,8 @@
 }
 
 .thumbnail-btn.active {
-  border-color: var(--primary);
-  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
+  border-color: var(--brand-purple);
+  box-shadow: 0 4px 12px rgba(101, 88, 211, 0.2);
   transform: scale(1.05);
 }
 
@@ -228,13 +261,15 @@
 .modal-meta-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
   margin-block-end: 12px;
+  min-width: 0;
 }
 
 .brand-badge {
-  background-color: rgba(15, 118, 110, 0.08);
-  color: var(--primary);
+  background-color: var(--light-purple);
+  color: var(--brand-purple);
   font-size: 0.75rem;
   font-weight: 800;
   padding-block: 4px;
@@ -327,18 +362,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
   padding-block: 16px;
   padding-inline: 24px;
   background-color: var(--background);
   border-radius: var(--radius-lg);
   margin-block-end: 20px;
   border: 1px solid var(--border-light);
+  box-sizing: border-box;
+  min-width: 0;
 }
 
 .modal-pricing-box .prices {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: 12px;
+  min-width: 0;
 }
 
 .current-price {
@@ -384,10 +425,12 @@
 .modal-controls-row {
   display: flex;
   align-items: center;
-  gap: 20px;
+  flex-wrap: wrap;
+  gap: 16px 20px;
   margin-block-end: 24px;
   padding-block-start: 16px;
   border-block-start: 1px solid var(--border-light);
+  min-width: 0;
 }
 
 .qty-label {
@@ -464,7 +507,7 @@
 .share-btn:hover {
   border-color: var(--primary);
   color: var(--primary);
-  background-color: rgba(15, 118, 110, 0.02);
+  background-color: rgba(47, 130, 118, 0.04);
 }
 
 .share-tooltip {
@@ -527,10 +570,10 @@
 }
 
 .size-badge-btn.active {
-  background-color: var(--primary);
-  border-color: var(--primary);
+  background-color: var(--brand-purple);
+  border-color: var(--brand-purple);
   color: var(--text-white);
-  box-shadow: 0 4px 10px rgba(15, 118, 110, 0.2);
+  box-shadow: 0 4px 10px rgba(101, 88, 211, 0.25);
 }
 
 /* Action controls */
@@ -550,20 +593,20 @@
   font-weight: 700;
   border-radius: var(--radius-round);
   border: none;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  background: linear-gradient(135deg, var(--brand-purple) 0%, var(--brand-purple-hover) 100%);
   color: var(--text-white);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
+  box-shadow: 0 4px 14px rgba(101, 88, 211, 0.3);
   transition: all var(--transition);
 }
 
 .modal-add-to-cart-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(15, 118, 110, 0.35);
+  box-shadow: 0 6px 20px rgba(101, 88, 211, 0.4);
   opacity: 0.95;
 }
 
@@ -687,25 +730,91 @@
   transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s ease;
   padding-inline: 24px;
   background-color: var(--surface);
+  box-sizing: border-box;
+  min-width: 0;
 }
 
 .accordion-item.open .accordion-content {
-  max-height: 1000px; /* Safe limit for animations */
+  max-height: 5000px; /* Safe limit for long descriptions & usage instructions */
   padding-block-end: 24px;
 }
 
 /* Accordion Specific Cards */
 .accordion-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 16px;
   background-color: var(--background);
   border-radius: var(--radius-md);
   border: 1px solid var(--border-light);
 }
 
-.accordion-card-text {
+.accordion-card-text,
+.accordion-card-text p,
+.accordion-card-text ul,
+.accordion-card-text ol,
+.accordion-card-text li {
+  width: 100%;
+  box-sizing: border-box;
   font-size: 0.9rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--text-secondary);
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.quickview-modal-overlay[dir="rtl"] .accordion-card,
+.quickview-modal-overlay[dir="rtl"] .accordion-card-text,
+.quickview-modal-overlay[dir="rtl"] .accordion-card-text p,
+.quickview-modal-overlay[dir="rtl"] .accordion-card-text ul,
+.quickview-modal-overlay[dir="rtl"] .accordion-card-text ol,
+.quickview-modal-overlay[dir="rtl"] .accordion-card-text li,
+.accordion-card.is-rtl,
+.accordion-card-text.is-rtl,
+.accordion-card-text.is-rtl p,
+.accordion-card-text.is-rtl ul,
+.accordion-card-text.is-rtl ol,
+.accordion-card-text.is-rtl li {
+  direction: rtl;
+  text-align: right;
+}
+
+.quickview-modal-overlay[dir="ltr"] .accordion-card,
+.quickview-modal-overlay[dir="ltr"] .accordion-card-text,
+.quickview-modal-overlay[dir="ltr"] .accordion-card-text p,
+.quickview-modal-overlay[dir="ltr"] .accordion-card-text ul,
+.quickview-modal-overlay[dir="ltr"] .accordion-card-text ol,
+.quickview-modal-overlay[dir="ltr"] .accordion-card-text li,
+.accordion-card.is-ltr,
+.accordion-card-text.is-ltr,
+.accordion-card-text.is-ltr p,
+.accordion-card-text.is-ltr ul,
+.accordion-card-text.is-ltr ol,
+.accordion-card-text.is-ltr li {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Explicit fallback script direction always wins for description text */
+.quickview-modal-overlay[dir="rtl"] .accordion-card-text.product-description-text.is-ltr,
+.product-description-text.is-ltr {
+  direction: ltr;
+  text-align: left;
+}
+
+.quickview-modal-overlay[dir="ltr"] .accordion-card-text.product-description-text.is-rtl,
+.product-description-text.is-rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+.product-description-text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 /* Benefits Checklist Card */
@@ -867,9 +976,14 @@
 
 /* Tablet & Laptop (1024px and down) */
 @media (max-width: 1024px) {
+  .quickview-modal-overlay {
+    padding: 20px;
+  }
+
   .quickview-modal-card {
-    max-width: 90%;
-    max-height: 85vh;
+    max-width: 100%;
+    max-height: 88vh;
+    max-height: 88dvh;
   }
   
   .modal-grid-container {
@@ -880,13 +994,18 @@
 
 /* Tablet Stacked Layout (768px and down) */
 @media (max-width: 768px) {
+  .quickview-modal-overlay {
+    padding: 16px;
+  }
+
   .quickview-modal-card {
-    max-width: 92%;
-    max-height: 88vh;
+    max-width: 100%;
+    max-height: 90vh;
+    max-height: 90dvh;
   }
 
   .modal-grid-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "gallery"
       "info"
@@ -924,11 +1043,13 @@
   }
 
   .quickview-modal-card {
+    width: 100%;
     max-width: 100%;
     border-radius: var(--radius-xl) var(--radius-xl) 0 0; /* Rounded top corners only */
     height: auto;
-    max-height: 88vh;
-    animation: sheetSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    max-height: 90vh;
+    max-height: 90dvh;
+    animation: sheetSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     scrollbar-width: none;
   }
 
@@ -953,31 +1074,31 @@
 
   .modal-close-btn {
     position: absolute;
-    inset-block-start: 12px;
+    inset-block-start: 10px;
     inset-inline-end: 12px;
-    width: 32px;
-    height: 32px;
-    margin-block-end: -32px;
-    background-color: var(--background);
+    width: 36px;
+    height: 36px;
+    margin-block-end: 0;
+    background-color: var(--surface);
     z-index: 110;
   }
 
   .modal-grid-container {
     display: flex;
     flex-direction: column;
-    padding: 12px 16px 100px 16px; /* Extra bottom space for action row */
-    gap: 0;
+    padding: 12px 16px calc(24px + env(safe-area-inset-bottom, 0px)) 16px;
+    gap: 16px;
   }
 
   /* Gallery stack */
   .modal-gallery-area {
-    margin-block-end: 16px;
+    margin-block-end: 0;
     gap: 10px;
   }
 
   .modal-main-image-box {
-    aspect-ratio: 1.1;
-    border: none;
+    aspect-ratio: 1.2;
+    border: 1px solid var(--border-light);
     border-radius: var(--radius-md);
     padding: 12px;
     background-color: #ffffff;
@@ -1000,39 +1121,35 @@
   }
 
   .modal-product-title {
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     margin-block-end: 8px;
+    overflow-wrap: anywhere;
   }
 
   .modal-rating-row {
-    margin-block-end: 14px;
+    margin-block-end: 12px;
     font-size: 0.8rem;
   }
 
   .modal-pricing-box {
-    padding-inline: 16px;
+    padding-inline: 14px;
     padding-block: 12px;
-    margin-block-end: 16px;
+    margin-block-end: 14px;
   }
 
   .current-price {
-    font-size: 1.6rem;
+    font-size: 1.55rem;
   }
 
   .old-price {
     font-size: 0.95rem;
   }
 
-  .short-description-box {
-    font-size: 0.88rem;
-    margin-block-end: 16px;
-  }
-
   /* Qty Controls row on Mobile */
   .modal-controls-row {
-    margin-block-end: 16px;
+    margin-block-end: 14px;
     padding-block-start: 12px;
-    gap: 12px;
+    gap: 10px;
   }
 
   .qty-label {
@@ -1044,8 +1161,8 @@
   }
 
   .qty-btn {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
   }
 
   .qty-input {
@@ -1054,46 +1171,48 @@
   }
 
   .share-btn {
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
   }
 
-  /* Action Buttons: Sticky Bottom Bar */
+  /* Action Buttons: Normal Flow on Mobile (never overlaps Quantity or breaks under transform) */
   .modal-action-row {
-    position: fixed;
-    inset-block-end: 0;
-    inset-inline: 0;
-    background-color: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(16px);
-    border-block-start: 1px solid var(--border);
-    padding: 12px 16px 24px 16px;
+    position: static;
+    background-color: transparent;
+    border-block-start: 1px solid var(--border-light);
+    padding: 14px 0 0 0;
     margin: 0;
-    z-index: 200;
-    box-shadow: 0 -8px 24px rgba(15, 118, 110, 0.08);
+    box-shadow: none;
     display: flex;
-    gap: 12px;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .modal-add-to-cart-btn {
-    padding-block: 14px;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 48px;
+    padding-block: 12px;
+    padding-inline: 16px;
     font-size: 0.95rem;
-    flex-grow: 4;
   }
 
   .modal-wishlist-btn {
-    width: 50px;
-    height: 50px;
-    flex-grow: 1;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
   }
 
   /* Accordions stack on Mobile */
   .modal-accordions-area {
-    margin-block-start: 12px;
-    padding-block-start: 20px;
+    margin-block-start: 4px;
+    padding-block-start: 16px;
   }
 
   .accordion-header {
-    padding: 14px 18px;
+    padding: 14px 14px;
   }
 
   .accordion-header-title {
@@ -1103,14 +1222,19 @@
 
   .accordion-header-title svg {
     font-size: 1.1rem;
+    flex-shrink: 0;
   }
 
   .accordion-content {
-    padding-inline: 18px;
+    padding-inline: 14px;
   }
 
   .accordion-item.open .accordion-content {
-    padding-block-end: 18px;
+    padding-block-end: 14px;
+  }
+
+  .accordion-card {
+    padding: 12px 14px;
   }
 
   .related-products-grid {
@@ -1128,21 +1252,37 @@
   }
 }
 
-/* Micro-mobiles (320px) */
-@media (max-width: 320px) {
+/* Small mobile tweaks (375px and down) */
+@media (max-width: 375px) {
+  .modal-grid-container {
+    padding-inline: 12px;
+  }
+
   .modal-product-title {
-    font-size: 1.2rem;
+    font-size: 1.18rem;
   }
   
   .current-price {
     font-size: 1.4rem;
   }
 
-  .qty-label {
-    display: none; /* Hide label to save space */
+  .modal-pricing-box {
+    padding: 10px 12px;
   }
 
-  .modal-action-row {
-    padding-inline: 10px;
+  .modal-controls-row {
+    gap: 8px;
+  }
+
+  .modal-add-to-cart-btn {
+    padding-inline: 12px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Micro-mobiles (320px) */
+@media (max-width: 320px) {
+  .qty-label {
+    display: none; /* Hide label to save space */
   }
 }

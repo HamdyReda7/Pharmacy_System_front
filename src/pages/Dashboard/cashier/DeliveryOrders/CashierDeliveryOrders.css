@@ -1,0 +1,142 @@
+@import "../../admin/DeliveryOrders/DeliveryOrders.css";
+@import "../Invoices/CashierInvoices.css";
+
+/* ==========================================================================
+   Cashier Delivery Orders Page Extensions
+   (Reuses Admin DeliveryOrders.css & CashierInvoices.css cleanly)
+   ========================================================================== */
+
+.cashier-delivery-orders-container .delivery-header {
+  justify-content: space-between;
+}
+
+.cashier-delivery-orders-container .delivery-header-title-area {
+  width: auto;
+  flex: 1;
+  min-width: 220px;
+}
+
+.cashier-delivery-orders-container[dir="rtl"] .admin-delivery-orders-table,
+.cashier-delivery-orders-container[dir="rtl"] .admin-delivery-orders-table th,
+.cashier-delivery-orders-container[dir="rtl"] .admin-delivery-orders-table td,
+.cashier-delivery-orders-container[dir="rtl"] .delivery-header-title-area,
+.cashier-delivery-orders-container[dir="rtl"] .dashboard-page-title,
+.cashier-delivery-orders-container[dir="rtl"] .dashboard-page-subtitle {
+  direction: rtl;
+  text-align: right;
+}
+
+.cashier-delivery-orders-container[dir="ltr"] .admin-delivery-orders-table,
+.cashier-delivery-orders-container[dir="ltr"] .admin-delivery-orders-table th,
+.cashier-delivery-orders-container[dir="ltr"] .admin-delivery-orders-table td {
+  direction: ltr;
+  text-align: left;
+}
+
+.cashier-delivery-orders-container .delivery-address-cell {
+  max-width: 220px;
+  white-space: normal;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.cashier-delivery-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.cashier-delivery-header-actions .cashier-header-nav-btn {
+  text-decoration: none;
+}
+
+.cashier-issue-invoice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1rem;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--brand-purple, #6558d3);
+  background-color: var(--brand-purple, #6558d3);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.cashier-issue-invoice-btn:hover:not(:disabled) {
+  background-color: var(--brand-purple-hover, #5244c5);
+  border-color: var(--brand-purple-hover, #5244c5);
+}
+
+.cashier-issue-invoice-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.cashier-view-invoice-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1rem;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid rgba(101, 88, 211, 0.35);
+  background-color: rgba(101, 88, 211, 0.08);
+  color: var(--brand-purple, #6558d3);
+  font-size: 0.86rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.cashier-view-invoice-btn:hover:not(:disabled) {
+  background-color: var(--brand-purple, #6558d3);
+  border-color: var(--brand-purple, #6558d3);
+  color: #ffffff;
+}
+
+.cashier-delivery-invoice-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid rgba(101, 88, 211, 0.3);
+  background-color: rgba(101, 88, 211, 0.08);
+  color: var(--brand-purple, #6558d3);
+  font-family: monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.cashier-delivery-invoice-chip-btn:hover {
+  background-color: var(--brand-purple, #6558d3);
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .cashier-delivery-orders-container .delivery-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cashier-delivery-header-actions {
+    width: 100%;
+  }
+
+  .cashier-delivery-header-actions > * {
+    flex: 1;
+    justify-content: center;
+  }
+}

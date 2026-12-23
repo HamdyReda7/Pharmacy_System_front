@@ -1,63 +1,38 @@
-import React, { useMemo, useState, useCallback } from "react";
+import { useMemo, useState, useCallback, useRef, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import useTranslation from "../../hooks/useTranslation";
+import { useAuth } from "../../context/AuthContext";
 import { useWishlist } from "../../context/WishlistContext";
-import { useCart } from "react-use-cart";
+import { useCart } from "../../context/CartContext";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import QuickViewModal from "../../components/QuickViewModal/QuickViewModal";
-import { Link } from "react-router-dom";
 import {
   FiHeart,
-  FiTrash2,
   FiCheckCircle,
-  FiTrendingUp,
-  FiArrowLeft
+  FiAlertCircle,
+  FiLogIn,
 } from "react-icons/fi";
 
-// Import Shop styles to guarantee absolute styling alignment
+// Reuse exact Shop styling for cards, skeletons, empty/error states, and toasts
 import "../Shop/Shop.css";
 import "./Wishlist.css";
 
-const localTranslations = {
-  en: {
-    heroTitle: "My Wishlist",
-    heroSubtitle: "Your personal selection of favorite medicines, health products and wellness essentials.",
-    emptyTitle: "Your wishlist is empty",
-    emptySubtitle: "Explore our pharmacy shop and save items to purchase them later.",
-    continueShopping: "Continue Shopping",
-    clearAll: "Clear Wishlist",
-    showingResults: "Showing {count} favorites",
-    showingResultsSingular: "Showing {count} favorite",
-    addedToCart: "Added to cart successfully!",
-    addedToWishlist: "Added to wishlist!",
-    removedFromWishlist: "Removed from wishlist!",
-    clearedWishlist: "Cleared all items from your wishlist!",
-    home: "Home",
-    wishlist: "Wishlist"
-  },
-  ar: {
-    heroTitle: "قائمة المفضلة",
-    heroSubtitle: "مجموعتك الشخصية من الأدوية المفضلة والمنتجات الصحية ومستلزمات العناية.",
-    emptyTitle: "قائمة المفضلة فارغة",
-    emptySubtitle: "تصفح متجر الصيدلية الخاص بنا واحفظ المنتجات لشرائها لاحقاً.",
-    continueShopping: "الاستمرار في التسوق",
-    clearAll: "مسح قائمة المفضلة",
-    showingResults: "عرض {count} منتج",
-    showingResultsSingular: "عرض {count} منتج",
-    addedToCart: "تمت إضافة المنتج إلى السلة!",
-    addedToWishlist: "تمت الإضافة للمفضلة!",
-    removedFromWishlist: "تمت الإزالة من المفضلة!",
-    clearedWishlist: "تم مسح جميع المنتجات من المفضلة!",
-    home: "الرئيسية",
-    wishlist: "المفضلة"
-  }
-};
-
 export default function Wishlist() {
-  const { language } = useTranslation();
+  const { t, language } = useTranslation();
+  const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
   const { addItem } = useCart();
-  const { wishlistItems, isFavorite, toggleWishlist, clearWishlist } = useWishlist();
+  const {
+    wishlistItems,
+    isLoading,
+    error,
+    isFavorite,
+    isPending,
+    toggleWishlist,
+    refreshFavorites,
+  } = useWishlist();
 
   const isRTL = useMemo(() => {
     return language === "ar" || document.documentElement.dir === "rtl";
@@ -66,52 +41,95 @@ export default function Wishlist() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [cartToast, setCartToast] = useState(null);
   const [toastType, setToastType] = useState("success");
+  const toastTimerRef = useRef(null);
 
-  const t = useCallback((key, params = {}) => {
-    let text = localTranslations[language]?.[key] || localTranslations["en"][key] || key;
-    Object.keys(params).forEach(pKey => {
-      text = text.replace(`{${pKey}}`, params[pKey]);
-    });
-    return text;
-  }, [language]);
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
-  const showToast = (message, type = "success") => {
+  const showToast = useCallback((message, type = "success") => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     setCartToast(message);
     setToastType(type);
-    setTimeout(() => {
+    toastTimerRef.current = setTimeout(() => {
       setCartToast(null);
     }, 3000);
-  };
+  }, []);
 
-  const handleToggleWishlist = useCallback((productId, e) => {
-    e.stopPropagation();
-    const product = wishlistItems.find(p => p.id === productId);
-    if (!product) return;
-    const isFav = isFavorite(productId);
-    toggleWishlist(product);
-    showToast(t(isFav ? "removedFromWishlist" : "addedToWishlist"), isFav ? "info" : "success");
-  }, [wishlistItems, isFavorite, toggleWishlist, t]);
+  const handleToggleWishlist = useCallback(
+    async (productId, e) => {
+      e.stopPropagation();
+      const product =
+        wishlistItems.find((p) => String(p.id) === String(productId)) ||
+        selectedProduct;
+      if (!product) return;
 
-  const handleAddToCart = useCallback((product, e) => {
-    e.stopPropagation();
-    if (product.stock === 0) return;
-    addItem(product);
-    showToast(`${t("addedToCart")} - ${product.name[language] || product.name.en}`, "success");
-  }, [addItem, t, language]);
+      const result = await toggleWishlist(product);
+      if (result?.reason === "unauthenticated") {
+        navigate("/login", {
+          state: { toastError: t("favorites.loginRequired") },
+        });
+        return;
+      }
+      if (result?.ok) {
+        showToast(
+          result.message,
+          result.action === "removed" ? "info" : "success"
+        );
+        if (
+          result.action === "removed" &&
+          selectedProduct &&
+          String(selectedProduct.id) === String(productId)
+        ) {
+          setSelectedProduct(null);
+        }
+      } else if (result?.reason === "error") {
+        showToast(result.message || t("favorites.actionError"), "error");
+      }
+    },
+    [wishlistItems, selectedProduct, toggleWishlist, navigate, t, showToast]
+  );
 
-  const handleClearWishlist = () => {
-    clearWishlist();
-    showToast(t("clearedWishlist"), "info");
-  };
+  const handleAddToCart = useCallback(
+    (product, e) => {
+      e.stopPropagation();
+      if (product.in_stock === false || product.stock === 0) return;
+      addItem(product);
+      const productName =
+        product.name?.[language] || product.name?.en || product.name?.ar || "";
+      showToast(`${t("favorites.addedToCart")} - ${productName}`, "success");
+    },
+    [addItem, t, language, showToast]
+  );
 
   const openQuickView = (product, e) => {
     e.stopPropagation();
-    setSelectedProduct(product);
+    const isViewDetailsClick =
+      e.target.closest(".btn-view-details") ||
+      e.target.closest(".card-title") ||
+      (e.target.closest(".card-image-wrapper") &&
+        !e.target.closest(".quick-view-hover-btn"));
+
+    if (isViewDetailsClick) {
+      navigate(`/product/${product.id}`);
+    } else {
+      setSelectedProduct(product);
+    }
   };
 
   const closeQuickView = () => {
     setSelectedProduct(null);
   };
+
+  const resultsLabel =
+    wishlistItems.length === 1
+      ? t("favorites.showingResultsSingular")
+      : t("favorites.showingResults").replace(
+          "{count}",
+          String(wishlistItems.length)
+        );
 
   return (
     <div className="shop-page-wrapper" dir={isRTL ? "rtl" : "ltr"}>
@@ -123,52 +141,128 @@ export default function Wishlist() {
           <div className="shop-hero-content">
             <span className="shop-hero-badge">
               <FiHeart className="badge-icon" />
-              {t("wishlist")}
+              {t("favorites.badge")}
             </span>
-            <h1 className="shop-hero-title">{t("heroTitle")}</h1>
-            <p className="shop-hero-description">{t("heroSubtitle")}</p>
+            <h1 className="shop-hero-title">{t("favorites.heroTitle")}</h1>
+            <p className="shop-hero-description">
+              {t("favorites.heroSubtitle")}
+            </p>
 
             {/* Breadcrumb */}
             <div className="shop-hero-breadcrumb">
-              <Link to="/shop" className="breadcrumb-link">{t("home")}</Link>
+              <Link to="/" className="breadcrumb-link">
+                {t("favorites.home")}
+              </Link>
               <span className="breadcrumb-separator">/</span>
-              <span className="breadcrumb-active">{t("wishlist")}</span>
+              <span className="breadcrumb-active">{t("favorites.badge")}</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. WISHLIST CONTENT */}
+      {/* 2. FAVORITES CONTENT */}
       <div className="shop-main-content">
         <div className="shop-container">
-          {wishlistItems.length === 0 ? (
-            /* Premium Empty State */
-            <div className="shop-empty-state-card" style={{ paddingBlock: "80px" }}>
-              <div className="empty-icon-wrapper" style={{ background: "rgba(239, 68, 68, 0.06)", color: "var(--danger)" }}>
+          {!isAuthenticated ? (
+            <div
+              className="shop-empty-state-card"
+              style={{ paddingBlock: "80px" }}
+            >
+              <div
+                className="empty-icon-wrapper"
+                style={{
+                  background: "var(--light-purple)",
+                  color: "var(--brand-purple)",
+                }}
+              >
+                <FiLogIn size={44} />
+              </div>
+              <h3 className="empty-title">{t("favorites.guestTitle")}</h3>
+              <p className="empty-description">
+                {t("favorites.guestSubtitle")}
+              </p>
+              <Link
+                to="/login"
+                state={{ toastError: t("favorites.loginRequired") }}
+                className="empty-clear-btn"
+              >
+                {t("favorites.goToLogin")}
+              </Link>
+            </div>
+          ) : isLoading ? (
+            <div className="products-grid" aria-busy="true" aria-live="polite">
+              {[1, 2, 3, 4].map((n) => (
+                <div key={n} className="product-card skeleton">
+                  <div
+                    className="card-image-wrapper skeleton-pulse"
+                    style={{ height: "220px" }}
+                  />
+                  <div className="card-body">
+                    <div
+                      className="skeleton-line skeleton-pulse"
+                      style={{ width: "35%", height: "14px" }}
+                    />
+                    <div
+                      className="skeleton-line skeleton-pulse"
+                      style={{ width: "80%", height: "20px", marginTop: "10px" }}
+                    />
+                    <div
+                      className="skeleton-line skeleton-pulse"
+                      style={{ width: "95%", height: "12px", marginTop: "8px" }}
+                    />
+                    <div
+                      className="skeleton-line skeleton-pulse"
+                      style={{ width: "40%", height: "22px", marginTop: "15px" }}
+                    />
+                    <div
+                      className="skeleton-buttons"
+                      style={{ marginTop: "20px", height: "40px" }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : error ? (
+            <div className="shop-error-state-card">
+              <FiAlertCircle className="error-icon" />
+              <h3 className="error-title">{t("favorites.errorTitle")}</h3>
+              <p className="error-description">{error}</p>
+              <button
+                type="button"
+                className="error-retry-btn"
+                onClick={refreshFavorites}
+              >
+                {t("favorites.retry")}
+              </button>
+            </div>
+          ) : wishlistItems.length === 0 ? (
+            <div
+              className="shop-empty-state-card"
+              style={{ paddingBlock: "80px" }}
+            >
+              <div
+                className="empty-icon-wrapper"
+                style={{
+                  background: "rgba(239, 68, 68, 0.06)",
+                  color: "var(--danger)",
+                }}
+              >
                 <FiHeart size={48} />
               </div>
-              <h3 className="empty-title">{t("emptyTitle")}</h3>
-              <p className="empty-description">{t("emptySubtitle")}</p>
+              <h3 className="empty-title">{t("favorites.emptyTitle")}</h3>
+              <p className="empty-description">
+                {t("favorites.emptySubtitle")}
+              </p>
               <Link to="/shop" className="empty-clear-btn">
-                {t("continueShopping")}
+                {t("favorites.continueShopping")}
               </Link>
             </div>
           ) : (
-            /* Active Wishlist items */
             <>
-              {/* Header Action toolbar */}
               <div className="wishlist-toolbar-row">
-                <span className="wishlist-results-counter">
-                  {t(wishlistItems.length === 1 ? "showingResultsSingular" : "showingResults", { count: wishlistItems.length })}
-                </span>
-                
-                <button className="wishlist-clear-all-btn" onClick={handleClearWishlist}>
-                  <FiTrash2 />
-                  <span>{t("clearAll")}</span>
-                </button>
+                <span className="wishlist-results-counter">{resultsLabel}</span>
               </div>
 
-              {/* Product Grid */}
               <div className="products-grid" style={{ marginTop: "24px" }}>
                 {wishlistItems.map((product) => (
                   <ProductCard
@@ -176,6 +270,7 @@ export default function Wishlist() {
                     product={product}
                     language={language}
                     isWishlisted={isFavorite(product.id)}
+                    isWishlistPending={isPending(product.id)}
                     onToggleWishlist={handleToggleWishlist}
                     onQuickView={openQuickView}
                     onAddToCart={handleAddToCart}
@@ -191,7 +286,11 @@ export default function Wishlist() {
       {cartToast && (
         <div className={`toast-notification ${toastType} animate-toast-slide`}>
           <div className="toast-content">
-            <FiCheckCircle className="toast-icon" />
+            {toastType === "error" ? (
+              <FiAlertCircle className="toast-icon" />
+            ) : (
+              <FiCheckCircle className="toast-icon" />
+            )}
             <span>{cartToast}</span>
           </div>
         </div>
@@ -202,7 +301,8 @@ export default function Wishlist() {
         <QuickViewModal
           product={selectedProduct}
           language={language}
-          wishlist={wishlistItems.map(item => item.id)}
+          wishlist={wishlistItems.map((item) => item.id)}
+          isWishlistPending={isPending(selectedProduct.id)}
           onToggleWishlist={handleToggleWishlist}
           onAddToCart={handleAddToCart}
           onClose={closeQuickView}

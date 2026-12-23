@@ -38,8 +38,8 @@
 .premium-spinner-ring {
   width: 28px;
   height: 28px;
-  border: 2.5px solid rgba(15, 118, 110, 0.15); /* Light primary theme track tint */
-  border-top-color: var(--primary, #0f766e); /* Brand accent color */
+  border: 2.5px solid var(--light-purple); /* Light SaaS theme track tint */
+  border-top-color: var(--brand-purple); /* Brand accent color */
   border-radius: 50%;
   animation: global-spinner-spin 700ms linear infinite;
 }

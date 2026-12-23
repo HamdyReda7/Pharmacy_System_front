@@ -1,15 +1,26 @@
 import { NavLink, Link } from "react-router-dom";
 import useTranslation from "../../../../hooks/useTranslation";
 import { useAuth } from "../../../../context/AuthContext";
+import { useSettings } from "../../../../context/SettingsContext";
+import { getLocalizedPharmacyName } from "../../../../utils/pharmacyName";
 import { 
   FiGrid, 
-  FiShoppingBag, 
+  FiSend,
+  FiClipboard,
+  FiRotateCcw,
+  FiCreditCard,
   FiUsers, 
-  FiShield,
+  FiTruck,
+  FiUserCheck,
+  FiDollarSign,
   FiPackage, 
+  FiLayers,
   FiFolder, 
-  FiRss, 
   FiUser,
+  FiSettings,
+  FiShoppingBag,
+  FiFileText,
+  FiBell,
   FiChevronLeft,
   FiChevronRight,
   FiLogOut
@@ -18,13 +29,21 @@ import "./Sidebar.css";
 
 const MENU_ITEMS = [
   { path: "/dashboard", labelKey: "dashboard.dashboard", icon: FiGrid, end: true },
-  { path: "/dashboard/orders", labelKey: "dashboard.orders", icon: FiShoppingBag },
+  { path: "/dashboard/delivery-orders", labelKey: "dashboard.deliveryOrders", icon: FiSend },
+  { path: "/dashboard/prescriptions", labelKey: "dashboard.prescriptions", icon: FiClipboard },
+  { path: "/dashboard/sales-returns", labelKey: "dashboard.salesReturns", icon: FiRotateCcw },
+  { path: "/dashboard/offline-invoices", labelKey: "dashboard.offlineInvoices", icon: FiCreditCard },
   { path: "/dashboard/customers", labelKey: "dashboard.customers", icon: FiUsers },
-  { path: "/dashboard/admins", labelKey: "dashboard.admins", icon: FiShield },
+  { path: "/dashboard/suppliers", labelKey: "dashboard.suppliers", icon: FiTruck },
+  { path: "/dashboard/purchases", labelKey: "dashboard.purchases", icon: FiFileText },
+  { path: "/dashboard/employees", labelKey: "dashboard.employees", icon: FiUserCheck },
+  { path: "/dashboard/salaries", labelKey: "dashboard.salaries", icon: FiDollarSign },
   { path: "/dashboard/products", labelKey: "dashboard.products", icon: FiPackage },
+  { path: "/dashboard/batches", labelKey: "dashboard.batches", icon: FiLayers },
   { path: "/dashboard/categories", labelKey: "dashboard.categories", icon: FiFolder },
-  { path: "/dashboard/subscriptions", labelKey: "dashboard.subscriptions", icon: FiRss },
-  { path: "/dashboard/profile", labelKey: "dashboard.profile", icon: FiUser }
+  { path: "/dashboard/notifications", labelKey: "dashboard.notificationsMenu", icon: FiBell },
+  { path: "/dashboard/profile", labelKey: "dashboard.profile", icon: FiUser },
+  { path: "/dashboard/settings", labelKey: "dashboard.settings", icon: FiSettings },
 ];
 
 export default function Sidebar({ 
@@ -34,8 +53,12 @@ export default function Sidebar({
   closeMobileSidebar 
 }) {
   const { t, language } = useTranslation();
-  const { user, logout } = useAuth();
+  const { logout } = useAuth();
+  const { settings } = useSettings();
   const isRTL = language === "ar";
+
+  const pharmacyName = getLocalizedPharmacyName(settings, language);
+  const logoUrl = settings?.logo_url;
 
   return (
     <>
@@ -52,9 +75,17 @@ export default function Sidebar({
       >
         {/* Sidebar Header (Brand Logo & Collapse Trigger) */}
         <div className="sidebar-header">
-          <Link to="/" className="sidebar-brand-logo">
-            <span className="logo-brand">Snaabble</span>
-            <span className="logo-dot">.</span>
+          <Link to="/" className="sidebar-brand-logo" title={pharmacyName}>
+            {logoUrl && (
+              <img
+                src={logoUrl}
+                className="sidebar-brand-img"
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+              />
+            )}
+            {pharmacyName}
           </Link>
           
           <button 
@@ -73,7 +104,7 @@ export default function Sidebar({
 
         {/* Navigation Menu Links */}
         <nav className="sidebar-nav-menu">
-          {MENU_ITEMS.filter(item => item.path !== "/dashboard/admins" || user?.role === "manager").map((item) => {
+          {MENU_ITEMS.map((item) => {
             const Icon = item.icon;
             return (
               <NavLink 
@@ -99,8 +130,25 @@ export default function Sidebar({
           })}
         </nav>
 
-        {/* Sidebar Footer Block (Logout option) */}
+        {/* Sidebar Footer Block (Go to Store & Logout) */}
         <div className="sidebar-footer">
+          <Link
+            to="/"
+            className="sidebar-nav-link"
+            onClick={closeMobileSidebar}
+          >
+            <div className="link-icon-wrapper">
+              <FiShoppingBag size={20} />
+            </div>
+            <span className="link-label">{t("dashboard.goToStore")}</span>
+
+            {isCollapsed && (
+              <div className="sidebar-tooltip">
+                {t("dashboard.goToStore")}
+              </div>
+            )}
+          </Link>
+
           <button 
             type="button"
             onClick={logout} 

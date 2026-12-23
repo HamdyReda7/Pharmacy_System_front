@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { useCart } from "react-use-cart";
+import { useCart } from "../../context/CartContext";
 import { useWishlist } from "../../context/WishlistContext";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import useTranslation from "../../hooks/useTranslation";
-import { productService } from "../../services/productService";
+import { productService, PRODUCT_FALLBACK_IMAGE } from "../../services/productService";
+import { resolveProductDescription } from "../../utils/productDescription";
 import {
   FiArrowLeft,
   FiArrowRight,
@@ -16,20 +17,23 @@ import {
   FiMinus,
   FiActivity,
   FiAlertCircle,
+  FiCheckCircle,
   FiShare2
 } from "react-icons/fi";
+import "../Shop/Shop.css";
 import "./ProductDetails.css";
 
 export default function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { language } = useTranslation();
+  const { language, t: globalT } = useTranslation();
   const { addItem } = useCart();
-  const { isFavorite, toggleWishlist } = useWishlist();
+  const { isFavorite, isPending, toggleWishlist } = useWishlist();
 
   const [activeProduct, setActiveProduct] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [retryToken, setRetryToken] = useState(0);
 
   const [modalActiveImageIdx, setModalActiveImageIdx] = useState(0);
   const [quantity, setQuantity] = useState(1);
@@ -38,9 +42,30 @@ export default function ProductDetails() {
   const [zoomOrigin, setZoomOrigin] = useState("center");
   const [isZoomed, setIsZoomed] = useState(false);
   const [galleryTouchStartX, setGalleryTouchStartX] = useState(null);
+  const [toast, setToast] = useState(null);
 
   const isRtl = language === "ar";
   const isWishlisted = activeProduct ? isFavorite(activeProduct.id) : false;
+  const isWishPending = activeProduct ? isPending(activeProduct.id) : false;
+
+  const showToast = (message, type = "success") => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 3000);
+  };
+
+  const handleToggleWishlist = async () => {
+    if (!activeProduct) return;
+    const result = await toggleWishlist(activeProduct);
+    if (result?.reason === "unauthenticated") {
+      navigate("/login", { state: { toastError: globalT("favorites.loginRequired") } });
+      return;
+    }
+    if (result?.ok) {
+      showToast(result.message, result.action === "removed" ? "info" : "success");
+    } else if (result?.reason === "error") {
+      showToast(result.message || globalT("favorites.actionError"), "error");
+    }
+  };
 
   useEffect(() => {
     let ignore = false;
@@ -48,7 +73,7 @@ export default function ProductDetails() {
       setIsLoading(true);
       setError(null);
       try {
-        const productData = await productService.getProductById(id);
+        const productData = await productService.getProductById(id, { force: retryToken > 0 });
         if (!ignore) {
           setActiveProduct(productData);
           setModalActiveImageIdx(0);
@@ -70,7 +95,7 @@ export default function ProductDetails() {
     return () => {
       ignore = true;
     };
-  }, [id]);
+  }, [id, retryToken]);
 
   const handleMouseMove = (e) => {
     const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
@@ -124,7 +149,7 @@ export default function ProductDetails() {
   };
 
   const handleAddToCartClick = () => {
-    if (!activeProduct || activeProduct.stock === 0) return;
+    if (!activeProduct || activeProduct.in_stock === false || activeProduct.stock === 0) return;
     if (quantity > 1) {
       addItem(activeProduct, quantity - 1);
     }
@@ -150,7 +175,12 @@ export default function ProductDetails() {
         productInfo: "Product Information",
         loading: "Loading product details...",
         errorTitle: "Product Not Found",
+        retryBtn: "Retry",
         backToShop: "Back to Shop",
+        manufacturer: "Manufacturer",
+        dosageForm: "Dosage Form",
+        strength: "Strength",
+        barcode: "Barcode",
         reviews: "reviews",
         wishlist: "Wishlist",
         share: "Share",
@@ -173,7 +203,12 @@ export default function ProductDetails() {
         productInfo: "معلومات المنتج",
         loading: "جاري تحميل تفاصيل المنتج...",
         errorTitle: "لم يتم العثور على المنتج",
+        retryBtn: "إعادة المحاولة",
         backToShop: "العودة للمتجر",
+        manufacturer: "الشركة المصنعة",
+        dosageForm: "الشكل الدوائي",
+        strength: "التركيز",
+        barcode: "الباركود",
         reviews: "تقييمات",
         wishlist: "المفضلة",
         share: "مشاركة",
@@ -185,12 +220,17 @@ export default function ProductDetails() {
 
   const getCategory = (prod, lang) => {
     if (prod?.category?.name) {
-      return prod.category.name[lang] ?? prod.category.name.en ?? "";
+      return prod.category.name[lang] || prod.category.name.en || prod.category.name.ar || "";
     }
     if (typeof prod?.category === "object") {
-      return prod.category[lang] ?? prod.category.en ?? "";
+      return prod.category[lang] || prod.category.en || prod.category.ar || "";
     }
     return prod?.category ?? "";
+  };
+
+  const handleImageError = (e) => {
+    e.currentTarget.onerror = null;
+    e.currentTarget.src = PRODUCT_FALLBACK_IMAGE;
   };
 
   const renderStars = (rating) => {
@@ -216,8 +256,13 @@ export default function ProductDetails() {
     return stars;
   };
 
-  const displayImages = activeProduct?.images || (activeProduct ? [activeProduct.thumbnail] : []);
-  const activeImage = activeProduct ? (displayImages[modalActiveImageIdx] || activeProduct.thumbnail) : "";
+  const displayImages = activeProduct?.images?.length ? activeProduct.images : activeProduct ? [activeProduct.thumbnail || PRODUCT_FALLBACK_IMAGE] : [];
+  const activeImage = activeProduct ? (displayImages[modalActiveImageIdx] || activeProduct.thumbnail || PRODUCT_FALLBACK_IMAGE) : "";
+  const hasDiscount = Boolean(activeProduct?.has_discount);
+  const hasStockCount = activeProduct?.stock !== null && activeProduct?.stock !== undefined;
+  const inStock = activeProduct ? (activeProduct.in_stock ?? (hasStockCount ? activeProduct.stock > 0 : true)) : false;
+  const productName = activeProduct?.name?.[language] || activeProduct?.name?.en || activeProduct?.name?.ar || "";
+  const { text: productDescription, dir: descriptionDir } = resolveProductDescription(activeProduct, language);
 
   return (
     <div className="product-details-page" dir={isRtl ? "rtl" : "ltr"}>
@@ -236,9 +281,14 @@ export default function ProductDetails() {
             <FiAlertCircle size={48} className="error-icon" />
             <h2>{t("errorTitle")}</h2>
             <p>{error}</p>
-            <button className="back-btn" onClick={() => navigate("/shop")}>
-              {t("backToShop")}
-            </button>
+            <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
+              <button className="back-btn" onClick={() => setRetryToken((prev) => prev + 1)}>
+                {t("retryBtn")}
+              </button>
+              <button className="back-btn" onClick={() => navigate("/shop")}>
+                {t("backToShop")}
+              </button>
+            </div>
           </div>
         )}
 
@@ -266,15 +316,16 @@ export default function ProductDetails() {
                   <img
                     key={modalActiveImageIdx}
                     src={activeImage}
-                    alt={activeProduct.name[language] || activeProduct.name.en}
+                    alt={productName}
                     className="product-main-image"
                     style={{
                       transformOrigin: zoomOrigin,
                       transform: isZoomed ? "scale(1.8)" : "scale(1)",
                     }}
                     loading="lazy"
+                    onError={handleImageError}
                   />
-                  {activeProduct.discount_percentage > 0 && (
+                  {hasDiscount && activeProduct.discount_percentage > 0 && (
                     <span className="product-discount-badge">
                       {activeProduct.discount_percentage}% {t("off")}
                     </span>
@@ -291,7 +342,7 @@ export default function ProductDetails() {
                         onClick={() => setModalActiveImageIdx(idx)}
                         aria-label={`View image ${idx + 1}`}
                       >
-                        <img src={imgUrl} alt={`Thumbnail view ${idx + 1}`} loading="lazy" />
+                        <img src={imgUrl} alt={`Thumbnail view ${idx + 1}`} loading="lazy" onError={handleImageError} />
                       </button>
                     ))}
                   </div>
@@ -307,28 +358,32 @@ export default function ProductDetails() {
                 </div>
 
                 <h1 className="product-title-text">
-                  {activeProduct.name[language] || activeProduct.name.en}
+                  {productName}
                 </h1>
 
-                {/* Star Rating (UI decoration only) */}
-                <div className="product-rating-row">
-                  <div className="stars-wrapper">
-                    {renderStars(5)}
+                {/* Star Rating (only when API provides rating) */}
+                {activeProduct.rating !== null && activeProduct.rating !== undefined && activeProduct.rating > 0 && (
+                  <div className="product-rating-row">
+                    <div className="stars-wrapper">
+                      {renderStars(activeProduct.rating)}
+                    </div>
+                    {activeProduct.reviews_count !== null && activeProduct.reviews_count !== undefined && (
+                      <span className="reviews-text">
+                        {activeProduct.rating} ({activeProduct.reviews_count} {t("reviews")})
+                      </span>
+                    )}
                   </div>
-                  <span className="reviews-text">
-                    5.0 (10 {t("reviews")})
-                  </span>
-                </div>
+                )}
 
                 {/* Price Display */}
                 <div className="product-pricing-box">
                   <div className="prices">
                     <span className="current-price">
-                      {activeProduct.price} {t("currency")}
+                      {activeProduct.final_price ?? activeProduct.price} {t("currency")}
                     </span>
-                    {activeProduct.old_price && (
+                    {hasDiscount && (activeProduct.selling_price ?? activeProduct.old_price) !== null && (
                       <span className="old-price">
-                        {activeProduct.old_price} {t("currency")}
+                        {activeProduct.selling_price ?? activeProduct.old_price} {t("currency")}
                       </span>
                     )}
                   </div>
@@ -336,8 +391,8 @@ export default function ProductDetails() {
 
                 {/* Badges Box: Availability & Status */}
                 <div className="product-badges-row">
-                  <span className={`badge-pill ${activeProduct.stock > 0 ? "in-stock" : "out-of-stock"}`}>
-                    {activeProduct.stock > 0 ? t("inStock") : t("outOfStock")}
+                  <span className={`badge-pill ${inStock ? "in-stock" : "out-of-stock"}`}>
+                    {inStock ? t("inStock") : t("outOfStock")}
                   </span>
                   
                   <span className={`badge-pill ${activeProduct.status ? "status-active" : "status-inactive"}`}>
@@ -351,7 +406,7 @@ export default function ProductDetails() {
                     <button
                       className="qty-btn"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      disabled={quantity <= 1 || activeProduct.stock === 0}
+                      disabled={quantity <= 1 || !inStock}
                       aria-label="Decrease quantity"
                     >
                       <FiMinus />
@@ -360,7 +415,7 @@ export default function ProductDetails() {
                     <button
                       className="qty-btn"
                       onClick={() => setQuantity((q) => q + 1)}
-                      disabled={quantity >= activeProduct.stock || activeProduct.stock === 0}
+                      disabled={!inStock || (hasStockCount && quantity >= activeProduct.stock)}
                       aria-label="Increase quantity"
                     >
                       <FiPlus />
@@ -370,16 +425,28 @@ export default function ProductDetails() {
                   <button
                     className="product-add-to-cart-btn"
                     onClick={handleAddToCartClick}
-                    disabled={activeProduct.stock === 0}
+                    disabled={!inStock}
                   >
                     <FiShoppingBag size={20} />
                     <span>{t("addToCart")}</span>
                   </button>
 
                   <button
+                    type="button"
                     className={`product-wishlist-btn ${isWishlisted ? "active" : ""}`}
-                    onClick={() => toggleWishlist(activeProduct)}
-                    aria-label={t("wishlist")}
+                    onClick={handleToggleWishlist}
+                    disabled={isWishPending}
+                    aria-busy={isWishPending}
+                    aria-label={
+                      isWishlisted
+                        ? globalT("favorites.removeFromFavorites")
+                        : globalT("favorites.addToFavorites")
+                    }
+                    title={
+                      isWishlisted
+                        ? globalT("favorites.removeFromFavorites")
+                        : globalT("favorites.addToFavorites")
+                    }
                   >
                     <FiHeartOutline
                       className="heart-icon"
@@ -401,36 +468,73 @@ export default function ProductDetails() {
                 </div>
 
                 {/* Description Card */}
-                <div className="details-card-block">
-                  <h3 className="details-card-title">{t("description")}</h3>
-                  <div className="details-card-content">
-                    <p>{activeProduct.description?.[language] || activeProduct.description?.en || ""}</p>
+                {productDescription && (
+                  <div className="details-card-block">
+                    <h3 className="details-card-title">{t("description")}</h3>
+                    <div className="details-card-content">
+                      <p
+                        className={`product-description-text ${
+                          descriptionDir === "rtl" ? "is-rtl" : "is-ltr"
+                        }`}
+                        dir={descriptionDir}
+                      >
+                        {productDescription}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* Product Information Card */}
                 <div className="details-card-block info-card">
                   <h3 className="details-card-title">{t("productInfo")}</h3>
                   <div className="details-card-content">
                     <div className="info-grid">
-                      <div className="info-grid-row">
-                        <span className="info-label">{t("category")}</span>
-                        <span className="info-value">{getCategory(activeProduct, language)}</span>
-                      </div>
+                      {getCategory(activeProduct, language) && (
+                        <div className="info-grid-row">
+                          <span className="info-label">{t("category")}</span>
+                          <span className="info-value">{getCategory(activeProduct, language)}</span>
+                        </div>
+                      )}
+                      {activeProduct.manufacturer && (
+                        <div className="info-grid-row">
+                          <span className="info-label">{t("manufacturer")}</span>
+                          <span className="info-value">{activeProduct.manufacturer}</span>
+                        </div>
+                      )}
+                      {activeProduct.dosage_form && (
+                        <div className="info-grid-row">
+                          <span className="info-label">{t("dosageForm")}</span>
+                          <span className="info-value">{activeProduct.dosage_form}</span>
+                        </div>
+                      )}
+                      {activeProduct.strength && (
+                        <div className="info-grid-row">
+                          <span className="info-label">{t("strength")}</span>
+                          <span className="info-value">{activeProduct.strength}</span>
+                        </div>
+                      )}
+                      {activeProduct.barcode && (
+                        <div className="info-grid-row">
+                          <span className="info-label">{t("barcode")}</span>
+                          <span className="info-value" dir="ltr">{activeProduct.barcode}</span>
+                        </div>
+                      )}
                       <div className="info-grid-row">
                         <span className="info-label">{t("status")}</span>
                         <span className={`info-value status ${activeProduct.status ? "active" : "inactive"}`}>
                           {activeProduct.status ? t("available") : t("unavailable")}
                         </span>
                       </div>
-                      <div className="info-grid-row">
-                        <span className="info-label">{t("quantity")}</span>
-                        <span className="info-value">{activeProduct.stock}</span>
-                      </div>
+                      {hasStockCount && (
+                        <div className="info-grid-row">
+                          <span className="info-label">{t("quantity")}</span>
+                          <span className="info-value">{activeProduct.stock}</span>
+                        </div>
+                      )}
                       {activeProduct.created_at && (
                         <div className="info-grid-row">
-                          <span className="info-label">{t("createdDate")}</span>
-                          <span className="info-value">{activeProduct.created_at}</span>
+                          {/* <span className="info-label">{t("createdDate")}</span> */}
+                          {/* <span className="info-value">{activeProduct.created_at}</span> */}
                         </div>
                       )}
                     </div>
@@ -442,6 +546,19 @@ export default function ProductDetails() {
           </div>
         )}
       </main>
+
+      {toast && (
+        <div className={`toast-notification ${toast.type} animate-toast-slide`}>
+          <div className="toast-content">
+            {toast.type === "error" ? (
+              <FiAlertCircle className="toast-icon" />
+            ) : (
+              <FiCheckCircle className="toast-icon" />
+            )}
+            <span>{toast.message}</span>
+          </div>
+        </div>
+      )}
 
       <Footer />
     </div>

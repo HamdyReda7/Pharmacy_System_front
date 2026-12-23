@@ -1,0 +1,238 @@
+/* ==========================================================================
+   ServicesAtHand - Visually distinct action-cards showcase on Home page
+   ========================================================================== */
+
+.sah-section {
+  background-color: var(--background, #f5f6f8);
+  padding: 4.5rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.sah-container {
+  max-width: var(--container, 1320px);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.sah-panel {
+  background: linear-gradient(135deg, #f3f2ff 0%, #eef0fb 55%, #ffffff 100%);
+  border: 1px solid rgba(101, 88, 211, 0.16);
+  border-radius: var(--radius-xl, 20px);
+  padding: 3.5rem 2.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.sah-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 2.75rem;
+}
+
+.sah-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 1.1rem;
+  border-radius: var(--radius-round, 999px);
+  background-color: var(--surface, #ffffff);
+  border: 1px solid rgba(101, 88, 211, 0.22);
+  color: var(--brand-purple, #6558d3);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.sah-title {
+  margin: 0 0 0.65rem;
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--text-primary, #202735);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.sah-subtitle {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--text-secondary, #737b8c);
+  line-height: 1.65;
+}
+
+.sah-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.sah-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.sah-card {
+  display: flex;
+  flex-direction: column;
+  text-align: start;
+  padding: 1.75rem;
+  background-color: var(--surface, #ffffff);
+  border: 1px solid var(--border-light, #f3f4f6);
+  border-radius: var(--radius-lg, 16px);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.sah-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(101, 88, 211, 0.3);
+  box-shadow: var(--shadow-lg);
+}
+
+.sah-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.sah-icon-circle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sah-icon-purple {
+  background-color: var(--light-purple, #f1f0ff);
+  color: var(--brand-purple, #6558d3);
+}
+
+.sah-icon-dark {
+  background-color: rgba(36, 43, 54, 0.08);
+  color: var(--primary, #242b36);
+}
+
+.sah-icon-whatsapp {
+  background-color: rgba(37, 211, 102, 0.14);
+  color: #16a34a;
+}
+
+.sah-step-num {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: rgba(101, 88, 211, 0.18);
+  line-height: 1;
+  user-select: none;
+}
+
+.sah-card-title {
+  margin: 0 0 0.55rem;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--text-primary, #202735);
+  line-height: 1.35;
+}
+
+.sah-card-desc {
+  margin: 0 0 1.5rem;
+  font-size: 0.92rem;
+  color: var(--text-secondary, #737b8c);
+  line-height: 1.65;
+  flex: 1;
+}
+
+.sah-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.8rem 1.25rem;
+  border-radius: var(--radius-md, 10px);
+  font-family: var(--font-family);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color var(--transition), color var(--transition),
+    border-color var(--transition), transform var(--transition),
+    box-shadow var(--transition);
+  box-sizing: border-box;
+}
+
+.sah-action-primary {
+  background-color: var(--brand-purple, #6558d3);
+  color: var(--text-white, #ffffff);
+}
+
+.sah-action-primary:hover {
+  background-color: var(--brand-purple-hover, #5446c2);
+  color: var(--text-white, #ffffff);
+  box-shadow: 0 6px 14px rgba(101, 88, 211, 0.25);
+}
+
+.sah-action-outline {
+  background-color: var(--light-purple, #f1f0ff);
+  color: var(--brand-purple, #6558d3);
+  border-color: rgba(101, 88, 211, 0.28);
+}
+
+.sah-action-outline:hover {
+  background-color: var(--brand-purple, #6558d3);
+  color: var(--text-white, #ffffff);
+}
+
+.sah-action-whatsapp {
+  background-color: #25d366;
+  color: var(--text-white, #ffffff);
+}
+
+.sah-action-whatsapp:hover {
+  background-color: #1ebe5d;
+  color: var(--text-white, #ffffff);
+  box-shadow: 0 6px 14px rgba(37, 211, 102, 0.28);
+}
+
+@media (max-width: 991.98px) {
+  .sah-panel {
+    padding: 2.5rem 1.75rem;
+  }
+
+  .sah-grid,
+  .sah-grid--two {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .sah-section {
+    padding: 3rem 1rem;
+  }
+
+  .sah-panel {
+    padding: 2rem 1.15rem;
+    border-radius: var(--radius-lg, 16px);
+  }
+
+  .sah-header {
+    margin-bottom: 2rem;
+  }
+
+  .sah-title {
+    font-size: 1.65rem;
+  }
+
+  .sah-subtitle {
+    font-size: 0.94rem;
+  }
+
+  .sah-card {
+    padding: 1.35rem;
+  }
+}
