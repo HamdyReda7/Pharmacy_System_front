@@ -950,7 +950,8 @@
 
   /* Hide User/Profile button in top bar on mobile only (kept in mobile drawer) */
   .navbar-actions .user-menu-wrapper,
-  .navbar-actions > .login-link {
+  .navbar-actions > .login-link,
+  .navbar-actions .lang-switcher-btn {
     display: none;
   }
 
