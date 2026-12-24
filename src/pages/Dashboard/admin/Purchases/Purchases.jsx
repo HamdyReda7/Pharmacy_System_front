@@ -27,6 +27,8 @@ export default function Purchases() {
   // Data States
   const [purchases, setPurchases] = useState([]);
   const [allPurchasesCache, setAllPurchasesCache] = useState(null);
+  const allPurchasesCacheRef = useRef(null);
+  const requestSeqRef = useRef(0);
   const [pagination, setPagination] = useState({
     current_page: 1,
     last_page: 1,
@@ -103,6 +105,7 @@ export default function Purchases() {
   const fetchPurchases = useCallback(
     async (isRefresh = false, forceReloadAll = false) => {
       if (!token) {
+        allPurchasesCacheRef.current = null;
         setPurchases([]);
         setAllPurchasesCache(null);
         setIsLoading(false);
@@ -118,11 +121,13 @@ export default function Purchases() {
       const needsAllPages = statusFilter !== "all";
 
       // If filtering by confirmation status and all pages are already cached, no duplicate API call needed
-      if (needsAllPages && allPurchasesCache !== null && !isRefresh && !forceReloadAll) {
+      if (needsAllPages && allPurchasesCacheRef.current !== null && !isRefresh && !forceReloadAll) {
         setIsLoading(false);
         setIsRefreshing(false);
         return;
       }
+
+      const seq = ++requestSeqRef.current;
 
       if (isRefresh) {
         setIsRefreshing(true);
@@ -134,6 +139,7 @@ export default function Purchases() {
       try {
         if (needsAllPages) {
           const firstPageRes = await purchaseService.getPurchases({ page: 1 }, token);
+          if (seq !== requestSeqRef.current) return;
           if (!firstPageRes || firstPageRes.success === false) {
             throw new Error(
               firstPageRes?.message ||
@@ -154,6 +160,7 @@ export default function Purchases() {
               pagePromises.push(purchaseService.getPurchases({ page: p }, token));
             }
             const restResponses = await Promise.all(pagePromises);
+            if (seq !== requestSeqRef.current) return;
             restResponses.forEach((res) => {
               if (res && res.success !== false) {
                 combined = combined.concat(extractList(res));
@@ -161,6 +168,7 @@ export default function Purchases() {
             });
           }
 
+          allPurchasesCacheRef.current = combined;
           setAllPurchasesCache(combined);
           if (firstPag) {
             setPagination((prev) => ({
@@ -174,6 +182,7 @@ export default function Purchases() {
             { page: currentPage },
             token
           );
+          if (seq !== requestSeqRef.current) return;
 
           if (responseData && responseData.success !== false) {
             const list = extractList(responseData);
@@ -185,8 +194,10 @@ export default function Purchases() {
               setPagination(extractedPag);
               // If everything fits on 1 page, cache it so switching filter needs zero extra calls
               if (extractedPag.last_page <= 1) {
+                allPurchasesCacheRef.current = list;
                 setAllPurchasesCache(list);
               } else if (isRefresh) {
+                allPurchasesCacheRef.current = null;
                 setAllPurchasesCache(null);
               }
             }
@@ -200,6 +211,7 @@ export default function Purchases() {
           }
         }
       } catch (err) {
+        if (seq !== requestSeqRef.current) return;
         console.error("Error loading purchases:", err);
         setError(
           err?.response?.data?.message ||
@@ -209,11 +221,13 @@ export default function Purchases() {
               : "Failed to load purchase invoices.")
         );
       } finally {
-        setIsLoading(false);
-        setIsRefreshing(false);
+        if (seq === requestSeqRef.current) {
+          setIsLoading(false);
+          setIsRefreshing(false);
+        }
       }
     },
-    [token, currentPage, statusFilter, allPurchasesCache, language]
+    [token, currentPage, statusFilter, language]
   );
 
   useEffect(() => {
@@ -262,6 +276,7 @@ export default function Purchases() {
       selectedConfirmPurchase?.id ??
       selectedConfirmPurchase?.purchase_id;
 
+    allPurchasesCacheRef.current = null;
     setAllPurchasesCache(null);
 
     if (confirmedId && token) {
