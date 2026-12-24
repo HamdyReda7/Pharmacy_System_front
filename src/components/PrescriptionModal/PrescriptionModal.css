@@ -534,12 +534,20 @@
 /* Mobile responsiveness */
 @media (max-width: 600px) {
   .rx-modal-overlay {
-    padding: 10px;
-    align-items: flex-end;
+    padding-inline: 10px;
+    padding-block-start: calc(16px + env(safe-area-inset-top, 0px));
+    padding-block-end: calc(12px + env(safe-area-inset-bottom, 0px));
+    align-items: center;
+    overflow-y: auto;
   }
 
   .rx-modal-card {
-    max-height: calc(100vh - 20px);
+    max-height: calc(
+      100vh - 28px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)
+    );
+    max-height: calc(
+      100dvh - 28px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)
+    );
     border-radius: var(--radius-lg, 16px);
   }
 
