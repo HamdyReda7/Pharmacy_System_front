@@ -9,6 +9,7 @@ import {
 import { LanguageContext } from "./LanguageContext";
 import { publicPharmacyService } from "../services/publicPharmacyService";
 import { getLocalizedPharmacyName } from "../utils/pharmacyName";
+import { updateDocumentFavicon } from "../utils/favicon";
 
 const PublicPharmacyContext = createContext({
   settings: null,
@@ -25,6 +26,7 @@ export function PublicPharmacyProvider({ children }) {
   const language = languageCtx?.language || "en";
 
   const [settings, setSettings] = useState(null);
+  const [logoVersion, setLogoVersion] = useState(() => String(Date.now()));
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -34,6 +36,9 @@ export function PublicPharmacyProvider({ children }) {
     try {
       const data = await publicPharmacyService.getSettings({ force });
       setSettings(data);
+      if (force) {
+        setLogoVersion(String(Date.now()));
+      }
       return data;
     } catch (err) {
       console.error("Failed to load public pharmacy settings:", err);
@@ -90,6 +95,15 @@ export function PublicPharmacyProvider({ children }) {
       document.title = pharmacyName;
     }
   }, [pharmacyName]);
+
+  // Keep browser tab favicon synced with the pharmacy logo from API settings
+  // (with cache-busting and fallback on missing/failed logo).
+  useEffect(() => {
+    if (loading) return undefined;
+    return updateDocumentFavicon(logoUrl, {
+      version: settings?.updated_at || logoVersion,
+    });
+  }, [loading, logoUrl, settings?.updated_at, logoVersion]);
 
   const contextValue = useMemo(
     () => ({

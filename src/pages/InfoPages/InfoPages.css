@@ -1,0 +1,810 @@
+/* ==========================================================================
+   InfoPages.css - Unified Styling for FAQ, Shipping, Returns & Health Blog
+   Built on top of Shop.css hero/wrapper tokens with full RTL/LTR & 350px+ support
+   ========================================================================== */
+
+.info-main-content {
+  flex: 1 0 auto;
+  padding-block: 48px 72px;
+  background-color: var(--background);
+}
+
+.info-container {
+  max-width: var(--container);
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 24px;
+  box-sizing: border-box;
+}
+
+.info-narrow-container {
+  max-width: 920px;
+}
+
+/* Reusable Surface Card */
+.info-surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.info-section-heading {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-block: 0 10px;
+  text-align: start;
+}
+
+.info-section-desc {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin-block: 0;
+  text-align: start;
+}
+
+/* Live Shipping Fee Highlight Banner */
+.shipping-live-fee-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: linear-gradient(135deg, rgba(101, 88, 211, 0.08) 0%, rgba(15, 118, 110, 0.06) 100%);
+  border: 1px solid rgba(101, 88, 211, 0.22);
+  border-radius: var(--radius-xl);
+  padding: 22px 26px;
+  margin-block-end: 28px;
+}
+
+.shipping-live-fee-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.shipping-live-fee-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  background-color: var(--brand-purple);
+  color: var(--text-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.shipping-live-fee-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: start;
+}
+
+.shipping-live-fee-value {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--brand-purple);
+  white-space: nowrap;
+}
+
+.shipping-live-fee-value.is-free {
+  color: var(--success);
+}
+
+/* Policy Grid (Shipping & Returns) */
+.info-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-block-end: 28px;
+}
+
+.info-policy-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+}
+
+.info-policy-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(101, 88, 211, 0.2);
+}
+
+.info-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-lg);
+  background-color: var(--light-purple);
+  color: var(--brand-purple);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.info-icon-box.is-success {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #059669;
+}
+
+.info-icon-box.is-danger {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+.info-icon-box.is-teal {
+  background-color: rgba(15, 118, 110, 0.1);
+  color: var(--primary);
+}
+
+.info-icon-box.is-amber {
+  background-color: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+}
+
+.info-card-title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+  text-align: start;
+}
+
+.info-card-text {
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin: 0;
+  text-align: start;
+}
+
+/* Checklist */
+.info-checklist {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  text-align: start;
+}
+
+.info-checklist-icon {
+  flex-shrink: 0;
+  margin-block-start: 4px;
+  color: var(--brand-purple);
+}
+
+.info-checklist-icon.is-success {
+  color: #059669;
+}
+
+.info-checklist-icon.is-danger {
+  color: #dc2626;
+}
+
+/* Steps Timeline Grid (Returns) */
+.info-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-block-start: 20px;
+}
+
+.info-step-card {
+  background-color: var(--background);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: start;
+}
+
+.info-step-number {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--brand-purple);
+  color: var(--text-white);
+  font-size: 0.9rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.info-step-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.info-step-desc {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Stacked Block Spacing */
+.info-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* FAQ Accordion */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-item {
+  background-color: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.faq-item.is-open {
+  border-color: rgba(101, 88, 211, 0.35);
+  box-shadow: var(--shadow-md);
+}
+
+.faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: start;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-family: inherit;
+  transition: background-color var(--transition);
+}
+
+.faq-trigger:hover {
+  background-color: rgba(101, 88, 211, 0.03);
+}
+
+.faq-trigger:focus-visible {
+  outline: 2px solid var(--brand-purple);
+  outline-offset: -2px;
+}
+
+.faq-question-text {
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.5;
+  min-width: 0;
+  flex: 1;
+}
+
+.faq-chevron {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--background);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.faq-item.is-open .faq-chevron {
+  transform: rotate(180deg);
+  background-color: var(--light-purple);
+  color: var(--brand-purple);
+}
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+
+.faq-item.is-open .faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.faq-panel-inner {
+  overflow: hidden;
+}
+
+.faq-answer-text {
+  padding-inline: 24px;
+  padding-block: 0 22px;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  text-align: start;
+  border-block-start: 1px solid var(--border-light);
+  padding-block-start: 16px;
+}
+
+/* Shared Contact Helper Card */
+.info-contact-card {
+  margin-block-start: 36px;
+  background: linear-gradient(135deg, #ffffff 0%, #f7f6ff 100%);
+  border: 1px solid rgba(101, 88, 211, 0.2);
+  border-radius: var(--radius-xl);
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.info-contact-text {
+  flex: 1 1 280px;
+  min-width: 0;
+  text-align: start;
+}
+
+.info-contact-text h3 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.info-contact-text p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.info-contact-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.info-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-block: 12px;
+  padding-inline: 20px;
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), background-color var(--transition);
+  white-space: nowrap;
+}
+
+.info-action-btn:hover {
+  transform: translateY(-1px);
+}
+
+.info-action-btn.is-whatsapp {
+  background-color: #16a34a;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.22);
+}
+
+.info-action-btn.is-whatsapp:hover {
+  background-color: #15803d;
+}
+
+.info-action-btn.is-primary {
+  background-color: var(--brand-purple);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(101, 88, 211, 0.22);
+}
+
+.info-action-btn.is-primary:hover {
+  background-color: var(--brand-purple-hover);
+}
+
+.info-action-btn.is-secondary {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+.info-action-btn.is-secondary:hover {
+  border-color: var(--brand-purple);
+  color: var(--brand-purple);
+}
+
+/* ==========================================================================
+   HEALTH BLOG STYLES
+   ========================================================================== */
+
+.blog-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-block-end: 28px;
+}
+
+.blog-filter-chip {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding-block: 9px;
+  padding-inline: 18px;
+  border-radius: var(--radius-round);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.blog-filter-chip:hover {
+  border-color: var(--brand-purple);
+  color: var(--brand-purple);
+}
+
+.blog-filter-chip.is-active {
+  background-color: var(--brand-purple);
+  border-color: var(--brand-purple);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(101, 88, 211, 0.25);
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.blog-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.blog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(101, 88, 211, 0.25);
+}
+
+.blog-card-cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blog-card-cover svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.blog-category-pill {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-start: 14px;
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--brand-purple);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding-block: 5px;
+  padding-inline: 12px;
+  border-radius: var(--radius-round);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+}
+
+.blog-card-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-align: start;
+}
+
+.blog-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-block-end: 12px;
+}
+
+.blog-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.blog-card-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--text-primary);
+  margin: 0 0 10px;
+}
+
+.blog-card-summary {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0 0 20px;
+  flex: 1;
+}
+
+.blog-read-more-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--light-purple);
+  color: var(--brand-purple);
+  border: none;
+  border-radius: var(--radius-md);
+  padding-block: 10px;
+  padding-inline: 16px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.blog-read-more-btn:hover {
+  background-color: var(--brand-purple);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.blog-disclaimer-box {
+  margin-block-start: 30px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: rgba(101, 88, 211, 0.06);
+  border: 1px solid rgba(101, 88, 211, 0.18);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  text-align: start;
+}
+
+.blog-disclaimer-box svg {
+  color: var(--brand-purple);
+  flex-shrink: 0;
+  margin-block-start: 3px;
+}
+
+/* Blog Reader Modal */
+.blog-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  background-color: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.blog-modal-card {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: min(90vh, 880px);
+  background-color: var(--surface);
+  border-radius: var(--radius-xl);
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+  border: 1px solid var(--border-light);
+}
+
+.blog-modal-header {
+  position: relative;
+}
+
+.blog-modal-close {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-end: 14px;
+  z-index: 5;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: var(--text-primary);
+  border: 1px solid var(--border-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.blog-modal-close:hover {
+  background-color: var(--brand-purple);
+  color: #ffffff;
+}
+
+.blog-modal-cover {
+  aspect-ratio: 16 / 7;
+  width: 100%;
+  overflow: hidden;
+  border-start-start-radius: var(--radius-xl);
+  border-start-end-radius: var(--radius-xl);
+}
+
+.blog-modal-cover svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.blog-modal-content {
+  padding: 28px;
+  text-align: start;
+}
+
+.blog-modal-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--text-primary);
+  margin: 10px 0 18px;
+}
+
+.blog-modal-paragraph {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: var(--text-secondary);
+  margin: 0 0 14px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (down to 350px)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .blog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .info-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .info-main-content {
+    padding-block: 32px 56px;
+  }
+
+  .info-container {
+    padding-inline: 16px;
+  }
+
+  .info-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .info-surface-card,
+  .info-contact-card {
+    padding: 20px;
+  }
+
+  .shipping-live-fee-banner {
+    padding: 18px;
+  }
+
+  .blog-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .info-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .blog-modal-content {
+    padding: 20px;
+  }
+
+  .blog-modal-title {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-container {
+    padding-inline: 12px;
+  }
+
+  .faq-trigger {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .faq-question-text {
+    font-size: 0.95rem;
+  }
+
+  .faq-answer-text {
+    padding-inline: 16px;
+    padding-block-end: 16px;
+    font-size: 0.9rem;
+  }
+
+  .info-contact-actions {
+    width: 100%;
+  }
+
+  .info-action-btn {
+    width: 100%;
+  }
+
+  .blog-card-body {
+    padding: 16px;
+  }
+
+  .blog-filter-chip {
+    padding-block: 7px;
+    padding-inline: 14px;
+    font-size: 0.84rem;
+  }
+
+  .info-section-heading {
+    font-size: 1.18rem;
+  }
+}

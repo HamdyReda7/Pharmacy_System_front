@@ -6,6 +6,7 @@ import { pharmacistBatchesService } from "../../../../services/pharmacistBatches
 import { resolveLocalizedMessage } from "../../../../services/categoryService";
 import {
   enrichProductsWithBatchStock,
+  getProductTotalQuantity,
   indexBatchesByProduct,
 } from "./pharmacistInventoryHelpers";
 import ProductsTable from "./ProductsTable";
@@ -55,6 +56,7 @@ export default function PharmacistProducts() {
 
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [stockFilter, setStockFilter] = useState("all");
 
   // Modals
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -89,7 +91,10 @@ export default function PharmacistProducts() {
   }, []);
 
   const trimmedSearch = searchQuery.toLowerCase().trim();
-  const hasSearchOrFilter = trimmedSearch.length > 0 || statusFilter !== "all";
+  const hasSearchOrFilter =
+    trimmedSearch.length > 0 ||
+    statusFilter !== "all" ||
+    stockFilter !== "all";
 
   // Fetch products: single page when unfiltered; all pages cached when search/filter active
   const fetchProducts = useCallback(
@@ -257,6 +262,11 @@ export default function PharmacistProducts() {
     setCurrentPage(1);
   };
 
+  const handleStockFilterChange = (e) => {
+    setStockFilter(e.target.value);
+    setCurrentPage(1);
+  };
+
   // Derive known categories from loaded products
   const knownCategories = useMemo(() => {
     const map = new Map();
@@ -279,6 +289,16 @@ export default function PharmacistProducts() {
       if (statusFilter === "active" && !isActive) return false;
       if (statusFilter === "inactive" && isActive) return false;
 
+      if (stockFilter === "out_of_stock") {
+        if (!batchesLoaded) return false;
+        const totalQty = getProductTotalQuantity({
+          product: item,
+          batchesIndex,
+          batchesLoaded,
+        });
+        if (totalQty !== 0) return false;
+      }
+
       if (!trimmedSearch) return true;
       const nameAr = String(item.name_ar || "").toLowerCase();
       const nameEn = String(item.name_en || "").toLowerCase();
@@ -295,7 +315,7 @@ export default function PharmacistProducts() {
         manufacturer.includes(trimmedSearch)
       );
     });
-  }, [sourceProducts, statusFilter, trimmedSearch]);
+  }, [sourceProducts, statusFilter, stockFilter, batchesIndex, batchesLoaded, trimmedSearch]);
 
   const perPage = pagination.per_page || 5;
   const effectivePagination = useMemo(() => {
@@ -509,6 +529,19 @@ export default function PharmacistProducts() {
             <option value="inactive">{t("pharmacistProductsPage.inactive")}</option>
           </select>
 
+          <select
+            className="status-filter-select"
+            value={stockFilter}
+            onChange={handleStockFilterChange}
+            aria-label={t("pharmacistProductsPage.filterByStock")}
+            disabled={isLoading || isRefreshing}
+          >
+            <option value="all">{t("pharmacistProductsPage.filterAll")}</option>
+            <option value="out_of_stock">
+              {t("pharmacistProductsPage.outOfStock")}
+            </option>
+          </select>
+
           <button
             type="button"
             className="dashboard-refresh-btn"
@@ -561,6 +594,7 @@ export default function PharmacistProducts() {
             onClick={() => {
               setSearchQuery("");
               setStatusFilter("all");
+              setStockFilter("all");
               setCurrentPage(1);
             }}
           >

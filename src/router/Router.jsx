@@ -52,6 +52,12 @@ import MyOrdersPage from "../pages/MyOrders/MyOrdersPage";
 import ProductDetails from "../pages/ProductDetails/ProductDetails";
 import Checkout from "../pages/Checkout/Checkout";
 import OrderSuccess from "../pages/OrderSuccess/OrderSuccess";
+import FAQ from "../pages/FAQ/FAQ";
+import ShippingPolicy from "../pages/ShippingPolicy/ShippingPolicy";
+import ReturnsPolicy from "../pages/ReturnsPolicy/ReturnsPolicy";
+import Blog from "../pages/Blog/Blog";
+import PrivacyPolicy from "../pages/PrivacyPolicy/PrivacyPolicy";
+import TermsOfService from "../pages/TermsOfService/TermsOfService";
 
 // Global Root Layout defining global loaders and page loaders
 function RootLayout() {
@@ -131,6 +137,30 @@ export const router = createBrowserRouter([
                     {
                         path: "product/:id",
                         element: <ProductDetails />,
+                    },
+                    {
+                        path: "faq",
+                        element: <FAQ />,
+                    },
+                    {
+                        path: "shipping",
+                        element: <ShippingPolicy />,
+                    },
+                    {
+                        path: "returns",
+                        element: <ReturnsPolicy />,
+                    },
+                    {
+                        path: "blog",
+                        element: <Blog />,
+                    },
+                    {
+                        path: "privacy",
+                        element: <PrivacyPolicy />,
+                    },
+                    {
+                        path: "terms",
+                        element: <TermsOfService />,
                     },
                 ],
             },

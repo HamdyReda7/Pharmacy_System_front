@@ -7,7 +7,8 @@ import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import useTranslation from "../../hooks/useTranslation";
 import { orderService } from "../../services/orderService";
-import { PRODUCT_FALLBACK_IMAGE } from "../../services/productService";
+import { productService, PRODUCT_FALLBACK_IMAGE } from "../../services/productService";
+import { evaluateCartAgainstProducts } from "../../utils/productStock";
 import {
   FiArrowLeft,
   FiArrowRight,
@@ -20,6 +21,7 @@ import {
   FiMessageSquare,
   FiRefreshCw
 } from "react-icons/fi";
+import { FaMoneyBillWave } from "react-icons/fa";
 import "../Shop/Shop.css";
 import "./Checkout.css";
 
@@ -56,7 +58,14 @@ const localTranslations = {
     currency: "EGP",
     checkoutBtn: "Place Order",
     totalProducts: "Total Products",
-    totalQuantity: "Total Quantity"
+    totalQuantity: "Total Quantity",
+    outOfStock: "Out of Stock",
+    checkingStock: "Verifying product availability...",
+    stockCheckFailed: "Unable to verify latest stock availability. Please try again before placing your order.",
+    stockIssueBanner: "Some items in your cart are out of stock or exceed available quantity. Please return to your cart to update them.",
+    stockItemOutOfStock: "Currently out of stock",
+    stockItemInsufficient: "Requested quantity exceeds available stock",
+    stockBlockedSubmit: "Cannot place order because some items are unavailable or exceed stock: {details}"
   },
   ar: {
     heroTitle: "صفحة الدفع",
@@ -90,7 +99,14 @@ const localTranslations = {
     currency: "ج.م",
     checkoutBtn: "تأكيد الطلب",
     totalProducts: "إجمالي المنتجات",
-    totalQuantity: "إجمالي الكمية"
+    totalQuantity: "إجمالي الكمية",
+    outOfStock: "نفذت الكمية",
+    checkingStock: "جاري التحقق من توفر المنتجات...",
+    stockCheckFailed: "تعذر التحقق من أحدث كميات المخزون. يرجى المحاولة مرة أخرى قبل تأكيد الطلب.",
+    stockIssueBanner: "بعض المنتجات في سلتك غير متوفرة أو تتجاوز الكمية المتاحة. يرجى العودة للسلة لتعديلها.",
+    stockItemOutOfStock: "نفذت الكمية حاليًا",
+    stockItemInsufficient: "الكمية المطلوبة أكبر من المتاح حاليًا",
+    stockBlockedSubmit: "لا يمكن تأكيد الطلب لأن بعض المنتجات غير متوفرة أو كميتها غير كافية: {details}"
   }
 };
 
@@ -110,10 +126,18 @@ const governoratesList = {
 };
 
 export default function Checkout() {
-  const { language } = useTranslation();
+  const { language, t: globalT } = useTranslation();
   const navigate = useNavigate();
   const { user, token, isAuthenticated } = useAuth();
-  const { items, cartTotal, totalUniqueItems, emptyCart } = useCart();
+  const {
+    items,
+    cartTotal,
+    totalUniqueItems,
+    stockIssues,
+    hasStockIssues,
+    emptyCart,
+    syncItemsWithProducts
+  } = useCart();
   const {
     shippingFee,
     loading: pharmacyLoading,
@@ -125,8 +149,12 @@ export default function Checkout() {
     return language === "ar" || document.documentElement.dir === "rtl";
   }, [language]);
 
-  const t = (key) => {
-    return localTranslations[language]?.[key] || localTranslations["en"][key] || key;
+  const t = (key, params = {}) => {
+    let text = localTranslations[language]?.[key] || localTranslations["en"][key] || key;
+    Object.keys(params).forEach((pKey) => {
+      text = text.replace(`{${pKey}}`, params[pKey]);
+    });
+    return text;
   };
 
   const formatPrice = (price) => {
@@ -163,6 +191,7 @@ export default function Checkout() {
 
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [checkingStock, setCheckingStock] = useState(false);
   const [submitError, setSubmitError] = useState(null);
   const [toast, setToast] = useState(null);
 
@@ -226,6 +255,33 @@ export default function Checkout() {
     }
   }, [isAuthenticated, token, items.length, navigate, isSubmitting]);
 
+  // Verify live product stock on Checkout mount
+  useEffect(() => {
+    if (!isAuthenticated || !token || items.length === 0) return;
+    let cancelled = false;
+    productService
+      .getProducts({ force: true })
+      .then((freshProducts) => {
+        if (!cancelled) {
+          syncItemsWithProducts(freshProducts);
+        }
+      })
+      .catch((err) => {
+        console.error("Failed to verify stock on checkout:", err);
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setCheckingStock(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+    // Run only on mount / auth readiness (not every qty update)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated, token]);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -273,9 +329,56 @@ export default function Checkout() {
       return;
     }
 
+    if (hasStockIssues) {
+      const msg = t("stockIssueBanner");
+      setSubmitError(msg);
+      showToastMessage(msg, "error");
+      return;
+    }
+
     submittingRef.current = true;
     setIsSubmitting(true);
     setSubmitError(null);
+
+    // Final fresh stock availability check immediately before calling POST /api/orders
+    try {
+      const freshProducts = await productService.getProducts({ force: true });
+      syncItemsWithProducts(freshProducts);
+      const { issuesById, hasIssues } = evaluateCartAgainstProducts(items, freshProducts);
+
+      if (hasIssues) {
+        const affectedDetails = items
+          .map((item) => {
+            const issue = issuesById[String(item.id)];
+            if (!issue) return null;
+            const name = getTranslated(item.name);
+            if (issue.type === "out_of_stock") {
+              return `${name} (${t("outOfStock")})`;
+            }
+            return `${name} (${t("stockItemInsufficient", {
+              available: issue.available,
+              requested: issue.requested
+            })})`;
+          })
+          .filter(Boolean)
+          .join(language === "ar" ? "، " : ", ");
+
+        const blockedMsg = t("stockBlockedSubmit", { details: affectedDetails });
+        setSubmitError(blockedMsg);
+        showToastMessage(blockedMsg, "error");
+        submittingRef.current = false;
+        setIsSubmitting(false);
+        return;
+      }
+    } catch (stockErr) {
+      console.error("Pre-submit stock check failed:", stockErr);
+      const checkMsg = t("stockCheckFailed");
+      setSubmitError(checkMsg);
+      showToastMessage(checkMsg, "error");
+      submittingRef.current = false;
+      setIsSubmitting(false);
+      return;
+    }
 
     // Build exact documented API payload
     const orderItems = items.map((item) => ({
@@ -458,6 +561,56 @@ export default function Checkout() {
                     />
                   </div>
 
+                  {/* Payment Method Card (Cash on Delivery only, auto-selected) */}
+                  <div className="form-group-box checkout-payment-section">
+                    <label className="form-input-label">
+                      <FaMoneyBillWave className="input-icon" aria-hidden="true" />
+                      <span>{globalT("checkoutPayment.sectionTitle")}</span>
+                    </label>
+                    <div
+                      className="checkout-payment-card is-selected"
+                      role="radiogroup"
+                      aria-label={globalT("checkoutPayment.sectionTitle")}
+                    >
+                      <input
+                        type="radio"
+                        id="payment-cod"
+                        name="payment_method"
+                        value="cash_on_delivery"
+                        checked
+                        readOnly
+                        className="checkout-payment-radio"
+                      />
+                      <span className="checkout-payment-icon-box" aria-hidden="true">
+                        <FaMoneyBillWave size={20} />
+                      </span>
+                      <label htmlFor="payment-cod" className="checkout-payment-info">
+                        <span className="checkout-payment-title">
+                          {globalT("checkoutPayment.codTitle")}
+                        </span>
+                        <span className="checkout-payment-desc">
+                          {globalT("checkoutPayment.codDescription")}
+                        </span>
+                      </label>
+                      <FiCheckCircle
+                        className="checkout-payment-check"
+                        size={20}
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Stock availability warning banner (hidden when detailed submitError is shown) */}
+                  {hasStockIssues && !submitError && (
+                    <div className="checkout-submit-error-card" role="alert">
+                      <FiAlertCircle className="error-icon" />
+                      <div className="error-text-box">
+                        <h4>{t("errorTitle")}</h4>
+                        <p>{t("stockIssueBanner")}</p>
+                      </div>
+                    </div>
+                  )}
+
                   {/* Server/API submit error UI */}
                   {submitError && (
                     <div className="checkout-submit-error-card">
@@ -474,12 +627,23 @@ export default function Checkout() {
                     <button
                       type="submit"
                       className="checkout-place-order-btn primary-action-btn"
-                      disabled={isSubmitting || pharmacyLoading || !hasShippingFee}
+                      disabled={
+                        isSubmitting ||
+                        checkingStock ||
+                        pharmacyLoading ||
+                        !hasShippingFee ||
+                        hasStockIssues
+                      }
                     >
                       {isSubmitting ? (
                         <>
                           <FiActivity className="animate-spin" />
                           <span>{t("submitting")}</span>
+                        </>
+                      ) : checkingStock ? (
+                        <>
+                          <FiActivity className="animate-spin" />
+                          <span>{t("checkingStock")}</span>
                         </>
                       ) : (
                         <>
@@ -506,30 +670,56 @@ export default function Checkout() {
 
                 {/* Items listing */}
                 <div className="checkout-items-list-container">
-                  {items.map((item) => (
-                    <div key={item.id} className="checkout-item-line">
-                      <div className="checkout-item-img-box">
-                        <img
-                          src={item.thumbnail || PRODUCT_FALLBACK_IMAGE}
-                          alt={getTranslated(item.name)}
-                          className="checkout-item-thumb"
-                          onError={(e) => {
-                            e.currentTarget.onerror = null;
-                            e.currentTarget.src = PRODUCT_FALLBACK_IMAGE;
-                          }}
-                        />
+                  {items.map((item) => {
+                    const issue = stockIssues[String(item.id)] || null;
+                    const isOut = issue?.type === "out_of_stock";
+                    const isLow = issue?.type === "insufficient";
+
+                    return (
+                      <div
+                        key={item.id}
+                        className={`checkout-item-line ${
+                          isOut ? "is-out-of-stock" : isLow ? "has-stock-warning" : ""
+                        }`}
+                      >
+                        <div className="checkout-item-img-box">
+                          <img
+                            src={item.thumbnail || PRODUCT_FALLBACK_IMAGE}
+                            alt={getTranslated(item.name)}
+                            className="checkout-item-thumb"
+                            onError={(e) => {
+                              e.currentTarget.onerror = null;
+                              e.currentTarget.src = PRODUCT_FALLBACK_IMAGE;
+                            }}
+                          />
+                          {isOut && (
+                            <span className="checkout-item-out-of-stock-badge" role="status">
+                              {globalT("productStock.outOfStock")}
+                            </span>
+                          )}
+                        </div>
+                        <div className="checkout-item-details-box">
+                          <h4 className="checkout-item-name">{getTranslated(item.name)}</h4>
+                          <span className="checkout-item-meta">
+                            {item.quantity} x {formatPrice(item.price)} {t("currency")}
+                          </span>
+                          {isOut && (
+                            <span className="checkout-item-stock-msg is-danger" role="alert">
+                              {t("stockItemOutOfStock")}
+                            </span>
+                          )}
+                          {isLow && (
+                            <span className="checkout-item-stock-msg is-warning" role="alert">
+                              {t("stockItemInsufficient")}
+                            </span>
+                          )}
+                        </div>
+                        <div className="checkout-item-total-price">
+                          {formatPrice(item.quantity * item.price)} {t("currency")}
+                        </div>
                       </div>
-                      <div className="checkout-item-details-box">
-                        <h4 className="checkout-item-name">{getTranslated(item.name)}</h4>
-                        <span className="checkout-item-meta">
-                          {item.quantity} x {formatPrice(item.price)} {t("currency")}
-                        </span>
-                      </div>
-                      <div className="checkout-item-total-price">
-                        {formatPrice(item.quantity * item.price)} {t("currency")}
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 {/* Totals box */}

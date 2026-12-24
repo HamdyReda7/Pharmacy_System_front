@@ -6,7 +6,6 @@ import {
   FiHeart,
   FiShoppingCart,
   FiUser,
-  FiGlobe,
   FiChevronDown,
   FiLogOut,
 } from "react-icons/fi";
@@ -17,6 +16,7 @@ import { useAuth } from "../../context/AuthContext";
 import { usePublicPharmacy } from "../../context/PublicPharmacyContext";
 import { usePublicCategories } from "../../context/PublicCategoriesContext";
 import NotificationCenter from "../NotificationCenter/NotificationCenter";
+import LanguageSwitcher from "../LanguageSwitcher/LanguageSwitcher";
 import "./Navbar.css";
 
 // Reusable navigation schema to prevent duplication and maximize performance
@@ -351,14 +351,7 @@ export default function Navbar() {
             {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
           </Link>
 
-          <button
-            className="lang-toggle-btn"
-            onClick={handleLanguageToggle}
-            aria-label={`Switch language to ${isRTL ? 'English' : 'العربية'}`}
-          >
-            <FiGlobe size={20} />
-            <span className="lang-text">{t("navbar.language")}</span>
-          </button>
+          <LanguageSwitcher onToggle={handleLanguageToggle} />
 
           {isAuthenticated && <NotificationCenter />}
 
@@ -492,10 +485,7 @@ export default function Navbar() {
 
         <div className="sidebar-footer">
           {/* Duplicate clean structure for mobile context inside the drawer */}
-          <button className="sidebar-action-row lang-toggle-btn" onClick={toggleLanguage}>
-            <FiGlobe size={20} />
-            <span>{t("navbar.language")}</span>
-          </button>
+          <LanguageSwitcher fullWidth onToggle={toggleLanguage} />
 
           {isAuthenticated ? (
             <div ref={mobileUserMenuRef} className="mobile-account-wrapper">

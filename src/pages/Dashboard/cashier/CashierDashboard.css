@@ -523,3 +523,305 @@
     margin-inline-start: 0;
   }
 }
+
+/* ==========================================================================
+   Pending Delivery Orders Needing Invoice Section
+   ========================================================================== */
+
+.cashier-pending-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.cashier-pending-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.cashier-pending-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.cashier-pending-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.cashier-pending-title-row .dashboard-section-heading {
+  margin: 0;
+}
+
+.cashier-pending-count-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #b45309;
+  background-color: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+}
+
+.cashier-pending-subtitle {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-secondary, #64748b);
+}
+
+.cashier-pending-view-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--primary, #6558d3);
+  text-decoration: none;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid rgba(101, 88, 211, 0.22);
+  background-color: rgba(101, 88, 211, 0.05);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.cashier-pending-view-all-link:hover {
+  background-color: rgba(101, 88, 211, 0.12);
+  border-color: rgba(101, 88, 211, 0.38);
+}
+
+.cashier-pending-card {
+  background-color: var(--surface, #ffffff);
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-lg, 14px);
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(15, 23, 42, 0.05));
+  overflow: hidden;
+}
+
+.cashier-pending-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 2.25rem 1.25rem;
+  color: var(--text-secondary, #64748b);
+  font-size: 0.92rem;
+}
+
+.cashier-pending-state p {
+  margin: 0;
+}
+
+.cashier-pending-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.45rem;
+  padding: 2.5rem 1.5rem;
+}
+
+.cashier-pending-empty-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #059669;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.25rem;
+}
+
+.cashier-pending-empty h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+}
+
+.cashier-pending-empty p {
+  margin: 0;
+  font-size: 0.87rem;
+  color: var(--text-secondary, #64748b);
+  max-width: 440px;
+}
+
+.cashier-pending-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.cashier-pending-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.cashier-pending-table thead th {
+  background-color: var(--background, #f8fafc);
+  color: var(--text-secondary, #475569);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: start;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-light, #e2e8f0);
+  white-space: nowrap;
+}
+
+.cashier-pending-table tbody td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border-light, #f1f5f9);
+  font-size: 0.88rem;
+  color: var(--text-primary, #1e293b);
+  vertical-align: middle;
+}
+
+.cashier-pending-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cashier-pending-table tbody tr:hover {
+  background-color: rgba(101, 88, 211, 0.025);
+}
+
+.cashier-pending-order-num {
+  font-weight: 700;
+  color: var(--primary, #6558d3);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86rem;
+}
+
+.cashier-pending-customer {
+  font-weight: 600;
+  color: var(--text-primary, #0f172a);
+}
+
+.cashier-pending-nowrap {
+  white-space: nowrap;
+}
+
+.cashier-pending-amount {
+  font-weight: 700;
+  color: var(--text-primary, #0f172a);
+  white-space: nowrap;
+}
+
+.cashier-needs-invoice-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #b45309;
+  background-color: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  white-space: nowrap;
+}
+
+.cashier-issue-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--radius-md, 8px);
+  border: none;
+  background-color: var(--primary, #6558d3);
+  color: #ffffff;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.cashier-issue-inline-btn:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.cashier-issue-inline-btn.is-full {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  margin-top: 0.25rem;
+}
+
+.cashier-pending-mobile-list {
+  display: none;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.85rem;
+}
+
+.cashier-pending-mobile-card {
+  border: 1px solid var(--border-light, #e2e8f0);
+  border-radius: var(--radius-md, 12px);
+  padding: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background-color: var(--surface, #ffffff);
+}
+
+.cashier-pending-mobile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cashier-pending-mobile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 0.75rem;
+}
+
+.cashier-pending-meta-label {
+  display: block;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--text-light, #94a3b8);
+  margin-bottom: 0.15rem;
+}
+
+.cashier-pending-meta-value {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary, #1e293b);
+}
+
+@media (max-width: 900px) {
+  .cashier-pending-table-wrap {
+    display: none;
+  }
+
+  .cashier-pending-mobile-list {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .cashier-pending-mobile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cashier-pending-view-all-link {
+    width: 100%;
+    justify-content: center;
+  }
+}

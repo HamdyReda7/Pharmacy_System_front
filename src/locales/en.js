@@ -167,7 +167,6 @@ const en = {
         "returns": "Returns & Exchanges",
         "blog": "Health Blog",
         "faq": "FAQs",
-        "brands": "Our Partners",
         "allRightsReserved": "All rights reserved.",
         "backToTop": "Back to Top",
         "statusOnline": "Pharmacists Online Now"
@@ -1392,9 +1391,11 @@ const en = {
         "productDetails": "Product Details",
         "searchPlaceholder": "Search products by name, barcode, SKU, or manufacturer...",
         "filterByStatus": "Filter by status",
+        "filterByStock": "Filter by availability",
         "filterAll": "All",
         "active": "Active",
         "inactive": "Inactive",
+        "outOfStock": "Out of Stock",
         "refresh": "Refresh",
         "loading": "Loading products...",
         "loadingDetails": "Loading product details...",
@@ -1991,7 +1992,24 @@ const en = {
         "paidLabel": "Collected",
         "returnedUnitsLabel": "returned units",
         "unlinkedReturnsHint": "{count} approved returns without saved value",
-        "periodRangeLabel": "Period"
+        "periodRangeLabel": "Period",
+        "pendingDeliveryTitle": "Delivery Orders Needing Invoice",
+        "pendingDeliverySubtitle": "Latest pending delivery orders that do not have an issued invoice yet.",
+        "pendingDeliveryCount": "{count} awaiting invoice",
+        "viewAllDeliveryOrders": "View All",
+        "loadingPendingOrders": "Loading delivery orders...",
+        "pendingOrdersError": "Failed to load delivery orders needing an invoice.",
+        "emptyPendingTitle": "No delivery orders need invoicing right now",
+        "emptyPendingDesc": "All current delivery orders have been invoiced or there are no pending orders.",
+        "colOrderNumber": "Order #",
+        "colCustomer": "Customer",
+        "colDate": "Created At",
+        "colTotal": "Total Amount",
+        "colOrderStatus": "Order Status",
+        "colInvoiceStatus": "Invoice Status",
+        "colAction": "Action",
+        "needsInvoiceBadge": "Needs Invoice",
+        "createInvoiceAction": "Create Invoice"
     },
     "cashierInvoicesPage": {
         "title": "Invoices Management",
@@ -2178,6 +2196,366 @@ const en = {
             "productRequired": "Please select a product.",
             "quantityPositiveInteger": "Quantity must be a positive whole number (1 or more)."
         }
+    },
+    "productStock": {
+        "inStock": "In Stock",
+        "outOfStock": "Out of Stock",
+        "unavailableMessage": "This product is currently unavailable.",
+        "maxInCartMessage": "You already have the maximum available quantity in your cart.",
+        "exceedsAvailableToast": "The requested quantity exceeds available stock."
+    },
+    "checkoutPayment": {
+        "sectionTitle": "Payment Method",
+        "codTitle": "Cash on Delivery",
+        "codDescription": "Pay for your order upon delivery"
+    },
+    "infoPages": {
+        "home": "Home",
+        "needHelpTitle": "Need more help?",
+        "needHelpDesc": "Our pharmacy team is ready to answer your questions through our available contact channels.",
+        "whatsappBtn": "Chat on WhatsApp",
+        "callBtn": "Call Pharmacy",
+        "browseShop": "Browse Shop",
+        "myOrdersLink": "Track My Orders"
+    },
+    "faqPage": {
+        "badge": "Help & Support",
+        "title": "Frequently Asked Questions",
+        "subtitle": "Clear and straightforward answers to the most common questions about shopping, orders, and contacting our pharmacy.",
+        "breadcrumb": "FAQs",
+        "items": [
+            {
+                "id": "create-account",
+                "question": "How can I create an account?",
+                "answer": "Click the Login button in the top navigation bar, then select Create Account. Enter your basic details such as your name, email address, and password. Once registered, you can save favorites, place orders, and track their status easily."
+            },
+            {
+                "id": "how-to-order",
+                "question": "How do I order a product?",
+                "answer": "Browse the Shop or category pages, add the products you need to your shopping cart, and select the desired quantities. Review your cart, proceed to Checkout, fill in your delivery details, and confirm your order."
+            },
+            {
+                "id": "payment-methods",
+                "question": "What payment methods are available?",
+                "answer": "The payment method currently available is Cash on Delivery, where you can pay for your order directly when receiving it from the courier."
+            },
+            {
+                "id": "track-order",
+                "question": "How can I track my order?",
+                "answer": "After logging in, visit the My Orders page or your Profile to view all your orders, their current status, and full item details. You may also cancel a pending order before the pharmacy confirms it."
+            },
+            {
+                "id": "contact-pharmacy",
+                "question": "How can I contact the pharmacy?",
+                "answer": "You can reach us directly through the WhatsApp number or landline listed in the footer and quick contact buttons, or submit a prescription online from the Home page."
+            },
+            {
+                "id": "product-issue",
+                "question": "What should I do if I receive a product with an issue?",
+                "answer": "Please keep the package unopened along with the invoice and contact the pharmacy right away via WhatsApp or phone with your order number and a brief description or clear photo so our team can assist you."
+            }
+        ]
+    },
+    "shippingPage": {
+        "badge": "Delivery Information",
+        "title": "Shipping & Delivery Policy",
+        "subtitle": "Everything you need to know about delivery areas, shipping fees, order tracking, and receiving your pharmacy order.",
+        "breadcrumb": "Shipping Policy",
+        "currentFeeLabel": "Current shipping fee from pharmacy settings",
+        "freeShipping": "Free Shipping",
+        "currency": "EGP",
+        "sections": [
+            {
+                "id": "areas",
+                "title": "Delivery Areas",
+                "description": "Orders are delivered to the governorates and addresses available in the Checkout form. If you would like to confirm delivery availability for your area, please contact our pharmacy before placing your order."
+            },
+            {
+                "id": "fees",
+                "title": "Shipping Fees",
+                "description": "Shipping fees are calculated automatically based on the pharmacy's configured settings and are displayed clearly in your Cart summary and Checkout page before you confirm your order."
+            },
+            {
+                "id": "duration",
+                "title": "Delivery Timeframe",
+                "description": "Preparation and delivery times vary depending on your location, order contents, and product availability. You will receive updates through your order status or direct contact from our team."
+            },
+            {
+                "id": "tracking",
+                "title": "Order Tracking",
+                "description": "You can track your order status and details at any time from the My Orders page after signing in, or contact our pharmacy team with your order number for assistance."
+            }
+        ],
+        "notesTitle": "Important Delivery Notes",
+        "notes": [
+            "Please provide an active phone number and a clear, detailed address so delivery can reach you smoothly.",
+            "We recommend checking your order items and package condition against your invoice upon delivery.",
+            "If you need to update your delivery address or missed a call from the courier, please contact the pharmacy promptly.",
+            "Certain medications or prescription items may require brief pharmacist confirmation before dispatch for your safety."
+        ]
+    },
+    "returnsPage": {
+        "badge": "After-Sales Policy",
+        "title": "Returns & Refunds",
+        "subtitle": "Fair and clear guidelines for returning products while safeguarding patient safety and pharmaceutical quality.",
+        "breadcrumb": "Returns & Refunds",
+        "conditionsTitle": "Conditions for Accepting Returns",
+        "conditions": [
+            "The product must be in its original, unopened, and unused condition with intact packaging and seal.",
+            "Proof of purchase (order number or pharmacy invoice) must be provided.",
+            "All return requests are subject to pharmacist inspection and approval to verify product safety and storage condition.",
+            "If an item was delivered incorrectly or appears damaged upon arrival, please contact us immediately before opening or using it."
+        ],
+        "nonReturnableTitle": "Non-Returnable Products",
+        "nonReturnableDesc": "To protect public health and customer safety, the following items cannot be returned:",
+        "nonReturnable": [
+            "Medications or healthcare products that have been opened, unsealed, or used.",
+            "Temperature-sensitive or cold-chain products requiring refrigerated storage.",
+            "Opened or tested personal care and cosmetic items.",
+            "Any item showing signs of improper storage or damage after delivery."
+        ],
+        "stepsTitle": "How to Request a Return",
+        "steps": [
+            {
+                "title": "Contact the Pharmacy",
+                "desc": "Reach out via WhatsApp or phone with your order number and the reason for your return request."
+            },
+            {
+                "title": "Share Product Details",
+                "desc": "Provide a clear photo of the item and invoice (when requested) so our pharmacist can review its condition."
+            },
+            {
+                "title": "Review & Approval",
+                "desc": "Our team verifies that the item meets return requirements and coordinates the next step with you."
+            },
+            {
+                "title": "Complete Refund",
+                "desc": "Once the returned item is received and inspected, the agreed refund or exchange process is finalized."
+            }
+        ],
+        "refundTitle": "Refund Process",
+        "refundDesc": "Approved refunds are processed after the pharmacy receives and inspects the returned product, using the method agreed upon with customer support based on the order's original payment arrangement."
+    },
+    "blogPage": {
+        "badge": "Health Education",
+        "title": "Health Blog",
+        "subtitle": "Easy-to-read educational articles and general tips to support everyday wellness. Content is for general awareness only and does not replace advice from a doctor or pharmacist.",
+        "breadcrumb": "Health Blog",
+        "allCategories": "All",
+        "readMore": "Read Article",
+        "closeModal": "Close Article",
+        "minRead": "min read",
+        "disclaimer": "Disclaimer: This article is for general health awareness only and does not constitute medical diagnosis or replace professional medical advice from your doctor or pharmacist.",
+        "categories": {
+            "medications": "Medication Care",
+            "vitamins": "Vitamins & Nutrition",
+            "skincare": "Skincare",
+            "wellness": "Daily Wellness"
+        },
+        "articles": [
+            {
+                "id": "safe-medicine-storage",
+                "category": "medications",
+                "date": "2026-12-10",
+                "readTime": "3",
+                "title": "How to Store Medications Safely at Home",
+                "summary": "Practical tips to protect medicines from heat, humidity, and accidental access by children.",
+                "content": [
+                    "Proper storage helps keep medications stable and effective until the expiration date printed on the package.",
+                    "Store most medicines in a cool, dry place away from direct sunlight, and avoid keeping them in bathrooms or near kitchen heat sources.",
+                    "Always keep medications inside their original packaging along with the leaflet to avoid confusion and preserve dosage instructions and expiry dates.",
+                    "Some products require refrigeration at specific temperatures, so always check the storage label and ask your pharmacist when receiving a new medicine."
+                ]
+            },
+            {
+                "id": "daily-vitamins-guide",
+                "category": "vitamins",
+                "date": "2026-12-05",
+                "readTime": "4",
+                "title": "Basics of Choosing Daily Vitamins & Supplements",
+                "summary": "General principles to understand how supplements complement a balanced diet.",
+                "content": [
+                    "A balanced, varied diet remains the primary and most beneficial source of essential vitamins and minerals.",
+                    "Supplements may help address specific gaps or nutritional needs, though taking higher amounts than needed does not always provide extra benefit.",
+                    "Before starting any new supplement, it is advisable to consult a doctor or pharmacist—especially if you take other medications, have chronic conditions, or are pregnant or breastfeeding.",
+                    "Always follow the recommended directions on the label and verify expiration dates and storage conditions."
+                ]
+            },
+            {
+                "id": "simple-skincare-routine",
+                "category": "skincare",
+                "date": "2026-11-28",
+                "readTime": "3",
+                "title": "Simple Steps for a Daily Skincare Routine",
+                "summary": "Learn the three core pillars: gentle cleansing, suitable moisturizing, and sun protection.",
+                "content": [
+                    "An effective skincare routine does not require dozens of products—simplicity and consistency go a long way toward supporting healthy skin.",
+                    "Start with a gentle cleanser matched to your skin type to remove impurities without causing dryness or irritation, and avoid overly hot water.",
+                    "A daily moisturizer helps support the skin barrier and comfort; lighter textures often suit oily skin while richer creams suit drier skin.",
+                    "Daily daytime sunscreen use is one of the most helpful habits for protecting skin from ongoing sun exposure."
+                ]
+            },
+            {
+                "id": "reading-prescription-label",
+                "category": "medications",
+                "date": "2026-11-20",
+                "readTime": "3",
+                "title": "What to Check on a Medicine Label Before Use",
+                "summary": "Key details on the package that help ensure safe and accurate everyday use.",
+                "content": [
+                    "Carefully reading the medicine label and included leaflet is a simple step that helps prevent common usage mistakes.",
+                    "Always confirm the product name, strength, expiration date, and timing directions such as whether to take it with or without food.",
+                    "Be mindful not to double up on products containing the same active ingredient, especially when combining cold remedies or pain relievers.",
+                    "Ask your pharmacist whenever you are unsure about dosage, timing, or how a product should be used."
+                ]
+            },
+            {
+                "id": "hydration-and-sleep",
+                "category": "wellness",
+                "date": "2026-11-12",
+                "readTime": "3",
+                "title": "Why Hydration and Regular Sleep Matter Daily",
+                "summary": "Simple lifestyle habits that support energy, focus, and overall everyday comfort.",
+                "content": [
+                    "Drinking enough water throughout the day helps keep the body hydrated and supports normal daily function, especially in warm weather or during physical activity.",
+                    "Consistent, sufficient sleep helps the body rest and recharge while positively supporting mood and concentration.",
+                    "Reducing caffeine and bright screens close to bedtime and keeping a steady sleep schedule can make winding down easier.",
+                    "Small daily wellness habits work hand in hand with regular medical guidance to support long-term well-being."
+                ]
+            },
+            {
+                "id": "sun-protection-tips",
+                "category": "skincare",
+                "date": "2026-11-04",
+                "readTime": "3",
+                "title": "Everyday Sun Protection Tips for Outdoor Activities",
+                "summary": "Practical habits for applying sunscreen and caring for skin during daytime exposure.",
+                "content": [
+                    "Frequent exposure to direct sunlight without protection can stress the skin and contribute to dryness and uneven tone over time.",
+                    "Apply an appropriate amount of sunscreen to exposed areas before heading outdoors, and reapply during extended time outside or after swimming or sweating.",
+                    "Sun protection is helpful during daytime activities year-round, not only during the summer months.",
+                    "Pairing sunscreen with shade, hats, sunglasses, and comfortable clothing offers practical everyday protection."
+                ]
+            }
+        ]
+    },
+    "privacyPage": {
+        "badge": "Data Protection",
+        "title": "Privacy Policy",
+        "subtitle": "This page explains how our pharmacy store collects, uses, and protects your information when you browse the site or submit orders and prescriptions.",
+        "breadcrumb": "Privacy Policy",
+        "lastUpdatedNote": "Last updated: This page is updated whenever store policies or data handling practices change.",
+        "sections": [
+            {
+                "id": "collected-data",
+                "title": "Information We Collect",
+                "description": "We collect only the information needed to operate your account, fulfill your orders, and review submitted prescriptions:",
+                "points": [
+                    "Account information: your name, email address, and password when creating an account or signing in.",
+                    "Order and delivery details: recipient phone number, governorate, street address, and optional customer notes.",
+                    "Prescription submission details: name, phone number, address, optional notes, and the attached file (image or PDF) when you submit a prescription.",
+                    "Basic account activity: your saved favorites list and order history linked to your account."
+                ]
+            },
+            {
+                "id": "usage",
+                "title": "How We Use Your Information",
+                "description": "The information you provide is used strictly for the following purposes:",
+                "points": [
+                    "Creating your account, managing login sessions, and supporting password recovery.",
+                    "Receiving, reviewing, preparing, and delivering your orders to the provided address.",
+                    "Allowing our pharmacist to review submitted prescriptions and contact you regarding them.",
+                    "Displaying order status, saving your favorites, and responding to customer support inquiries."
+                ]
+            },
+            {
+                "id": "account-orders",
+                "title": "Account, Orders & Contact Details",
+                "description": "You can review or update your profile details and password from your account page, and view orders or cancel pending orders prior to confirmation from the My Orders page. Phone numbers and contact details are used solely to assist you and coordinate delivery."
+            },
+            {
+                "id": "protection",
+                "title": "Data Protection & Privacy",
+                "description": "We handle your personal information responsibly, and access to order and prescription details is restricted to authorized pharmacy staff handling fulfillment and review. We always recommend keeping your password confidential and signing out on shared devices."
+            },
+            {
+                "id": "sharing",
+                "title": "Sharing Information for Order Fulfillment",
+                "description": "We do not share your personal information for unrelated commercial purposes. Only the minimum required delivery details (such as recipient name, phone number, and address) may be shared with parties responsible for fulfilling and delivering your order, or when required by applicable law."
+            },
+            {
+                "id": "cookies-storage",
+                "title": "Local Storage & Cookies",
+                "description": "This storefront does not rely on tracking cookies to store your shopping cart; the cart stays in memory for your current browsing session only. The store uses essential browser storage to keep:",
+                "points": [
+                    "Your selected language preference (Arabic or English) in Local Storage.",
+                    "Your active sign-in session (or temporary password-reset token) in Session Storage."
+                ]
+            },
+            {
+                "id": "rights-contact",
+                "title": "Your Rights & How to Contact Us",
+                "description": "You may review and request updates to your account details or ask questions about how your information is handled. For any privacy-related inquiries, please reach out through our contact channels below."
+            }
+        ]
+    },
+    "termsPage": {
+        "badge": "Usage Terms",
+        "title": "Terms of Service",
+        "subtitle": "These terms govern your use of our pharmacy storefront, including accounts, orders, delivery, and Cash on Delivery.",
+        "breadcrumb": "Terms of Service",
+        "lastUpdatedNote": "Last updated: This page is updated whenever store terms or usage policies change.",
+        "sections": [
+            {
+                "id": "acceptance",
+                "title": "Acceptance of Terms",
+                "description": "By browsing this website, creating an account, placing an order, or submitting a prescription, you agree to comply with these Terms of Service and related store policies. If you disagree with any part of these terms, please refrain from using the website."
+            },
+            {
+                "id": "account",
+                "title": "Account Creation & Credentials",
+                "description": "Placing orders, saving favorites, and tracking order history require an account with accurate, up-to-date details. You are responsible for keeping your email and password confidential and for activity occurring under your account. Please update your password or contact us promptly if you suspect unauthorized access."
+            },
+            {
+                "id": "ordering",
+                "title": "Ordering & Checkout",
+                "description": "Orders are placed through the shopping cart and checkout page after providing complete recipient and delivery details. Every order is reviewed and confirmed by the pharmacy prior to preparation and dispatch, and a pharmacist may contact you if clarification is needed."
+            },
+            {
+                "id": "pricing-availability",
+                "title": "Pricing & Product Availability",
+                "description": "Displayed prices and discounts reflect current store listings at the time of browsing, and applicable shipping fees are shown clearly before order confirmation. All products are subject to actual stock availability, and the pharmacy may contact you to adjust or decline an order if an item is unavailable."
+            },
+            {
+                "id": "payment",
+                "title": "Cash on Delivery",
+                "description": "The only payment method currently available is Cash on Delivery. You pay the total amount shown in your order summary directly upon receiving your order from the courier."
+            },
+            {
+                "id": "delivery",
+                "title": "Delivery & Receipt",
+                "description": "Orders are delivered to the areas and addresses available on the checkout form. Please ensure your phone number is active and your address is clear, and inspect your items and packaging upon receipt. For more information, please review our Shipping Policy."
+            },
+            {
+                "id": "cancellations-returns",
+                "title": "Cancellations & Returns",
+                "description": "Pending orders may be cancelled from the My Orders page before pharmacy confirmation. Returns after delivery are governed by our Returns & Refunds policy and pharmacist review to protect patient safety and product quality."
+            },
+            {
+                "id": "acceptable-use-liability",
+                "title": "Acceptable Use & Limitation of Liability",
+                "description": "You may not misuse the website, interfere with its operation, or submit false orders or information. Educational content on the storefront or Health Blog is provided for general awareness only and does not replace advice from a licensed doctor or pharmacist."
+            },
+            {
+                "id": "updates-contact",
+                "title": "Updates to These Terms & Contact",
+                "description": "The pharmacy may update these terms as needed to reflect service changes. Continued use of the website after updates are posted indicates acceptance of the revised terms. Please reach out via our contact channels for any questions regarding these terms."
+            }
+        ],
+        "relatedLinksTitle": "Related Policies",
+        "shippingLinkLabel": "Shipping Policy",
+        "returnsLinkLabel": "Returns & Refunds",
+        "privacyLinkLabel": "Privacy Policy"
     }
 }
 

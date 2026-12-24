@@ -29,6 +29,21 @@ function safeDecodeSlug(rawSlug) {
   }
 }
 
+const FOOTER_CATEGORY_ALIASES = {
+  medicine: {
+    labelKey: "categories.medicine",
+    keywords: ["medicine", "medicines", "therapeutic", "drug", "drugs", "الأدوية", "ادوية", "أدوية", "علاجية"],
+  },
+  vitamins: {
+    labelKey: "categories.vitamins",
+    keywords: ["vitamin", "vitamins", "supplement", "supplements", "فيتامين", "فيتامينات", "مكملات"],
+  },
+  skincare: {
+    labelKey: "categories.skincare",
+    keywords: ["skincare", "skin care", "skin", "بشرة", "العناية بالبشرة", "تجميل"],
+  },
+};
+
 function CategoryProductsView({ decodedSlug }) {
   const navigate = useNavigate();
   const { t, language } = useTranslation();
@@ -94,20 +109,41 @@ function CategoryProductsView({ decodedSlug }) {
     };
   }, []);
 
+  const normalizedSlug = decodedSlug.trim().toLowerCase();
+  const aliasMeta = FOOTER_CATEGORY_ALIASES[normalizedSlug] || null;
+
   const matchedCategory = useMemo(() => {
     if (!decodedSlug || categories.length === 0) return null;
     const normalized = decodedSlug.trim();
-    return (
+    const exactMatch =
       categories.find(
         (cat) =>
           (cat.slug && String(cat.slug).trim() === normalized) ||
           String(cat.id) === normalized
-      ) || null
-    );
-  }, [categories, decodedSlug]);
+      ) || null;
+    if (exactMatch) return exactMatch;
+
+    // Fallback keyword match only for known storefront footer category aliases
+    // so /categories/medicine maps to live backend categories like "therapeutic-medicines".
+    if (aliasMeta) {
+      return (
+        categories.find((cat) => {
+          const hay = [cat.slug, cat.name_ar, cat.name_en, cat.name]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          return aliasMeta.keywords.some((kw) => hay.includes(kw.toLowerCase()));
+        }) || null
+      );
+    }
+
+    return null;
+  }, [categories, decodedSlug, aliasMeta]);
 
   const categoryDisplayName = matchedCategory
     ? getCategoryName(matchedCategory)
+    : aliasMeta
+    ? t(aliasMeta.labelKey)
     : "";
 
   // Client-side filtering strictly by matched category ID (Backend has no category filter param)
@@ -199,10 +235,19 @@ function CategoryProductsView({ decodedSlug }) {
     }
   };
 
-  const handleAddToCart = (product, e) => {
+  const handleAddToCart = (product, e, qty = 1) => {
     e?.stopPropagation?.();
-    if (product.in_stock === false || product.stock === 0) return;
-    addItem(product);
+    const res = addItem(product, qty);
+    if (res && res.ok === false) {
+      if (res.reason === "out_of_stock") {
+        showToast(t("productStock.unavailableMessage"), "error");
+      } else if (res.reason === "max_stock") {
+        showToast(t("productStock.maxInCartMessage"), "error");
+      } else {
+        showToast(t("productStock.exceedsAvailableToast"), "error");
+      }
+      return;
+    }
     showToast(t("categoryPage.addedToCart"), "success");
   };
 
@@ -246,7 +291,7 @@ function CategoryProductsView({ decodedSlug }) {
             <h1 className="shop-hero-title">
               {categoriesLoading
                 ? t("categories.loading")
-                : matchedCategory
+                : categoryDisplayName
                 ? categoryDisplayName
                 : categoriesError
                 ? t("categories.errorTitle")

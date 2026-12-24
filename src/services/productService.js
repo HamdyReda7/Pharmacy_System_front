@@ -1,4 +1,5 @@
 import api from "./api";
+import { getProductStockInfo } from "../utils/productStock";
 
 // Shared in-memory cache & in-flight deduplication for public storefront products
 let cachedProducts = null;
@@ -144,13 +145,9 @@ export const mapApiProductToUI = (apiProduct) => {
   const { thumbnail, images } = resolveProductImages(apiProduct);
   const active = isProductActive(apiProduct);
 
-  // Public API may omit stock quantity; only treat stock as finite when provided
-  const rawStock =
-    apiProduct.available_quantity ?? apiProduct.quantity ?? apiProduct.stock;
-  const hasStockField =
-    rawStock !== undefined && rawStock !== null && rawStock !== "";
-  const stock = hasStockField ? toNumber(rawStock, 0) : null;
-  const inStock = hasStockField ? active && stock > 0 : active;
+  // Resolve real stock availability using shared helper (never treats min_stock_level as stock)
+  const stockInfo = getProductStockInfo(apiProduct);
+  const { stock, inStock, isOutOfStock } = stockInfo;
 
   const manufacturer = toCleanString(apiProduct.manufacturer);
   const dosageForm = toCleanString(apiProduct.dosage_form);
@@ -217,7 +214,9 @@ export const mapApiProductToUI = (apiProduct) => {
         ? toNumber(apiProduct.reviews_count, 0)
         : null,
     stock,
+    available_quantity: stock,
     in_stock: inStock,
+    is_out_of_stock: isOutOfStock,
     is_offer: hasDiscount,
     is_featured: Boolean(apiProduct.is_featured),
     is_active: active,

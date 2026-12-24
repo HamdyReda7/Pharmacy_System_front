@@ -4,20 +4,19 @@ import { useAuth } from "../../../../context/AuthContext";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   FiMenu,
-  FiGlobe,
   FiUser,
   FiChevronDown,
   FiLogOut,
 } from "react-icons/fi";
 import NotificationCenter from "../../../../components/NotificationCenter/NotificationCenter";
+import LanguageSwitcher from "../../../../components/LanguageSwitcher/LanguageSwitcher";
 import "./Navbar.css";
 
 export default function Navbar({ toggleMobileSidebar }) {
-  const { t, language, toggleLanguage } = useTranslation();
+  const { t } = useTranslation();
   const { user, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
-  const isRTL = language === "ar";
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [avatarError, setAvatarError] = useState(false);
@@ -107,19 +106,7 @@ export default function Navbar({ toggleMobileSidebar }) {
 
       {/* Right Section: Language Pill & Admin Dropdown */}
       <div className="navbar-right">
-        {/* Improved Language Toggle Pill */}
-        <button
-          type="button"
-          className="navbar-lang-pill"
-          onClick={toggleLanguage}
-          aria-label="Toggle language"
-          title={isRTL ? "Switch to English" : "التبديل إلى العربية"}
-        >
-          <FiGlobe size={16} />
-          <span className="lang-pill-text">
-            {isRTL ? "EN" : "العربية"}
-          </span>
-        </button>
+        <LanguageSwitcher />
 
         {/* Notifications Bell & Popover */}
         <NotificationCenter showViewAll />

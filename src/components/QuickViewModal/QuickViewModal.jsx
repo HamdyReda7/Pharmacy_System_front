@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useCart } from "../../context/CartContext";
+import useTranslation from "../../hooks/useTranslation";
 import {
   FiX,
   FiShoppingBag,
@@ -15,6 +16,7 @@ import {
 import "./QuickViewModal.css";
 import { PRODUCT_FALLBACK_IMAGE } from "../../services/productService";
 import { resolveProductDescription } from "../../utils/productDescription";
+import { getProductStockInfo } from "../../utils/productStock";
 
 export default function QuickViewModal({
   product,
@@ -25,7 +27,8 @@ export default function QuickViewModal({
   onAddToCart,
   onClose
 }) {
-  const { addItem } = useCart();
+  const { getItemQuantity } = useCart();
+  const { t: globalT } = useTranslation();
   const [activeProduct, setActiveProduct] = useState(product);
   const [modalActiveImageIdx, setModalActiveImageIdx] = useState(0);
   const [selectedSizeIdx, setSelectedSizeIdx] = useState(0);
@@ -169,15 +172,23 @@ export default function QuickViewModal({
 
   // Add to Cart Coordination with Quantities
   const handleAddToCartClick = (e) => {
-    if (activeProduct.in_stock === false || activeProduct.stock === 0) return;
+    const info = getProductStockInfo(activeProduct);
+    if (info.isOutOfStock) return;
 
-    // Incremental addition of items (quantity - 1) directly using react-use-cart
-    if (quantity > 1) {
-      addItem(activeProduct, quantity - 1);
+    const alreadyInCart = getItemQuantity(activeProduct.id);
+    const remaining = info.hasStockCount ? Math.max(0, info.stock - alreadyInCart) : Infinity;
+    const qtyToAdd = info.hasStockCount ? Math.min(quantity, remaining) : quantity;
+
+    if (qtyToAdd <= 0) {
+      onAddToCart(activeProduct, e, 1);
+      return;
     }
 
-    // Call page-specific handler for final unit addition & success toast trigger
-    onAddToCart(activeProduct, e);
+    onAddToCart(activeProduct, e, qtyToAdd);
+    if (info.hasStockCount) {
+      const nextRemaining = Math.max(0, remaining - qtyToAdd);
+      setQuantity(Math.max(1, Math.min(quantity, nextRemaining || 1)));
+    }
   };
 
   // Local Translations Helper
@@ -191,6 +202,9 @@ export default function QuickViewModal({
         currency: "EGP",
         inStock: "In Stock",
         outOfStock: "Out of Stock",
+        unavailableMessage: "This product is currently unavailable.",
+        maxInCartMessage: "You already have the maximum available quantity ({count}) in your cart.",
+        availableRemaining: "Available to add: {count}",
         addToCart: "Add to Cart",
         off: "OFF",
         overview: "Product Overview",
@@ -209,6 +223,9 @@ export default function QuickViewModal({
         currency: "ج.م",
         inStock: "متوفر",
         outOfStock: "نفذت الكمية",
+        unavailableMessage: "هذا المنتج غير متوفر حاليًا.",
+        maxInCartMessage: "لديك بالفعل أقصى كمية متاحة ({count}) في السلة.",
+        availableRemaining: "المتاح إضافته: {count}",
         addToCart: "أضف إلى السلة",
         off: "خصم",
         overview: "نظرة عامة على المنتج",
@@ -266,8 +283,13 @@ export default function QuickViewModal({
   const displayImages = activeProduct.images?.length ? activeProduct.images : [activeProduct.thumbnail || PRODUCT_FALLBACK_IMAGE];
   const activeImage = displayImages[modalActiveImageIdx] || activeProduct.thumbnail || PRODUCT_FALLBACK_IMAGE;
   const hasDiscount = Boolean(activeProduct.has_discount);
-  const hasStockCount = activeProduct.stock !== null && activeProduct.stock !== undefined;
-  const inStock = activeProduct.in_stock ?? (hasStockCount ? activeProduct.stock > 0 : true);
+  const stockInfo = getProductStockInfo(activeProduct);
+  const { hasStockCount, stock, inStock, isOutOfStock } = stockInfo;
+  const inCartQty = getItemQuantity(activeProduct.id);
+  const remainingStock = hasStockCount ? Math.max(0, stock - inCartQty) : Infinity;
+  const isMaxInCart = inStock && hasStockCount && remainingStock <= 0;
+  const maxSelectableQty = hasStockCount ? Math.max(1, remainingStock) : Infinity;
+  const effectiveQty = Math.min(quantity, maxSelectableQty);
   const { text: productDescription, dir: descriptionDir } = resolveProductDescription(activeProduct, language);
 
   const handleImageError = (e) => {
@@ -325,6 +347,11 @@ export default function QuickViewModal({
               {hasDiscount && activeProduct.discount_percentage > 0 && (
                 <span className="modal-discount-badge">
                   {activeProduct.discount_percentage}% {t("off")}
+                </span>
+              )}
+              {isOutOfStock && (
+                <span className="out-of-stock-image-badge" role="status">
+                  {globalT("productStock.outOfStock")}
                 </span>
               )}
             </div>
@@ -400,13 +427,21 @@ export default function QuickViewModal({
               </div>
 
               <span className={`stock-indicator ${inStock ? "in-stock" : "out-of-stock"}`}>
-                {inStock
-                  ? hasStockCount
-                    ? `${t("inStock")} (${activeProduct.stock})`
-                    : t("inStock")
-                  : t("outOfStock")}
+                {inStock ? globalT("productStock.inStock") : globalT("productStock.outOfStock")}
               </span>
             </div>
+
+            {isOutOfStock && (
+              <div className="modal-stock-alert" role="alert">
+                {globalT("productStock.unavailableMessage")}
+              </div>
+            )}
+
+            {isMaxInCart && (
+              <div className="modal-stock-alert is-warning" role="status">
+                {globalT("productStock.maxInCartMessage")}
+              </div>
+            )}
 
             {/* Sizes Selection Row */}
             {activeProduct.sizes && activeProduct.sizes.length > 0 && (
@@ -433,16 +468,20 @@ export default function QuickViewModal({
                 <button
                   className="qty-btn"
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  disabled={quantity <= 1 || !inStock}
+                  disabled={effectiveQty <= 1 || !inStock || isMaxInCart}
                   aria-label="Decrease quantity"
                 >
                   <FiMinus />
                 </button>
-                <span className="qty-input">{quantity}</span>
+                <span className="qty-input">{effectiveQty}</span>
                 <button
                   className="qty-btn"
-                  onClick={() => setQuantity((q) => q + 1)}
-                  disabled={!inStock || (hasStockCount && quantity >= activeProduct.stock)}
+                  onClick={() =>
+                    setQuantity((q) =>
+                      hasStockCount ? Math.min(maxSelectableQty, q + 1) : q + 1
+                    )
+                  }
+                  disabled={!inStock || isMaxInCart || (hasStockCount && effectiveQty >= remainingStock)}
                   aria-label="Increase quantity"
                 >
                   <FiPlus />
@@ -466,10 +505,10 @@ export default function QuickViewModal({
               <button
                 className="modal-add-to-cart-btn"
                 onClick={handleAddToCartClick}
-                disabled={!inStock}
+                disabled={!inStock || isMaxInCart}
               >
                 <FiShoppingBag size={20} />
-                <span>{t("addToCart")}</span>
+                <span>{!inStock ? globalT("productStock.outOfStock") : t("addToCart")}</span>
               </button>
 
               <button

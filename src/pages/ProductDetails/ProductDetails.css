@@ -338,6 +338,33 @@
   border: 1px solid rgba(156, 163, 175, 0.2);
 }
 
+.product-stock-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  color: #b91c1c;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: start;
+}
+
+.product-stock-alert.is-warning {
+  background-color: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #b45309;
+}
+
+.product-stock-hint {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-block-end: 4px;
+}
+
 /* Controls */
 .product-controls-row {
   display: flex;

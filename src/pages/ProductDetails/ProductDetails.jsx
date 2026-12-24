@@ -7,6 +7,7 @@ import Footer from "../../components/Footer/Footer";
 import useTranslation from "../../hooks/useTranslation";
 import { productService, PRODUCT_FALLBACK_IMAGE } from "../../services/productService";
 import { resolveProductDescription } from "../../utils/productDescription";
+import { getProductStockInfo } from "../../utils/productStock";
 import {
   FiArrowLeft,
   FiArrowRight,
@@ -27,7 +28,7 @@ export default function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { language, t: globalT } = useTranslation();
-  const { addItem } = useCart();
+  const { addItem, getItemQuantity } = useCart();
   const { isFavorite, isPending, toggleWishlist } = useWishlist();
 
   const [activeProduct, setActiveProduct] = useState(null);
@@ -149,15 +150,38 @@ export default function ProductDetails() {
   };
 
   const handleAddToCartClick = () => {
-    if (!activeProduct || activeProduct.in_stock === false || activeProduct.stock === 0) return;
-    if (quantity > 1) {
-      addItem(activeProduct, quantity - 1);
+    if (!activeProduct) return;
+    const info = getProductStockInfo(activeProduct);
+    if (info.isOutOfStock) {
+      showToast(globalT("productStock.unavailableMessage"), "error");
+      return;
     }
-    addItem(activeProduct);
+    const alreadyInCart = getItemQuantity(activeProduct.id);
+    const remaining = info.hasStockCount ? Math.max(0, info.stock - alreadyInCart) : Infinity;
+    if (info.hasStockCount && remaining <= 0) {
+      showToast(globalT("productStock.maxInCartMessage"), "error");
+      return;
+    }
+    const qtyToAdd = info.hasStockCount ? Math.min(quantity, remaining) : quantity;
+    const res = addItem(activeProduct, qtyToAdd);
+    if (res && res.ok === false) {
+      if (res.reason === "out_of_stock") {
+        showToast(globalT("productStock.unavailableMessage"), "error");
+      } else if (res.reason === "max_stock") {
+        showToast(globalT("productStock.maxInCartMessage"), "error");
+      } else {
+        showToast(globalT("productStock.exceedsAvailableToast"), "error");
+      }
+      return;
+    }
+    if (info.hasStockCount) {
+      const nextRemaining = Math.max(0, remaining - qtyToAdd);
+      setQuantity(Math.max(1, Math.min(quantity, nextRemaining || 1)));
+    }
     showToast(globalT("categoryPage.addedToCart"), "success");
   };
 
-  const t = (key) => {
+  const t = (key, params = {}) => {
     const translations = {
       en: {
         back: "Back",
@@ -169,6 +193,10 @@ export default function ProductDetails() {
         unavailable: "Unavailable",
         inStock: "In Stock",
         outOfStock: "Out of Stock",
+        unavailableMessage: "This product is currently unavailable.",
+        maxInCartMessage: "You already have the maximum available quantity ({count}) in your cart.",
+        maxStockToast: "Only {count} unit(s) available in stock.",
+        availableRemaining: "Available to add: {count}",
         addToCart: "Add to Cart",
         currency: "EGP",
         off: "OFF",
@@ -196,7 +224,11 @@ export default function ProductDetails() {
         available: "متوفر",
         unavailable: "غير متوفر",
         inStock: "في المخزن",
-        outOfStock: "غير متوفر",
+        outOfStock: "نفذت الكمية",
+        unavailableMessage: "هذا المنتج غير متوفر حاليًا.",
+        maxInCartMessage: "لديك بالفعل أقصى كمية متاحة ({count}) في السلة.",
+        maxStockToast: "الكمية المتاحة في المخزون {count} فقط.",
+        availableRemaining: "المتاح إضافته: {count}",
         addToCart: "أضف إلى السلة",
         currency: "ج.م",
         off: "خصم",
@@ -216,7 +248,11 @@ export default function ProductDetails() {
         linkCopied: "تم نسخ الرابط!"
       }
     };
-    return translations[language]?.[key] || translations["en"][key] || key;
+    let text = translations[language]?.[key] || translations["en"][key] || key;
+    Object.keys(params).forEach((pKey) => {
+      text = text.replace(`{${pKey}}`, params[pKey]);
+    });
+    return text;
   };
 
   const getCategory = (prod, lang) => {
@@ -260,8 +296,17 @@ export default function ProductDetails() {
   const displayImages = activeProduct?.images?.length ? activeProduct.images : activeProduct ? [activeProduct.thumbnail || PRODUCT_FALLBACK_IMAGE] : [];
   const activeImage = activeProduct ? (displayImages[modalActiveImageIdx] || activeProduct.thumbnail || PRODUCT_FALLBACK_IMAGE) : "";
   const hasDiscount = Boolean(activeProduct?.has_discount);
-  const hasStockCount = activeProduct?.stock !== null && activeProduct?.stock !== undefined;
-  const inStock = activeProduct ? (activeProduct.in_stock ?? (hasStockCount ? activeProduct.stock > 0 : true)) : false;
+  const stockInfo = activeProduct
+    ? getProductStockInfo(activeProduct)
+    : { hasStockCount: false, stock: null, inStock: false, isOutOfStock: true };
+  const hasStockCount = stockInfo.hasStockCount;
+  const inStock = stockInfo.inStock;
+  const isOutOfStock = stockInfo.isOutOfStock;
+  const inCartQty = activeProduct ? getItemQuantity(activeProduct.id) : 0;
+  const remainingStock = hasStockCount ? Math.max(0, stockInfo.stock - inCartQty) : Infinity;
+  const isMaxInCart = inStock && hasStockCount && remainingStock <= 0;
+  const maxSelectableQty = hasStockCount ? Math.max(1, remainingStock) : Infinity;
+  const effectiveQty = Math.min(quantity, maxSelectableQty);
   const productName = activeProduct?.name?.[language] || activeProduct?.name?.en || activeProduct?.name?.ar || "";
   const { text: productDescription, dir: descriptionDir } = resolveProductDescription(activeProduct, language);
 
@@ -331,6 +376,11 @@ export default function ProductDetails() {
                       {activeProduct.discount_percentage}% {t("off")}
                     </span>
                   )}
+                  {isOutOfStock && (
+                    <span className="out-of-stock-image-badge" role="status">
+                      {globalT("productStock.outOfStock")}
+                    </span>
+                  )}
                 </div>
 
                 {/* Thumbnails Row */}
@@ -393,13 +443,30 @@ export default function ProductDetails() {
                 {/* Badges Box: Availability & Status */}
                 <div className="product-badges-row">
                   <span className={`badge-pill ${inStock ? "in-stock" : "out-of-stock"}`}>
-                    {inStock ? t("inStock") : t("outOfStock")}
+                    {inStock ? globalT("productStock.inStock") : globalT("productStock.outOfStock")}
                   </span>
                   
-                  <span className={`badge-pill ${activeProduct.status ? "status-active" : "status-inactive"}`}>
-                    {activeProduct.status ? t("available") : t("unavailable")}
-                  </span>
+                  {!isOutOfStock && (
+                    <span className={`badge-pill ${activeProduct.status ? "status-active" : "status-inactive"}`}>
+                      {activeProduct.status ? t("available") : t("unavailable")}
+                    </span>
+                  )}
                 </div>
+
+                {/* Stock availability alert message */}
+                {isOutOfStock && (
+                  <div className="product-stock-alert" role="alert">
+                    <FiAlertCircle size={18} />
+                    <span>{globalT("productStock.unavailableMessage")}</span>
+                  </div>
+                )}
+
+                {isMaxInCart && (
+                  <div className="product-stock-alert is-warning" role="alert">
+                    <FiAlertCircle size={18} />
+                    <span>{globalT("productStock.maxInCartMessage")}</span>
+                  </div>
+                )}
 
                 {/* Quantity Controls Row */}
                 <div className="product-controls-row">
@@ -407,16 +474,20 @@ export default function ProductDetails() {
                     <button
                       className="qty-btn"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      disabled={quantity <= 1 || !inStock}
+                      disabled={effectiveQty <= 1 || !inStock || isMaxInCart}
                       aria-label="Decrease quantity"
                     >
                       <FiMinus />
                     </button>
-                    <span className="qty-input">{quantity}</span>
+                    <span className="qty-input">{isOutOfStock ? 0 : effectiveQty}</span>
                     <button
                       className="qty-btn"
-                      onClick={() => setQuantity((q) => q + 1)}
-                      disabled={!inStock || (hasStockCount && quantity >= activeProduct.stock)}
+                      onClick={() =>
+                        setQuantity((q) =>
+                          hasStockCount ? Math.min(remainingStock, q + 1) : q + 1
+                        )
+                      }
+                      disabled={!inStock || isMaxInCart || (hasStockCount && effectiveQty >= remainingStock)}
                       aria-label="Increase quantity"
                     >
                       <FiPlus />
@@ -426,10 +497,10 @@ export default function ProductDetails() {
                   <button
                     className="product-add-to-cart-btn"
                     onClick={handleAddToCartClick}
-                    disabled={!inStock}
+                    disabled={!inStock || isMaxInCart}
                   >
                     <FiShoppingBag size={20} />
-                    <span>{t("addToCart")}</span>
+                    <span>{isOutOfStock ? globalT("productStock.outOfStock") : t("addToCart")}</span>
                   </button>
 
                   <button
@@ -526,12 +597,6 @@ export default function ProductDetails() {
                           {activeProduct.status ? t("available") : t("unavailable")}
                         </span>
                       </div>
-                      {hasStockCount && (
-                        <div className="info-grid-row">
-                          <span className="info-label">{t("quantity")}</span>
-                          <span className="info-value">{activeProduct.stock}</span>
-                        </div>
-                      )}
                       {activeProduct.created_at && (
                         <div className="info-grid-row">
                           {/* <span className="info-label">{t("createdDate")}</span> */}

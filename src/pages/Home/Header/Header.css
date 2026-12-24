@@ -402,24 +402,6 @@
   outline: none;
 }
 
-.bento-whatsapp-btn {
-  background-color: #25D366;
-  color: var(--text-white);
-  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
-}
-
-.bento-whatsapp-btn:hover {
-  background-color: #1EBE5D;
-  color: var(--text-white);
-  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.38);
-  transform: translateY(-2px);
-}
-
-.bento-whatsapp-btn:focus-visible {
-  outline: 2px solid #1EBE5D;
-  outline-offset: 2px;
-}
-
 .bento-consult-btn:hover {
   background-color: var(--primary-hover);
   box-shadow: 0 6px 16px rgba(36, 43, 54, 0.25);
@@ -427,6 +409,32 @@
 }
 
 .bento-consult-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.bento-consult-btn.bento-whatsapp-btn {
+  background-color: #25d366;
+  color: var(--text-white, #ffffff);
+  box-shadow: none;
+}
+
+.bento-consult-btn.bento-whatsapp-btn:hover,
+.bento-consult-btn.bento-whatsapp-btn:focus {
+  background-color: #1ebe5d;
+  color: var(--text-white, #ffffff);
+  box-shadow: 0 6px 14px rgba(37, 211, 102, 0.28);
+  transform: translateY(-2px);
+}
+
+.bento-consult-btn.bento-whatsapp-btn:focus-visible {
+  outline: 2px solid #1ebe5d;
+  outline-offset: 2px;
+}
+
+.bento-consult-btn.bento-whatsapp-btn:active {
+  background-color: #1ebe5d;
+  color: var(--text-white, #ffffff);
+  box-shadow: 0 4px 10px rgba(37, 211, 102, 0.24);
   transform: translateY(0) scale(0.98);
 }
 

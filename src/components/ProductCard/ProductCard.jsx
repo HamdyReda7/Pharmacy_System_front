@@ -1,5 +1,7 @@
 import { FiEye, FiShoppingBag, FiStar, FiHeart as FiHeartOutline } from "react-icons/fi";
+import useTranslation from "../../hooks/useTranslation";
 import { PRODUCT_FALLBACK_IMAGE } from "../../services/productService";
+import { getProductStockInfo } from "../../utils/productStock";
 
 export default function ProductCard({
   product,
@@ -10,9 +12,9 @@ export default function ProductCard({
   onQuickView,
   onAddToCart
 }) {
+  const { t } = useTranslation();
   const hasDiscount = Boolean(product.has_discount);
-  const hasStockCount = product.stock !== null && product.stock !== undefined;
-  const inStock = product.in_stock ?? (hasStockCount ? product.stock > 0 : true);
+  const { inStock, isOutOfStock } = getProductStockInfo(product);
 
   const renderStars = (rating) => {
     const stars = [];
@@ -66,7 +68,7 @@ export default function ProductCard({
   };
 
   return (
-    <article className="product-card">
+    <article className={`product-card ${isOutOfStock ? "is-out-of-stock" : ""}`}>
       {/* Card Badges */}
       <div className="card-header-actions">
         <div className="badge-container">
@@ -119,6 +121,11 @@ export default function ProductCard({
           loading="lazy"
           onError={handleImageError}
         />
+        {isOutOfStock && (
+          <span className="out-of-stock-image-badge" role="status">
+            {t("productStock.outOfStock")}
+          </span>
+        )}
         <div className="card-quick-overlay">
           <button className="quick-view-hover-btn" onClick={(e) => onQuickView(product, e)}>
             <FiEye />
@@ -172,15 +179,11 @@ export default function ProductCard({
           <div className="stock-box">
             {inStock ? (
               <span className="stock-status in-stock">
-                {hasStockCount
-                  ? `${language === "ar" ? "متوفر" : "In Stock"} (${product.stock})`
-                  : language === "ar"
-                  ? "متوفر"
-                  : "In Stock"}
+                {t("productStock.inStock")}
               </span>
             ) : (
               <span className="stock-status out-of-stock">
-                {language === "ar" ? "غير متوفر" : "Out of Stock"}
+                {t("productStock.outOfStock")}
               </span>
             )}
           </div>
@@ -194,7 +197,13 @@ export default function ProductCard({
             disabled={!inStock}
           >
             <FiShoppingBag />
-            <span>{language === "ar" ? "أضف إلى السلة" : "Add to Cart"}</span>
+            <span>
+              {!inStock
+                ? t("productStock.outOfStock")
+                : language === "ar"
+                ? "أضف إلى السلة"
+                : "Add to Cart"}
+            </span>
           </button>
           <button
             className="btn-view-details secondary-action-btn"

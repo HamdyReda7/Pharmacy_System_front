@@ -6,6 +6,7 @@ import {
   FiArrowLeft,
   FiArrowRight,
   FiCalendar,
+  FiCheckCircle,
   FiCreditCard,
   FiDollarSign,
   FiFilePlus,
@@ -21,12 +22,27 @@ import { useAuth } from "../../../context/AuthContext";
 import useTranslation from "../../../hooks/useTranslation";
 import { getTranslatedRoleLabel } from "../../../utils/roleRedirect";
 import { cashierDashboardService } from "../../../services/cashierDashboardService";
+import { cashierInvoiceService } from "../../../services/cashierInvoiceService";
+import {
+  formatDeliveryOrderDate,
+  formatDeliveryOrderMoney,
+  getDeliveryOrderStatusMeta,
+} from "../admin/DeliveryOrders/deliveryOrderHelpers";
+import {
+  canIssueDeliveryOrderInvoice,
+  filterIssuableDeliveryOrders,
+} from "./Invoices/cashierInvoiceHelpers";
+import CashierToast from "./components/CashierToast";
+import IssueDeliveryInvoiceModal from "./DeliveryOrders/IssueDeliveryInvoiceModal";
 import {
   CASHIER_DASHBOARD_PERIODS,
   computeCashierPeriodMetrics,
   validateCustomDateRange,
 } from "./cashierDashboardHelpers";
+import "./DeliveryOrders/CashierDeliveryOrders.css";
 import "./CashierDashboard.css";
+
+const MAX_PENDING_DELIVERY_ORDERS = 5;
 
 const PERIOD_OPTIONS = [
   { key: CASHIER_DASHBOARD_PERIODS.TODAY, labelKey: "cashierDashboard.periodToday" },
@@ -51,8 +67,28 @@ export default function CashierDashboard() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
+  const [deliveryOrders, setDeliveryOrders] = useState([]);
+  const [ordersLoading, setOrdersLoading] = useState(true);
+  const [ordersError, setOrdersError] = useState("");
+  const [issueTarget, setIssueTarget] = useState(null);
+  const [isIssueOpen, setIsIssueOpen] = useState(false);
+  const [toast, setToast] = useState(null);
+  const toastTimerRef = useRef(null);
   const requestSeqRef = useRef(0);
+  const ordersSeqRef = useRef(0);
   const languageRef = useRef(language);
+
+  const showToast = (message, type = "success") => {
+    clearTimeout(toastTimerRef.current);
+    setToast({ message, type });
+    toastTimerRef.current = setTimeout(() => {
+      setToast(null);
+    }, 4000);
+  };
+
+  useEffect(() => {
+    return () => clearTimeout(toastTimerRef.current);
+  }, []);
 
   useEffect(() => {
     languageRef.current = language;
@@ -103,12 +139,96 @@ export default function CashierDashboard() {
     [token, t]
   );
 
+  const loadDeliveryOrders = useCallback(
+    async (silent = false) => {
+      const seq = ++ordersSeqRef.current;
+      if (!token) {
+        setDeliveryOrders([]);
+        setOrdersLoading(false);
+        return;
+      }
+
+      if (!silent) setOrdersLoading(true);
+      setOrdersError("");
+
+      try {
+        const res = await cashierInvoiceService.getAllDeliveryOrders(
+          token,
+          languageRef.current
+        );
+        if (seq !== ordersSeqRef.current) return;
+        const list = Array.isArray(res?.orders) ? res.orders : [];
+        setDeliveryOrders(list);
+      } catch (err) {
+        if (seq !== ordersSeqRef.current) return;
+        console.error("Failed to load cashier delivery orders:", err);
+        setOrdersError(
+          err?.response?.data?.message ||
+            t("cashierDashboard.pendingOrdersError")
+        );
+      } finally {
+        if (seq === ordersSeqRef.current) {
+          setOrdersLoading(false);
+        }
+      }
+    },
+    [token, t]
+  );
+
   useEffect(() => {
-    const p = Promise.resolve().then(() => loadStats(false));
+    const p = Promise.resolve().then(() => {
+      loadStats(false);
+      loadDeliveryOrders(false);
+    });
     return () => {
       void p;
     };
-  }, [loadStats]);
+  }, [loadStats, loadDeliveryOrders]);
+
+  const pendingDeliveryOrders = useMemo(() => {
+    const issuable = filterIssuableDeliveryOrders(deliveryOrders);
+    return [...issuable].sort((a, b) => {
+      const ta = new Date(a?.created_at || 0).getTime() || 0;
+      const tb = new Date(b?.created_at || 0).getTime() || 0;
+      if (tb !== ta) return tb - ta;
+      return (Number(b?.id) || 0) - (Number(a?.id) || 0);
+    });
+  }, [deliveryOrders]);
+
+  const latestPendingOrders = useMemo(
+    () => pendingDeliveryOrders.slice(0, MAX_PENDING_DELIVERY_ORDERS),
+    [pendingDeliveryOrders]
+  );
+
+  const handleOpenIssueModal = (order) => {
+    if (!canIssueDeliveryOrderInvoice(order)) return;
+    setIssueTarget(order);
+    setIsIssueOpen(true);
+  };
+
+  const handleIssueSuccess = (issuedInvoice, updatedOrder, originalOrder) => {
+    setIsIssueOpen(false);
+    setIssueTarget(null);
+
+    const targetId = updatedOrder?.id ?? originalOrder?.id;
+    setDeliveryOrders((prev) =>
+      prev.map((ord) => {
+        if (String(ord.id) !== String(targetId)) return ord;
+        return {
+          ...ord,
+          ...(updatedOrder || {}),
+          status: updatedOrder?.status || "invoiced",
+          invoice_id:
+            updatedOrder?.invoice_id ?? issuedInvoice?.id ?? ord.invoice_id,
+          invoice: issuedInvoice || updatedOrder?.invoice || ord.invoice,
+        };
+      })
+    );
+
+    showToast(t("cashierDeliveryOrdersPage.issueSuccess"), "success");
+    loadDeliveryOrders(true);
+    loadStats(true);
+  };
 
   const metrics = useMemo(
     () =>
@@ -297,7 +417,10 @@ export default function CashierDashboard() {
             <button
               type="button"
               className="dashboard-refresh-btn"
-              onClick={() => loadStats(true)}
+              onClick={() => {
+                loadStats(true);
+                loadDeliveryOrders(false);
+              }}
               disabled={loading || refreshing}
             >
               <FiRefreshCw
@@ -451,6 +574,214 @@ export default function CashierDashboard() {
         )}
       </section>
 
+      {/* Pending Delivery Orders Needing Invoice Section */}
+      <section
+        className="dashboard-section-block cashier-pending-section"
+        aria-label={t("cashierDashboard.pendingDeliveryTitle")}
+      >
+        <div className="cashier-pending-header">
+          <div className="cashier-pending-heading-group">
+            <div className="cashier-pending-title-row">
+              <h2 className="dashboard-section-heading">
+                {t("cashierDashboard.pendingDeliveryTitle")}
+              </h2>
+              {!ordersLoading && !ordersError && pendingDeliveryOrders.length > 0 && (
+                <span className="cashier-pending-count-pill">
+                  {t("cashierDashboard.pendingDeliveryCount").replace(
+                    "{count}",
+                    String(pendingDeliveryOrders.length)
+                  )}
+                </span>
+              )}
+            </div>
+            <p className="cashier-pending-subtitle">
+              {t("cashierDashboard.pendingDeliverySubtitle")}
+            </p>
+          </div>
+
+          <Link
+            to="/cashier-dashboard/delivery-orders"
+            className="cashier-pending-view-all-link"
+          >
+            <span>{t("cashierDashboard.viewAllDeliveryOrders")}</span>
+            <ArrowIcon size={15} />
+          </Link>
+        </div>
+
+        <div className="cashier-pending-card">
+          {ordersLoading && (
+            <div className="cashier-pending-state">
+              <FiActivity size={28} className="loading-icon animate-spin" />
+              <p>{t("cashierDashboard.loadingPendingOrders")}</p>
+            </div>
+          )}
+
+          {!ordersLoading && ordersError && (
+            <div className="cashier-stats-error-card" role="alert">
+              <div className="cashier-stats-error-icon">
+                <FiAlertCircle size={24} />
+              </div>
+              <div className="cashier-stats-error-body">
+                <h3>{t("cashierDashboard.pendingOrdersError")}</h3>
+                <p>{ordersError}</p>
+              </div>
+              <button
+                type="button"
+                className="dashboard-preset-btn active"
+                onClick={() => loadDeliveryOrders(false)}
+              >
+                {t("cashierDashboard.retry")}
+              </button>
+            </div>
+          )}
+
+          {!ordersLoading && !ordersError && latestPendingOrders.length === 0 && (
+            <div className="cashier-pending-empty">
+              <span className="cashier-pending-empty-icon" aria-hidden="true">
+                <FiCheckCircle size={28} />
+              </span>
+              <h3>{t("cashierDashboard.emptyPendingTitle")}</h3>
+              <p>{t("cashierDashboard.emptyPendingDesc")}</p>
+            </div>
+          )}
+
+          {!ordersLoading && !ordersError && latestPendingOrders.length > 0 && (
+            <>
+              {/* Desktop Table View */}
+              <div className="cashier-pending-table-wrap">
+                <table className="cashier-pending-table">
+                  <thead>
+                    <tr>
+                      <th>{t("cashierDashboard.colOrderNumber")}</th>
+                      <th>{t("cashierDashboard.colCustomer")}</th>
+                      <th>{t("cashierDashboard.colDate")}</th>
+                      <th>{t("cashierDashboard.colTotal")}</th>
+                      <th>{t("cashierDashboard.colOrderStatus")}</th>
+                      <th>{t("cashierDashboard.colInvoiceStatus")}</th>
+                      <th>{t("cashierDashboard.colAction")}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {latestPendingOrders.map((order) => {
+                      const statusMeta = getDeliveryOrderStatusMeta(order.status, t);
+                      const customerName =
+                        order.customer_name || order.customer?.name || "—";
+                      return (
+                        <tr key={order.id}>
+                          <td>
+                            <span className="cashier-pending-order-num" dir="ltr">
+                              {order.order_number || `#${order.id}`}
+                            </span>
+                          </td>
+                          <td className="cashier-pending-customer">{customerName}</td>
+                          <td className="cashier-pending-nowrap">
+                            {formatDeliveryOrderDate(order.created_at, isRTL, true)}
+                          </td>
+                          <td className="cashier-pending-amount">
+                            {formatDeliveryOrderMoney(order.total_amount, currency)}
+                          </td>
+                          <td>
+                            <span
+                              className={`delivery-status-badge ${statusMeta.badgeClass}`}
+                            >
+                              {statusMeta.label}
+                            </span>
+                          </td>
+                          <td>
+                            <span className="cashier-needs-invoice-badge">
+                              <FiAlertCircle size={13} aria-hidden="true" />
+                              <span>{t("cashierDashboard.needsInvoiceBadge")}</span>
+                            </span>
+                          </td>
+                          <td className="cashier-pending-nowrap">
+                            <button
+                              type="button"
+                              className="cashier-issue-inline-btn"
+                              onClick={() => handleOpenIssueModal(order)}
+                            >
+                              <FiFilePlus size={14} aria-hidden="true" />
+                              <span>{t("cashierDashboard.createInvoiceAction")}</span>
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Mobile / Tablet Card View */}
+              <div className="cashier-pending-mobile-list">
+                {latestPendingOrders.map((order) => {
+                  const statusMeta = getDeliveryOrderStatusMeta(order.status, t);
+                  const customerName =
+                    order.customer_name || order.customer?.name || "—";
+                  return (
+                    <article key={order.id} className="cashier-pending-mobile-card">
+                      <div className="cashier-pending-mobile-top">
+                        <span className="cashier-pending-order-num" dir="ltr">
+                          {order.order_number || `#${order.id}`}
+                        </span>
+                        <span className="cashier-needs-invoice-badge">
+                          <FiAlertCircle size={13} aria-hidden="true" />
+                          <span>{t("cashierDashboard.needsInvoiceBadge")}</span>
+                        </span>
+                      </div>
+
+                      <div className="cashier-pending-mobile-grid">
+                        <div>
+                          <span className="cashier-pending-meta-label">
+                            {t("cashierDashboard.colCustomer")}
+                          </span>
+                          <span className="cashier-pending-meta-value">
+                            {customerName}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="cashier-pending-meta-label">
+                            {t("cashierDashboard.colTotal")}
+                          </span>
+                          <span className="cashier-pending-amount">
+                            {formatDeliveryOrderMoney(order.total_amount, currency)}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="cashier-pending-meta-label">
+                            {t("cashierDashboard.colDate")}
+                          </span>
+                          <span className="cashier-pending-meta-value">
+                            {formatDeliveryOrderDate(order.created_at, isRTL, true)}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="cashier-pending-meta-label">
+                            {t("cashierDashboard.colOrderStatus")}
+                          </span>
+                          <span
+                            className={`delivery-status-badge ${statusMeta.badgeClass}`}
+                          >
+                            {statusMeta.label}
+                          </span>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        className="cashier-issue-inline-btn is-full"
+                        onClick={() => handleOpenIssueModal(order)}
+                      >
+                        <FiFilePlus size={15} aria-hidden="true" />
+                        <span>{t("cashierDashboard.createInvoiceAction")}</span>
+                      </button>
+                    </article>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </div>
+      </section>
+
       {/* Quick Actions to Cashier Invoices (Offline & Delivery Collections) */}
       <section className="cashier-quick-grid">
         <div className="cashier-quick-card">
@@ -493,6 +824,20 @@ export default function CashierDashboard() {
           </Link>
         </div>
       </section>
+
+      <IssueDeliveryInvoiceModal
+        order={issueTarget}
+        isOpen={isIssueOpen}
+        onClose={() => {
+          setIsIssueOpen(false);
+          setIssueTarget(null);
+        }}
+        onSuccess={handleIssueSuccess}
+        token={token}
+        language={language}
+      />
+
+      <CashierToast toast={toast} onClose={() => setToast(null)} />
     </div>
   );
 }

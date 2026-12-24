@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import useTranslation from "../../hooks/useTranslation";
@@ -6,7 +6,8 @@ import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../../context/CartContext";
 import { useAuth } from "../../context/AuthContext";
 import { usePublicPharmacy } from "../../context/PublicPharmacyContext";
-import { PRODUCT_FALLBACK_IMAGE } from "../../services/productService";
+import { productService, PRODUCT_FALLBACK_IMAGE } from "../../services/productService";
+import { getProductStockInfo } from "../../utils/productStock";
 import "./Card.css";
 import {
   FiTrash2,
@@ -15,7 +16,8 @@ import {
   FiShoppingBag,
   FiArrowLeft,
   FiCheckCircle,
-  FiRefreshCw
+  FiRefreshCw,
+  FiAlertCircle
 } from "react-icons/fi";
 
 const localTranslations = {
@@ -47,7 +49,14 @@ const localTranslations = {
     currency: "EGP",
     outOfStock: "Out of Stock",
     inStock: "In Stock",
-    off: "OFF"
+    off: "OFF",
+    checkingStock: "Checking product availability...",
+    stockCheckError: "Unable to verify latest stock availability.",
+    stockOutOfStockItem: "This product is currently out of stock. Please remove it to proceed.",
+    stockInsufficientItem: "The requested quantity exceeds available stock. Please reduce the quantity.",
+    stockSummaryWarning: "Some items in your cart are unavailable or exceed available stock. Please update or remove them before checking out.",
+    stockCheckoutBlockedToast: "Please resolve stock availability issues before proceeding to checkout.",
+    stockMaxToast: "The requested quantity exceeds available stock."
   },
   ar: {
     heroTitle: "سلة التسوق",
@@ -77,12 +86,19 @@ const localTranslations = {
     currency: "ج.م",
     outOfStock: "نفذت الكمية",
     inStock: "متوفر",
-    off: "خصم"
+    off: "خصم",
+    checkingStock: "جاري التحقق من توفر المنتجات...",
+    stockCheckError: "تعذر التحقق من أحدث كميات المخزون.",
+    stockOutOfStockItem: "هذا المنتج نفذت كميته حاليًا. يرجى حذفه لإتمام الطلب.",
+    stockInsufficientItem: "الكمية المطلوبة أكبر من الكمية المتاحة حاليًا. يرجى تقليل الكمية.",
+    stockSummaryWarning: "بعض المنتجات في السلة غير متوفرة أو تتجاوز الكمية المتاحة. يرجى تعديلها أو حذفها قبل متابعة الدفع.",
+    stockCheckoutBlockedToast: "يرجى معالجة مشكلة توفر المنتجات قبل متابعة عملية الدفع.",
+    stockMaxToast: "الكمية المطلوبة تتجاوز الكمية المتاحة في المخزون."
   }
 };
 
 export default function Card() {
-  const { language } = useTranslation();
+  const { language, t: globalT } = useTranslation();
   const navigate = useNavigate();
   const { isAuthenticated, token } = useAuth();
   const {
@@ -132,10 +148,95 @@ export default function Card() {
     cartTotal,
     totalItems,
     totalUniqueItems,
+    stockIssues,
+    hasStockIssues,
     updateItemQuantity,
     removeItem,
-    emptyCart
+    emptyCart,
+    syncItemsWithProducts
   } = useCart();
+
+  const [stockChecking, setStockChecking] = useState(false);
+  const [stockCheckError, setStockCheckError] = useState(false);
+  const [toast, setToast] = useState(null);
+  const toastTimerRef = useRef(null);
+  const stockCheckInFlightRef = useRef(false);
+
+  const showToast = useCallback((message, type = "error") => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    setToast({ message, type });
+    toastTimerRef.current = setTimeout(() => {
+      setToast(null);
+    }, 3500);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
+
+  const verifyCartStock = useCallback(
+    async ({ silent = false } = {}) => {
+      if (stockCheckInFlightRef.current) return;
+      stockCheckInFlightRef.current = true;
+      if (!silent) setStockChecking(true);
+      setStockCheckError(false);
+      try {
+        const freshProducts = await productService.getProducts({ force: true });
+        syncItemsWithProducts(freshProducts);
+      } catch (err) {
+        console.error("Failed to verify cart stock:", err);
+        setStockCheckError(true);
+      } finally {
+        stockCheckInFlightRef.current = false;
+        if (!silent) setStockChecking(false);
+      }
+    },
+    [syncItemsWithProducts]
+  );
+
+  // Refresh stock availability whenever the Cart page opens with items
+  useEffect(() => {
+    if (isEmpty) return;
+    let active = true;
+    stockCheckInFlightRef.current = true;
+    productService
+      .getProducts({ force: true })
+      .then((freshProducts) => {
+        if (!active) return;
+        syncItemsWithProducts(freshProducts);
+        setStockCheckError(false);
+      })
+      .catch((err) => {
+        if (!active) return;
+        console.error("Failed to verify cart stock:", err);
+        setStockCheckError(true);
+      })
+      .finally(() => {
+        stockCheckInFlightRef.current = false;
+        if (active) setStockChecking(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [isEmpty, syncItemsWithProducts]);
+
+  const handleQuantityChange = (item, nextQty) => {
+    const res = updateItemQuantity(item.id, nextQty);
+    if (res && res.ok === false) {
+      if (res.reason === "out_of_stock") {
+        showToast(t("stockOutOfStockItem"), "error");
+      } else {
+        showToast(t("stockMaxToast", { available: res.available ?? 0 }), "error");
+      }
+      return;
+    }
+    // Re-check latest backend availability when customer edits cart quantity
+    if (nextQty > 0) {
+      verifyCartStock({ silent: true });
+    }
+  };
 
   // Dynamic Savings Calculation (Old Price - Price) * quantity
   const totalSavings = useMemo(() => {
@@ -161,6 +262,10 @@ export default function Card() {
   }, [cartTotal, shippingFee, hasShippingFee]);
 
   const handleProceedToCheckout = () => {
+    if (hasStockIssues) {
+      showToast(t("stockCheckoutBlockedToast"), "error");
+      return;
+    }
     if (!isAuthenticated || !token) {
       navigate("/login", {
         state: {
@@ -223,11 +328,56 @@ export default function Card() {
                 </div>
 
                 <div className="cart-items-list-container">
+                  {stockChecking && (
+                    <div className="cart-stock-sync-bar" role="status">
+                      <FiRefreshCw className="cart-spin-icon" size={14} />
+                      <span>{t("checkingStock")}</span>
+                    </div>
+                  )}
+
+                  {stockCheckError && !stockChecking && (
+                    <div className="cart-stock-sync-bar is-error" role="alert">
+                      <FiAlertCircle size={15} />
+                      <span>{t("stockCheckError")}</span>
+                      <button
+                        type="button"
+                        className="shipping-retry-btn"
+                        onClick={() => verifyCartStock()}
+                      >
+                        <FiRefreshCw size={12} />
+                        <span>{t("retry")}</span>
+                      </button>
+                    </div>
+                  )}
+
                   {items.map((item) => {
                     const hasDiscount = Boolean(item.has_discount ?? (item.discount_percentage > 0));
+                    const issue = stockIssues[String(item.id)] || null;
+                    const isItemOutOfStock = issue?.type === "out_of_stock";
+                    const isItemInsufficient = issue?.type === "insufficient";
+                    const stockInfo = getProductStockInfo({
+                      available_quantity: item.available_quantity,
+                      stock_quantity: item.stock_quantity,
+                      stock: item.stock,
+                      in_stock: item.in_stock,
+                      is_active: item.is_active,
+                      status: item.status
+                    });
+                    const disableIncrease =
+                      isItemOutOfStock ||
+                      (stockInfo.hasStockCount && item.quantity >= stockInfo.stock);
                     
                     return (
-                      <article key={item.id} className="cart-item-card">
+                      <article
+                        key={item.id}
+                        className={`cart-item-card ${
+                          isItemOutOfStock
+                            ? "is-out-of-stock"
+                            : isItemInsufficient
+                            ? "has-stock-warning"
+                            : ""
+                        }`}
+                      >
                         {/* Item Media */}
                         <div className="cart-item-image-wrapper">
                           <img
@@ -242,6 +392,11 @@ export default function Card() {
                           {hasDiscount && item.discount_percentage > 0 && (
                             <span className="cart-item-discount-badge">
                               {item.discount_percentage}% {t("off")}
+                            </span>
+                          )}
+                          {isItemOutOfStock && (
+                            <span className="cart-item-out-of-stock-badge" role="status">
+                              {globalT("productStock.outOfStock")}
                             </span>
                           )}
                         </div>
@@ -271,6 +426,21 @@ export default function Card() {
                             </div>
                           )}
 
+                          {/* Stock availability warnings */}
+                          {isItemOutOfStock && (
+                            <div className="cart-item-stock-alert is-danger" role="alert">
+                              <FiAlertCircle size={15} />
+                              <span>{t("stockOutOfStockItem")}</span>
+                            </div>
+                          )}
+
+                          {isItemInsufficient && (
+                            <div className="cart-item-stock-alert is-warning" role="alert">
+                              <FiAlertCircle size={15} />
+                              <span>{t("stockInsufficientItem")}</span>
+                            </div>
+                          )}
+
                           {/* Subtotal of Item */}
                           <div className="cart-item-subtotal-display">
                             <span>{t("subtotal")}: </span>
@@ -285,7 +455,7 @@ export default function Card() {
                           <div className="quantity-controls-box">
                             <button
                               className="quantity-control-btn"
-                              onClick={() => updateItemQuantity(item.id, item.quantity - 1)}
+                              onClick={() => handleQuantityChange(item, item.quantity - 1)}
                               aria-label="Decrease Quantity"
                             >
                               <FiMinus size={14} />
@@ -293,7 +463,8 @@ export default function Card() {
                             <span className="quantity-display-value">{item.quantity}</span>
                             <button
                               className="quantity-control-btn"
-                              onClick={() => updateItemQuantity(item.id, item.quantity + 1)}
+                              onClick={() => handleQuantityChange(item, item.quantity + 1)}
+                              disabled={disableIncrease}
                               aria-label="Increase Quantity"
                             >
                               <FiPlus size={14} />
@@ -399,10 +570,18 @@ export default function Card() {
                   </div>
 
                   {/* Summary CTA Buttons */}
+                  {hasStockIssues && (
+                    <div className="cart-summary-stock-alert" role="alert">
+                      <FiAlertCircle size={18} />
+                      <span>{t("stockSummaryWarning")}</span>
+                    </div>
+                  )}
+
                   <div className="summary-action-buttons-box">
                     <button
                       type="button"
                       onClick={handleProceedToCheckout}
+                      disabled={hasStockIssues}
                       className="summary-checkout-btn primary-action-btn text-center"
                     >
                       <FiCheckCircle />
@@ -421,6 +600,19 @@ export default function Card() {
           )}
         </div>
       </div>
+
+      {toast && (
+        <div className={`cart-toast-notification ${toast.type}`} role="alert">
+          <div className="cart-toast-content">
+            {toast.type === "error" ? (
+              <FiAlertCircle size={18} />
+            ) : (
+              <FiCheckCircle size={18} />
+            )}
+            <span>{toast.message}</span>
+          </div>
+        </div>
+      )}
 
       <Footer />
     </div>

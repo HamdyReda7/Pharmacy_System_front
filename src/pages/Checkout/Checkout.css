@@ -154,6 +154,69 @@
   margin-top: 2px;
 }
 
+/* Payment Method Card (Cash on Delivery) */
+.checkout-payment-section {
+  margin-top: 0.25rem;
+}
+
+.checkout-payment-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--brand-purple);
+  background-color: rgba(101, 88, 211, 0.05);
+  box-shadow: 0 4px 14px rgba(101, 88, 211, 0.08);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.checkout-payment-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkout-payment-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background-color: rgba(101, 88, 211, 0.12);
+  color: var(--brand-purple);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.checkout-payment-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: start;
+  cursor: default;
+}
+
+.checkout-payment-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.checkout-payment-desc {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.checkout-payment-check {
+  color: var(--brand-purple);
+  flex-shrink: 0;
+}
+
 /* Submit error block */
 .checkout-submit-error-card {
   display: flex;
@@ -298,6 +361,7 @@
 }
 
 .checkout-item-img-box {
+  position: relative;
   width: 52px;
   height: 52px;
   border-radius: var(--radius-md);
@@ -308,6 +372,42 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.checkout-item-line.is-out-of-stock .checkout-item-thumb {
+  opacity: 0.45;
+  filter: grayscale(30%);
+}
+
+.checkout-item-out-of-stock-badge {
+  position: absolute;
+  inset-inline: 2px;
+  inset-block-end: 2px;
+  background-color: rgba(185, 28, 28, 0.94);
+  color: #ffffff;
+  font-size: 0.56rem;
+  font-weight: 800;
+  padding: 2px 3px;
+  border-radius: 4px;
+  text-align: center;
+  line-height: 1.1;
+  pointer-events: none;
+}
+
+.checkout-item-stock-msg {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.checkout-item-stock-msg.is-danger {
+  color: #b91c1c;
+}
+
+.checkout-item-stock-msg.is-warning {
+  color: #b45309;
 }
 
 .checkout-item-thumb {

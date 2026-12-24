@@ -594,6 +594,40 @@
   transform: scale(1.08);
 }
 
+.product-card.is-out-of-stock .product-thumbnail {
+  opacity: 0.62;
+  filter: grayscale(0.28);
+}
+
+.out-of-stock-image-badge {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(185, 28, 28, 0.92);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 6px 14px;
+  border-radius: var(--radius-round, 999px);
+  box-shadow: 0 4px 14px rgba(185, 28, 28, 0.35);
+  z-index: 4;
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: 0.2px;
+}
+
+[dir="rtl"] .out-of-stock-image-badge {
+  transform: translate(50%, -50%);
+}
+
+@media (max-width: 600px) {
+  .out-of-stock-image-badge {
+    font-size: 0.7rem;
+    padding: 4px 10px;
+  }
+}
+
 /* Quick View Overlay */
 .card-quick-overlay {
   position: absolute;

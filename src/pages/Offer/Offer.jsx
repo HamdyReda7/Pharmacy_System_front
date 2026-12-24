@@ -175,12 +175,21 @@ const Offer = () => {
     }
   }, [navigate]);
 
-  const handleAddToCart = useCallback((product, e) => {
-    e.stopPropagation();
-    if (product.in_stock === false || product.stock === 0) return;
-    addItem(product);
+  const handleAddToCart = useCallback((product, e, qty = 1) => {
+    e?.stopPropagation?.();
+    const res = addItem(product, qty);
+    if (res && res.ok === false) {
+      if (res.reason === "out_of_stock") {
+        showToast(globalT("productStock.unavailableMessage"), "error");
+      } else if (res.reason === "max_stock") {
+        showToast(globalT("productStock.maxInCartMessage"), "error");
+      } else {
+        showToast(globalT("productStock.exceedsAvailableToast"), "error");
+      }
+      return;
+    }
     showToast(t("addedToCart"), "success");
-  }, [t, addItem, showToast]);
+  }, [t, addItem, showToast, globalT]);
 
   return (
     <div className="shop-page-wrapper" dir={isRTL ? "rtl" : "ltr"}>

@@ -25,10 +25,9 @@ function TikTokIcon({ size = 18 }) {
 }
 
 const QUICK_LINKS = [
-  { id: 1, labelKey: "footer.brands", path: "/partners" },
-  { id: 2, labelKey: "categories.medicine", path: "/categories/medicine" },
-  { id: 3, labelKey: "categories.vitamins", path: "/categories/vitamins" },
-  { id: 4, labelKey: "categories.skincare", path: "/categories/skincare" },
+  { id: 1, labelKey: "categories.medicine", path: "/categories/medicine" },
+  { id: 2, labelKey: "categories.vitamins", path: "/categories/vitamins" },
+  { id: 3, labelKey: "categories.skincare", path: "/categories/skincare" },
 ];
 
 const SUPPORT_LINKS = [

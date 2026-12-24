@@ -413,6 +413,24 @@
   color: var(--danger);
 }
 
+.modal-stock-alert {
+  margin-block-end: 16px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background-color: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  color: #b91c1c;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: start;
+}
+
+.modal-stock-alert.is-warning {
+  background-color: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #b45309;
+}
+
 /* Description text */
 .short-description-box {
   font-size: 0.92rem;

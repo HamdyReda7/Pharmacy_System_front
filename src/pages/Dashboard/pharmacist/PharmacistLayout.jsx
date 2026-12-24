@@ -9,7 +9,6 @@ import {
   FiClipboard,
   FiFileText,
   FiFolder,
-  FiGlobe,
   FiGrid,
   FiLayers,
   FiLogOut,
@@ -29,6 +28,7 @@ import {
 import { getLocalizedPharmacyName } from "../../../utils/pharmacyName";
 import { getTranslatedRoleLabel } from "../../../utils/roleRedirect";
 import NotificationCenter from "../../../components/NotificationCenter/NotificationCenter";
+import LanguageSwitcher from "../../../components/LanguageSwitcher/LanguageSwitcher";
 import "../DashboardLayout/DashboardLayout.css";
 import "../DashboardLayout/Sidebar/Sidebar.css";
 import "../DashboardLayout/Navbar/Navbar.css";
@@ -49,7 +49,7 @@ const PHARMACIST_MENU = [
 ];
 
 export default function PharmacistLayout() {
-  const { t, language, toggleLanguage } = useTranslation();
+  const { t, language } = useTranslation();
   const { user, token, logout } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -323,16 +323,7 @@ export default function PharmacistLayout() {
           </div>
 
           <div className="navbar-right">
-            <button
-              type="button"
-              className="navbar-lang-pill"
-              onClick={toggleLanguage}
-              aria-label="Toggle language"
-              title={isRTL ? "Switch to English" : "التبديل إلى العربية"}
-            >
-              <FiGlobe size={16} />
-              <span className="lang-pill-text">{isRTL ? "EN" : "العربية"}</span>
-            </button>
+            <LanguageSwitcher />
 
             <NotificationCenter />
 
