@@ -251,18 +251,19 @@
 }
 
 .product-title-text {
-  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-size: clamp(1.22rem, 1.8vw, 1.65rem);
   font-weight: 800;
   color: var(--text-primary);
-  line-height: 1.35;
-  letter-spacing: -0.015em;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
   margin: 0;
+  overflow-wrap: anywhere;
   word-break: break-word;
 }
 
 [dir="rtl"] .product-title-text {
   letter-spacing: 0;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .product-rating-row {
@@ -638,6 +639,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding-bottom: 8px;
   border-bottom: 1px dashed var(--border-light);
 }
@@ -650,11 +652,16 @@
 .info-label {
   font-weight: 600;
   color: var(--text-secondary);
+  flex-shrink: 0;
 }
 
 .info-value {
   font-weight: 700;
   color: var(--text-primary);
+  text-align: end;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .info-value.status.active {
@@ -692,13 +699,71 @@
   }
 }
 
+@media (max-width: 768px) {
+  .product-info-section {
+    gap: 1.25rem;
+  }
+
+  .product-summary-card {
+    padding: 1.4rem;
+    gap: 0.95rem;
+  }
+
+  .product-title-text {
+    font-size: 1.38rem;
+  }
+
+  .product-pricing-box {
+    padding: 1rem 1.2rem;
+  }
+
+  .current-price {
+    font-size: 1.7rem;
+  }
+
+  .details-card-block {
+    padding: 1.25rem;
+  }
+}
+
 @media (max-width: 576px) {
   .product-details-main {
-    padding: 1.5rem 1rem;
+    padding: 1rem 0.75rem 3rem;
   }
-  
+
+  .product-details-container {
+    gap: 1rem;
+  }
+
+  .product-details-back-bar {
+    margin-bottom: 0;
+  }
+
+  .back-link-btn {
+    font-size: 0.88rem;
+    padding: 5px 8px;
+  }
+
   .product-details-grid {
-    padding: 1.5rem;
+    padding: 1rem;
+    gap: 1.25rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .product-main-image-box {
+    padding: 1.25rem;
+  }
+
+  .product-discount-badge {
+    top: 0.75rem;
+    left: 0.75rem;
+    padding: 4px 9px;
+    font-size: 0.72rem;
+  }
+
+  [dir="rtl"] .product-discount-badge {
+    left: auto;
+    right: 0.75rem;
   }
 
   .product-thumbnails-gallery {
@@ -706,39 +771,262 @@
   }
 
   .product-thumbnails-gallery .thumbnail-btn {
-    width: 60px;
-    height: 60px;
+    width: 58px;
+    height: 58px;
     padding: 4px;
   }
-  
+
+  .product-info-section {
+    gap: 1rem;
+  }
+
   .product-summary-card {
-    padding: 1.25rem;
-    gap: 0.9rem;
+    padding: 1.05rem;
+    gap: 0.75rem;
     border-radius: var(--radius-lg);
   }
 
-  .product-pricing-box {
-    padding: 1rem 1.15rem;
+  .product-meta-row {
+    gap: 8px;
+  }
+
+  .category-text {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+  }
+
+  .badge-pill {
+    font-size: 0.73rem;
+    padding: 4px 10px;
+    gap: 5px;
+  }
+
+  .badge-dot {
+    width: 6px;
+    height: 6px;
   }
 
   .product-title-text {
-    font-size: 1.4rem;
+    font-size: 1.22rem;
+    line-height: 1.42;
   }
-  
+
+  .reviews-text {
+    font-size: 0.8rem;
+  }
+
+  .star-icon {
+    font-size: 0.9rem;
+  }
+
+  .product-pricing-box {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .product-pricing-box .prices {
+    gap: 8px 12px;
+  }
+
   .current-price {
-    font-size: 1.65rem;
+    font-size: 1.5rem;
   }
 
   .current-currency {
+    font-size: 0.88rem;
+  }
+
+  .old-price {
     font-size: 0.92rem;
   }
-  
-  .product-controls-row {
-    flex-direction: column;
-    align-items: stretch;
+
+  .price-discount-pill {
+    font-size: 0.72rem;
+    padding: 2px 7px;
   }
-  
+
+  .product-stock-alert {
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    gap: 7px;
+  }
+
+  .product-controls-row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 1.1rem;
+  }
+
   .quantity-selector {
-    justify-content: center;
+    flex: 1 1 100%;
+    justify-content: space-between;
+    padding: 3px 6px;
+  }
+
+  .qty-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .qty-input {
+    font-size: 0.95rem;
+  }
+
+  .product-add-to-cart-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    gap: 7px;
+  }
+
+  .product-add-to-cart-btn svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+
+  .product-wishlist-btn,
+  .share-btn {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+
+  .share-tooltip {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+
+  [dir="rtl"] .share-tooltip {
+    right: auto;
+    left: 0;
+  }
+
+  .details-card-block {
+    padding: 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .details-card-title {
+    font-size: 0.96rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 6px;
+  }
+
+  .details-card-content {
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .info-grid {
+    gap: 9px;
+  }
+
+  .info-grid-row {
+    font-size: 0.84rem;
+    gap: 8px;
+    padding-bottom: 7px;
+  }
+}
+
+@media (max-width: 400px) {
+  .product-details-main {
+    padding: 0.75rem 0.5rem 2.5rem;
+  }
+
+  .product-details-grid {
+    padding: 0.85rem;
+    gap: 1rem;
+  }
+
+  .product-main-image-box {
+    padding: 1rem;
+  }
+
+  .product-thumbnails-gallery .thumbnail-btn {
+    width: 52px;
+    height: 52px;
+  }
+
+  .product-summary-card {
+    padding: 0.9rem;
+    gap: 0.65rem;
+  }
+
+  .product-title-text {
+    font-size: 1.12rem;
+    line-height: 1.45;
+  }
+
+  .category-text,
+  .badge-pill {
+    font-size: 0.68rem;
+    padding: 3px 8px;
+  }
+
+  .product-pricing-box {
+    padding: 0.75rem 0.85rem;
+  }
+
+  .current-price {
+    font-size: 1.35rem;
+  }
+
+  .current-currency {
+    font-size: 0.82rem;
+  }
+
+  .old-price {
+    font-size: 0.85rem;
+  }
+
+  .product-stock-alert {
+    font-size: 0.78rem;
+    padding: 9px 10px;
+  }
+
+  .product-add-to-cart-btn {
+    font-size: 0.83rem;
+    padding: 9px 10px;
+    gap: 6px;
+  }
+
+  .product-wishlist-btn,
+  .share-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .product-wishlist-btn svg,
+  .share-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .details-card-block {
+    padding: 0.85rem;
+  }
+
+  .details-card-title {
+    font-size: 0.92rem;
+  }
+
+  .details-card-content {
+    font-size: 0.84rem;
+  }
+
+  .info-grid-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    font-size: 0.82rem;
+  }
+
+  .info-value {
+    text-align: start;
   }
 }
