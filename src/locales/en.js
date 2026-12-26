@@ -15,7 +15,7 @@ const en = {
         "language": "العربية"
     },
     "hero": {
-        "badge": "Trusted by 2M+ Users",
+        "badge": "Trusted Pharmacy Care · Genuine Products",
         "titleNormal": "Your Trusted",
         "titleAccent": "Online Pharmacy",
         "description": "Order medicines, healthcare products, vitamins, skincare, and medical supplies with fast delivery and trusted pharmacists.",

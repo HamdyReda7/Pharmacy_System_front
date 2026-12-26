@@ -7,7 +7,8 @@ import {
   FiDroplet,
   FiHeart,
   FiTruck,
-  FiCheckCircle
+  FiCheckCircle,
+  FiShield
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import headerImg from "../../../assets/images/header.jpg";
@@ -52,6 +53,7 @@ export default function Header() {
         {/* Card 1: Brand Introduction (Spans 2 columns) */}
         <article className="bento-card bento-brand">
           <div className="bento-badge" role="status">
+            <FiShield size={15} className="bento-badge-icon" aria-hidden="true" />
             <span>{t("hero.badge")}</span>
           </div>
 

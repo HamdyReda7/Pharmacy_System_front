@@ -402,55 +402,60 @@ export default function ProductDetails() {
 
               {/* Right Column: Information */}
               <div className="product-info-section">
-                <div className="product-meta-row">
-                  <span className="category-text">
-                    {getCategory(activeProduct, language)}
-                  </span>
-                </div>
+                <div className="product-summary-card">
+                  <div className="product-meta-row">
+                    {getCategory(activeProduct, language) && (
+                      <span className="category-text">
+                        {getCategory(activeProduct, language)}
+                      </span>
+                    )}
+                    <span className={`badge-pill ${inStock ? "in-stock" : "out-of-stock"}`}>
+                      <span className="badge-dot" aria-hidden="true" />
+                      {inStock ? globalT("productStock.inStock") : globalT("productStock.outOfStock")}
+                    </span>
+                  </div>
 
-                <h1 className="product-title-text">
-                  {productName}
-                </h1>
+                  <h1 className="product-title-text">
+                    {productName}
+                  </h1>
 
-                {/* Star Rating (only when API provides rating) */}
-                {activeProduct.rating !== null && activeProduct.rating !== undefined && activeProduct.rating > 0 && (
-                  <div className="product-rating-row">
-                    <div className="stars-wrapper">
-                      {renderStars(activeProduct.rating)}
+                  {/* Star Rating (only when API provides rating) */}
+                  {activeProduct.rating !== null && activeProduct.rating !== undefined && activeProduct.rating > 0 && (
+                    <div className="product-rating-row">
+                      <div className="stars-wrapper">
+                        {renderStars(activeProduct.rating)}
+                      </div>
+                      {activeProduct.reviews_count !== null && activeProduct.reviews_count !== undefined && (
+                        <span className="reviews-text">
+                          {activeProduct.rating} ({activeProduct.reviews_count} {t("reviews")})
+                        </span>
+                      )}
                     </div>
-                    {activeProduct.reviews_count !== null && activeProduct.reviews_count !== undefined && (
-                      <span className="reviews-text">
-                        {activeProduct.rating} ({activeProduct.reviews_count} {t("reviews")})
-                      </span>
-                    )}
-                  </div>
-                )}
-
-                {/* Price Display */}
-                <div className="product-pricing-box">
-                  <div className="prices">
-                    <span className="current-price">
-                      {activeProduct.final_price ?? activeProduct.price} {t("currency")}
-                    </span>
-                    {hasDiscount && (activeProduct.selling_price ?? activeProduct.old_price) !== null && (
-                      <span className="old-price">
-                        {activeProduct.selling_price ?? activeProduct.old_price} {t("currency")}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Badges Box: Availability & Status */}
-                <div className="product-badges-row">
-                  <span className={`badge-pill ${inStock ? "in-stock" : "out-of-stock"}`}>
-                    {inStock ? globalT("productStock.inStock") : globalT("productStock.outOfStock")}
-                  </span>
-                  
-                  {!isOutOfStock && (
-                    <span className={`badge-pill ${activeProduct.status ? "status-active" : "status-inactive"}`}>
-                      {activeProduct.status ? t("available") : t("unavailable")}
-                    </span>
                   )}
+
+                  {/* Price Display */}
+                  <div className="product-pricing-box">
+                    <div className="prices">
+                      <div className="current-price-group">
+                        <span className="current-price">
+                          {activeProduct.final_price ?? activeProduct.price}
+                        </span>
+                        <span className="current-currency">{t("currency")}</span>
+                      </div>
+                      {hasDiscount && (activeProduct.selling_price ?? activeProduct.old_price) !== null && (
+                        <div className="old-price-group">
+                          <span className="old-price">
+                            {activeProduct.selling_price ?? activeProduct.old_price} {t("currency")}
+                          </span>
+                          {activeProduct.discount_percentage > 0 && (
+                            <span className="price-discount-pill">
+                              -{activeProduct.discount_percentage}%
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </div>
 
                 {/* Stock availability alert message */}
@@ -593,8 +598,8 @@ export default function ProductDetails() {
                       )}
                       <div className="info-grid-row">
                         <span className="info-label">{t("status")}</span>
-                        <span className={`info-value status ${activeProduct.status ? "active" : "inactive"}`}>
-                          {activeProduct.status ? t("available") : t("unavailable")}
+                        <span className={`info-value status ${inStock ? "active" : "inactive"}`}>
+                          {inStock ? globalT("productStock.inStock") : globalT("productStock.outOfStock")}
                         </span>
                       </div>
                       {activeProduct.created_at && (
