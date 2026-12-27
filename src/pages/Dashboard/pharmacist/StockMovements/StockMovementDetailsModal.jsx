@@ -310,29 +310,6 @@ export default function StockMovementDetailsModal({
                     </span>
                   </div>
 
-                  <div className="batch-detail-item">
-                    <span className="label">
-                      {t("pharmacistStockMovementsPage.referenceType")}
-                    </span>
-                    <span className="value ltr-value" dir="ltr">
-                      {current.reference_type
-                        ? String(current.reference_type).replace(/_/g, " ")
-                        : "—"}
-                    </span>
-                  </div>
-
-                  <div className="batch-detail-item">
-                    <span className="label">
-                      {t("pharmacistStockMovementsPage.referenceId")}
-                    </span>
-                    <span className="value ltr-value" dir="ltr">
-                      {current.reference_id !== null &&
-                      current.reference_id !== undefined
-                        ? `#${current.reference_id}`
-                        : "—"}
-                    </span>
-                  </div>
-
                   {creatorName && (
                     <div className="batch-detail-item">
                       <span className="label">
