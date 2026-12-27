@@ -250,13 +250,30 @@ export default function CashierDashboard() {
     setAppliedCustomRange(null);
   };
 
-  const handleApplyCustomRange = (e) => {
-    e?.preventDefault?.();
-    const validation = validateCustomDateRange(fromDateInput, toDateInput);
+  const handleDateRangeChange = (nextFrom, nextTo) => {
+    setFromDateInput(nextFrom);
+    setToDateInput(nextTo);
+
+    if (!nextFrom && !nextTo) {
+      setDateRangeError("");
+      setAppliedCustomRange(null);
+      if (selectedPeriod === CASHIER_DASHBOARD_PERIODS.CUSTOM) {
+        setSelectedPeriod(CASHIER_DASHBOARD_PERIODS.TODAY);
+      }
+      return;
+    }
+
+    if (!nextFrom || !nextTo) {
+      setDateRangeError("");
+      return;
+    }
+
+    const validation = validateCustomDateRange(nextFrom, nextTo);
     if (!validation.valid) {
       setDateRangeError(t(`cashierDashboard.${validation.errorKey}`));
       return;
     }
+
     setDateRangeError("");
     setAppliedCustomRange({
       fromDate: validation.fromDate,
@@ -342,11 +359,11 @@ export default function CashierDashboard() {
 
         <div className="controls-row dashboard-filter-bar cashier-filter-bar">
           <div className="cashier-filter-single-row">
-            {/* 1. From Date, 2. To Date, Apply */}
-            <form
+            {/* 1. From Date, 2. To Date (auto-applies when both dates are set) */}
+            <div
               className="cashier-custom-range-group"
-              onSubmit={handleApplyCustomRange}
-              noValidate
+              role="group"
+              aria-label={t("cashierDashboard.periodRangeLabel")}
             >
               <label className="dashboard-date-field">
                 <span className="date-label">
@@ -358,10 +375,10 @@ export default function CashierDashboard() {
                   className="date-input"
                   value={fromDateInput}
                   max={toDateInput || undefined}
-                  onChange={(e) => {
-                    setFromDateInput(e.target.value);
-                    if (dateRangeError) setDateRangeError("");
-                  }}
+                  disabled={loading || refreshing}
+                  onChange={(e) =>
+                    handleDateRangeChange(e.target.value, toDateInput)
+                  }
                 />
               </label>
 
@@ -375,22 +392,13 @@ export default function CashierDashboard() {
                   className="date-input"
                   value={toDateInput}
                   min={fromDateInput || undefined}
-                  onChange={(e) => {
-                    setToDateInput(e.target.value);
-                    if (dateRangeError) setDateRangeError("");
-                  }}
+                  disabled={loading || refreshing}
+                  onChange={(e) =>
+                    handleDateRangeChange(fromDateInput, e.target.value)
+                  }
                 />
               </label>
-
-              <button
-                type="submit"
-                className={`dashboard-preset-btn cashier-apply-range-btn ${
-                  selectedPeriod === CASHIER_DASHBOARD_PERIODS.CUSTOM ? "active" : ""
-                }`}
-              >
-                {t("cashierDashboard.applyFilter")}
-              </button>
-            </form>
+            </div>
 
             {/* 3. Today, 4. This Week, 5. This Month */}
             <div
@@ -406,6 +414,7 @@ export default function CashierDashboard() {
                     type="button"
                     className={`dashboard-preset-btn ${isActive ? "active" : ""}`}
                     aria-pressed={isActive}
+                    disabled={loading || refreshing}
                     onClick={() => handleSelectPreset(opt.key)}
                   >
                     {t(opt.labelKey)}
