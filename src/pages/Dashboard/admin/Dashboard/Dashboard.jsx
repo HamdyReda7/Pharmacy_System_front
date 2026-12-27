@@ -23,6 +23,7 @@ import {
   buildBatchesCostLookup,
   computeDashboardFinancialMetrics,
   getCurrentMonthValue,
+  getCurrentWeekDateRange,
   getDateRangeBounds,
   getLocalTodayValue,
   isWithinRange,
@@ -243,9 +244,17 @@ export default function Dashboard() {
   };
 
   const todayValue = getLocalTodayValue();
+  const currentWeekRange = getCurrentWeekDateRange();
   const currentMonthValue = getCurrentMonthValue();
   const isTodayActive = Boolean(
     !selectedMonth && fromDate && toDate && fromDate === todayValue && toDate === todayValue
+  );
+  const isThisWeekActive = Boolean(
+    !selectedMonth &&
+      fromDate &&
+      toDate &&
+      fromDate === currentWeekRange.fromDate &&
+      toDate === currentWeekRange.toDate
   );
   const isThisMonthActive = Boolean(
     selectedMonth === currentMonthValue && !fromDate && !toDate
@@ -328,6 +337,21 @@ export default function Dashboard() {
             }}
           >
             {t("dashboardPage.today")}
+          </button>
+
+          <button
+            type="button"
+            className={`dashboard-preset-btn ${isThisWeekActive ? "active" : ""}`}
+            aria-pressed={isThisWeekActive}
+            onClick={() => {
+              const { fromDate: weekStart, toDate: weekEnd } =
+                getCurrentWeekDateRange();
+              setSelectedMonth("");
+              setFromDate(weekStart);
+              setToDate(weekEnd);
+            }}
+          >
+            {t("dashboardPage.thisWeek")}
           </button>
 
           <button

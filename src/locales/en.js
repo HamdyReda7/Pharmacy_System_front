@@ -1174,6 +1174,7 @@ const en = {
         "toDate": "To Date",
         "allTime": "All Time",
         "today": "Today",
+        "thisWeek": "This Week",
         "thisMonth": "This Month",
         "financialOverview": "Financial Overview",
         "systemOverview": "System Overview",

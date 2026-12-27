@@ -1170,6 +1170,7 @@ const ar = {
         "toDate": "إلى تاريخ",
         "allTime": "عرض كل الفترات",
         "today": "هذا اليوم",
+        "thisWeek": "هذا الأسبوع",
         "thisMonth": "هذا الشهر",
         "financialOverview": "الملخص المالي",
         "systemOverview": "إحصائيات النظام",

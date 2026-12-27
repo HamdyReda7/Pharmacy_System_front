@@ -48,6 +48,22 @@ export function getCurrentMonthValue(now = new Date()) {
   return `${y}-${m}`;
 }
 
+export function getCurrentWeekDateRange(now = new Date()) {
+  const localNow = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  // JS getDay(): Sunday=0 .. Saturday=6 => days since Saturday = (day + 1) % 7
+  const daysSinceSaturday = (localNow.getDay() + 1) % 7;
+  const weekStart = new Date(localNow);
+  weekStart.setDate(localNow.getDate() - daysSinceSaturday);
+
+  const weekEnd = new Date(weekStart);
+  weekEnd.setDate(weekStart.getDate() + 6);
+
+  return {
+    fromDate: getLocalTodayValue(weekStart),
+    toDate: getLocalTodayValue(weekEnd),
+  };
+}
+
 export function getDateRangeBounds(selectedMonth, fromDate, toDate) {
   if (selectedMonth) {
     const parts = String(selectedMonth).split("-").map(Number);
