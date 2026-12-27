@@ -281,15 +281,6 @@ export default function BatchDetailsModal({
 
                   <div className="batch-detail-item">
                     <span className="label">
-                      {t("pharmacistBatchesPage.productionDateCol")}
-                    </span>
-                    <span className="value">
-                      {formatBatchDate(current.production_date, isRTL)}
-                    </span>
-                  </div>
-
-                  <div className="batch-detail-item">
-                    <span className="label">
                       {t("pharmacistBatchesPage.expiryDateCol")}
                     </span>
                     <span className="value">
@@ -314,15 +305,6 @@ export default function BatchDetailsModal({
                       className={`value ${isOutOfStock ? "qty-zero" : ""}`}
                     >
                       {current.current_quantity ?? "—"}
-                    </span>
-                  </div>
-
-                  <div className="batch-detail-item">
-                    <span className="label">
-                      {t("pharmacistBatchesPage.unitCost")}
-                    </span>
-                    <span className="value">
-                      {formatMoney(current.unit_cost)}
                     </span>
                   </div>
 

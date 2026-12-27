@@ -197,8 +197,6 @@ export default function QuickViewModal({
       en: {
         usage: "How to Use",
         sizes: "Available Sizes",
-        prescriptionRequired: "Prescription Required",
-        prescriptionNotRequired: "Over-the-Counter",
         currency: "EGP",
         inStock: "In Stock",
         outOfStock: "Out of Stock",
@@ -218,8 +216,6 @@ export default function QuickViewModal({
       ar: {
         usage: "طريقة الاستخدام",
         sizes: "الأحجام المتوفرة",
-        prescriptionRequired: "يتطلب وصفة طبية",
-        prescriptionNotRequired: "بدون وصفة طبية",
         currency: "ج.م",
         inStock: "متوفر",
         outOfStock: "نفذت الكمية",
@@ -388,30 +384,18 @@ export default function QuickViewModal({
               {activeProduct.name?.[language] || activeProduct.name?.en || activeProduct.name?.ar || ""}
             </h2>
 
-            <div className="modal-rating-row">
-              {activeProduct.rating !== null && activeProduct.rating !== undefined && activeProduct.rating > 0 && (
-                <>
-                  <div className="stars-wrapper">
-                    {renderStars(activeProduct.rating)}
-                  </div>
-                  {activeProduct.reviews_count !== null && activeProduct.reviews_count !== undefined && (
-                    <span className="reviews-text">
-                      {activeProduct.rating} ({activeProduct.reviews_count} {t("reviews")})
-                    </span>
-                  )}
-                  <span className="meta-separator">•</span>
-                </>
-              )}
-              <span
-                className={`prescription-badge ${
-                  activeProduct.specifications?.Prescription === "Required" ? "required" : "free"
-                }`}
-              >
-                {activeProduct.specifications?.Prescription === "Required"
-                  ? t("prescriptionRequired")
-                  : t("prescriptionNotRequired")}
-              </span>
-            </div>
+            {activeProduct.rating !== null && activeProduct.rating !== undefined && activeProduct.rating > 0 && (
+              <div className="modal-rating-row">
+                <div className="stars-wrapper">
+                  {renderStars(activeProduct.rating)}
+                </div>
+                {activeProduct.reviews_count !== null && activeProduct.reviews_count !== undefined && (
+                  <span className="reviews-text">
+                    {activeProduct.rating} ({activeProduct.reviews_count} {t("reviews")})
+                  </span>
+                )}
+              </div>
+            )}
 
             {/* Pricing Box */}
             <div className="modal-pricing-box">

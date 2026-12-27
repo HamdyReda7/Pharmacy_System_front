@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { FiAlertTriangle, FiEye, FiMoreVertical } from "react-icons/fi";
+import { FiEye, FiMoreVertical } from "react-icons/fi";
 import FloatingDropdown from "../../../../components/FloatingDropdown/FloatingDropdown";
 import useTranslation from "../../../../hooks/useTranslation";
 import {
@@ -38,20 +38,15 @@ function BatchTableRow({ batch, isRTL, t, onViewDetails }) {
         </span>
       </td>
 
-      {/* 4. Production Date */}
-      <td className="nowrap-cell">
-        {formatBatchDate(batch.production_date, isRTL)}
-      </td>
-
-      {/* 5. Expiry Date */}
+      {/* 4. Expiry Date */}
       <td className="nowrap-cell">
         {formatBatchDate(batch.expiry_date, isRTL)}
       </td>
 
-      {/* 6. Initial Quantity */}
+      {/* 5. Initial Quantity */}
       <td className="qty-cell">{batch.initial_quantity ?? "—"}</td>
 
-      {/* 7. Current Quantity */}
+      {/* 6. Current Quantity */}
       <td className="qty-cell">
         <div className="batch-qty-cell">
           <span className={isOutOfStock ? "qty-zero" : "qty-positive"}>
@@ -65,31 +60,14 @@ function BatchTableRow({ batch, isRTL, t, onViewDetails }) {
         </div>
       </td>
 
-      {/* 8. Batch Status */}
+      {/* 7. Batch Status */}
       <td>
         <span className={`status-badge ${statusMeta.badgeClass}`}>
           {statusMeta.label}
         </span>
       </td>
 
-      {/* 9. Validity (is_expired from API) */}
-      <td>
-        <span className={`batch-alert-badge ${isExpired ? "expired" : "valid"}`}>
-          {isExpired && <FiAlertTriangle size={12} />}
-          <span>
-            {isExpired
-              ? t("pharmacistBatchesPage.expiredBadge")
-              : t("pharmacistBatchesPage.validBadge")}
-          </span>
-        </span>
-      </td>
-
-      {/* 10. Created At */}
-      <td className="nowrap-cell">
-        {formatBatchDate(batch.created_at, isRTL)}
-      </td>
-
-      {/* 11. Actions (View Details only - read-only) */}
+      {/* 8. Actions (View Details only - read-only) */}
       <td>
         <div className="actions-menu-container">
           <button
@@ -147,13 +125,10 @@ export default function BatchesTable({
             <th>{t("pharmacistBatchesPage.productCol")}</th>
             <th>{t("pharmacistBatchesPage.barcodeCol")}</th>
             <th>{t("pharmacistBatchesPage.batchNumberCol")}</th>
-            <th>{t("pharmacistBatchesPage.productionDateCol")}</th>
             <th>{t("pharmacistBatchesPage.expiryDateCol")}</th>
             <th>{t("pharmacistBatchesPage.initialQuantityCol")}</th>
             <th>{t("pharmacistBatchesPage.currentQuantityCol")}</th>
             <th>{t("pharmacistBatchesPage.statusCol")}</th>
-            <th>{t("pharmacistBatchesPage.validityCol")}</th>
-            <th>{t("pharmacistBatchesPage.createdAtCol")}</th>
             <th>{t("pharmacistBatchesPage.actionsCol")}</th>
           </tr>
         </thead>
