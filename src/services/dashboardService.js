@@ -1,4 +1,5 @@
 import { userService } from "./userService";
+import { employeeService } from "./employeeService";
 import { productService } from "./productService";
 import { categoryService } from "./categoryService";
 import { batchService } from "./batchService";
@@ -179,6 +180,7 @@ export const dashboardService = {
       categories,
       storeUsers,
       directCustomers,
+      employees,
       deliveryOrdersRes,
       storeOrdersRes,
       prescriptionsRes,
@@ -203,6 +205,10 @@ export const dashboardService = {
       fetchTotal(
         userService.getDirectCustomers(1, token, language),
         (r) => r.pagination?.total ?? 0
+      ),
+      fetchTotal(
+        employeeService.getEmployees(1, token, ""),
+        (r) => r.pagination?.total ?? (Array.isArray(r.data) ? r.data.length : 0)
       ),
       fetchAllPagesWithTotal(
         deliveryOrderService.getAdminDeliveryOrders,
@@ -259,6 +265,7 @@ export const dashboardService = {
         products,
         categories,
         customers: Number(storeUsers || 0) + Number(directCustomers || 0),
+        employees: Number(employees || 0),
         orders: Number(deliveryOrdersRes.total || 0),
         prescriptions: Number(prescriptionsRes.total || 0),
       },

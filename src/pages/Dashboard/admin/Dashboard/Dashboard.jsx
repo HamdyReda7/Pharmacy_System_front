@@ -8,6 +8,7 @@ import {
   FiPackage,
   FiFolder,
   FiUsers,
+  FiUserCheck,
   FiShoppingBag,
   FiClipboard,
   FiTrendingUp,
@@ -46,6 +47,7 @@ export default function Dashboard() {
       products: 0,
       categories: 0,
       customers: 0,
+      employees: 0,
       orders: 0,
       prescriptions: 0,
     },
@@ -613,6 +615,22 @@ export default function Dashboard() {
                 <div className="skeleton-stat-value skeleton-pulse" />
               ) : (
                 <span className="stat-value">{data.totals.customers}</span>
+              )}
+            </div>
+          </div>
+
+          <div className="stat-card">
+            <div className="stat-icon-wrapper admins">
+              <FiUserCheck />
+            </div>
+            <div className="stat-info">
+              <span className="stat-label">
+                {t("dashboardPage.totalEmployees")}
+              </span>
+              {loading ? (
+                <div className="skeleton-stat-value skeleton-pulse" />
+              ) : (
+                <span className="stat-value">{data.totals.employees}</span>
               )}
             </div>
           </div>

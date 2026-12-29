@@ -1191,6 +1191,7 @@ const ar = {
         "totalProducts": "إجمالي المنتجات",
         "totalCategories": "إجمالي الفئات",
         "totalCustomers": "إجمالي العملاء",
+        "totalEmployees": "إجمالي الموظفين",
         "totalOrders": "إجمالي الطلبات",
         "totalPrescriptions": "إجمالي الروشتات",
         "totalAdmins": "إجمالي المشرفين",
