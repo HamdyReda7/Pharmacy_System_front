@@ -10,6 +10,7 @@ import {
 } from "react-icons/fi";
 import useTranslation from "../../../../hooks/useTranslation";
 import { cashierSalesReturnService } from "../../../../services/cashierSalesReturnService";
+import { cashierInvoiceService } from "../../../../services/cashierInvoiceService";
 import { resolveLocalizedMessage } from "../../../../services/categoryService";
 import {
   formatSalesReturnDate,
@@ -36,6 +37,7 @@ export default function CashierSalesReturnDetailsModal({
   }, [language]);
 
   const [details, setDetails] = useState(null);
+  const [catalogProducts, setCatalogProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -94,6 +96,22 @@ export default function CashierSalesReturnDetailsModal({
   }, [salesReturnId, token]);
 
   useEffect(() => {
+    if (!isOpen || !token) return undefined;
+    let ignore = false;
+    cashierInvoiceService
+      .getCashierProducts(token, languageRef.current)
+      .then((res) => {
+        if (!ignore && Array.isArray(res?.products)) {
+          setCatalogProducts(res.products);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      ignore = true;
+    };
+  }, [isOpen, token]);
+
+  useEffect(() => {
     if (!isOpen) return undefined;
     const p = Promise.resolve().then(() => {
       loadDetails();
@@ -127,7 +145,7 @@ export default function CashierSalesReturnDetailsModal({
   const statusMeta = getSalesReturnStatusMeta(current.status, t);
   const items = Array.isArray(current.items) ? current.items : [];
   const currency = t("orders.currency");
-  const pricing = resolveSalesReturnPricing(current);
+  const pricing = resolveSalesReturnPricing(current, catalogProducts);
 
   return createPortal(
     <div
@@ -366,6 +384,18 @@ export default function CashierSalesReturnDetailsModal({
                           );
                         })}
                       </tbody>
+                      {pricing.totalRefund !== null && (
+                        <tfoot>
+                          <tr>
+                            <td colSpan={4} style={{ fontWeight: 700 }}>
+                              {t("cashierSalesReturnsPage.refundAmountLabel")}
+                            </td>
+                            <td className="amount-cell total-amount-cell">
+                              {formatInvoiceMoney(pricing.totalRefund, currency)}
+                            </td>
+                          </tr>
+                        </tfoot>
+                      )}
                     </table>
                   </div>
                 )}

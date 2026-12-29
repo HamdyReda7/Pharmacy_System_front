@@ -292,9 +292,10 @@ const toNonNegNumber = (val) => {
 
 /**
  * Resolves per-item unit price, line refund total, and overall refund amount
- * for sales return details modals using API fields, creation snapshots, or nested product price.
+ * for sales return details modals using API fields, creation snapshots, nested product price,
+ * or optional product catalog lookup (matched by product_id or barcode).
  */
-export function resolveSalesReturnPricing(salesReturn) {
+export function resolveSalesReturnPricing(salesReturn, catalogProducts = []) {
   const items = Array.isArray(salesReturn?.items) ? salesReturn.items : [];
   const snapshot = getSalesReturnPriceSnapshot(salesReturn);
   const snapshotPriceMap = new Map();
@@ -303,6 +304,27 @@ export function resolveSalesReturnPricing(salesReturn) {
       const p = toNonNegNumber(snapIt?.final_price);
       if (snapIt?.product_id !== undefined && snapIt?.product_id !== null && p !== null) {
         snapshotPriceMap.set(String(snapIt.product_id), p);
+      }
+    });
+  }
+
+  const catalogById = new Map();
+  const catalogByBarcode = new Map();
+  if (Array.isArray(catalogProducts)) {
+    catalogProducts.forEach((prod) => {
+      if (!prod || typeof prod !== "object") return;
+      const price =
+        toNonNegNumber(prod.final_price) ??
+        toNonNegNumber(prod.unit_price) ??
+        toNonNegNumber(prod.selling_price) ??
+        toNonNegNumber(prod.price);
+      if (price === null) return;
+      if (prod.id !== undefined && prod.id !== null && prod.id !== "") {
+        catalogById.set(String(prod.id), price);
+      }
+      const barcode = String(prod.barcode || "").trim().toLowerCase();
+      if (barcode) {
+        catalogByBarcode.set(barcode, price);
       }
     });
   }
@@ -339,6 +361,19 @@ export function resolveSalesReturnPricing(salesReturn) {
         toNonNegNumber(item.product.final_price) ??
         toNonNegNumber(item.product.selling_price) ??
         toNonNegNumber(item.product.price);
+    }
+
+    if (unitPrice === null && pid !== undefined && pid !== null && catalogById.has(String(pid))) {
+      unitPrice = catalogById.get(String(pid));
+    }
+
+    if (unitPrice === null) {
+      const barcode = String(item?.barcode || item?.product?.barcode || "")
+        .trim()
+        .toLowerCase();
+      if (barcode && catalogByBarcode.has(barcode)) {
+        unitPrice = catalogByBarcode.get(barcode);
+      }
     }
 
     const lineTotal =

@@ -10,6 +10,7 @@ import {
 } from "react-icons/fi";
 import useTranslation from "../../../../hooks/useTranslation";
 import { salesReturnService } from "../../../../services/salesReturnService";
+import { productService } from "../../../../services/productService";
 import { resolveLocalizedMessage } from "../../../../services/categoryService";
 import {
   formatSalesReturnDate,
@@ -30,6 +31,7 @@ export default function SalesReturnDetailsModal({
   const modalRef = useRef(null);
 
   const [details, setDetails] = useState(null);
+  const [catalogProducts, setCatalogProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -78,6 +80,22 @@ export default function SalesReturnDetailsModal({
   }, [salesReturn?.id, token, language]);
 
   useEffect(() => {
+    if (!isOpen) return undefined;
+    let ignore = false;
+    productService
+      .getProducts()
+      .then((list) => {
+        if (!ignore && Array.isArray(list)) {
+          setCatalogProducts(list);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      ignore = true;
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
     if (isOpen) {
       loadDetails();
     }
@@ -108,7 +126,7 @@ export default function SalesReturnDetailsModal({
   const statusMeta = getSalesReturnStatusMeta(current.status, t);
   const items = Array.isArray(current.items) ? current.items : [];
   const currency = t("orders.currency");
-  const pricing = resolveSalesReturnPricing(current);
+  const pricing = resolveSalesReturnPricing(current, catalogProducts);
 
   const modalContent = (
     <div
@@ -347,6 +365,18 @@ export default function SalesReturnDetailsModal({
                           );
                         })}
                       </tbody>
+                      {pricing.totalRefund !== null && (
+                        <tfoot>
+                          <tr>
+                            <td colSpan={4} style={{ fontWeight: 700 }}>
+                              {t("cashierSalesReturnsPage.refundAmountLabel")}
+                            </td>
+                            <td className="amount-cell total-amount-cell">
+                              {formatInvoiceMoney(pricing.totalRefund, currency)}
+                            </td>
+                          </tr>
+                        </tfoot>
+                      )}
                     </table>
                   </div>
                 )}
