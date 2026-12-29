@@ -10,6 +10,7 @@ import {
   CASHIER_PAYMENT_METHODS,
   formatInvoiceMoney,
 } from "./cashierInvoiceHelpers";
+import { resolveInvoiceNetSales } from "../../admin/Dashboard/dashboardProfitHelpers";
 
 export default function CollectDeliveryPaymentModal({
   invoice,
@@ -56,10 +57,12 @@ export default function CollectDeliveryPaymentModal({
 
   const currency = t("orders.currency");
   const collectible = canCollectDeliveryInvoice(invoice);
-  const amountDue =
-    invoice.remaining_amount !== undefined && invoice.remaining_amount !== null
-      ? invoice.remaining_amount
-      : invoice.total_amount;
+  const shippingFee = Number(
+    invoice.shipping_fee ?? invoice.delivery_order?.shipping_fee ?? 0
+  ) || 0;
+  const productsTotal = resolveInvoiceNetSales(invoice);
+  const paidAmount = Number(invoice.paid_amount) || 0;
+  const amountDue = Math.max(0, productsTotal - paidAmount);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -164,15 +167,23 @@ export default function CollectDeliveryPaymentModal({
                 </strong>
               </div>
               <div className="cashier-summary-row">
-                <span>{t("offlineInvoicesPage.totalAmount")}</span>
+                <span>{t("cashierDeliveryOrdersPage.productsTotalLabel")}</span>
                 <strong>
-                  {formatInvoiceMoney(invoice.total_amount, currency)}
+                  {formatInvoiceMoney(productsTotal, currency)}
                 </strong>
               </div>
+              {shippingFee > 0 && (
+                <div className="cashier-summary-row">
+                  <span>{t("cashierInvoicesPage.shippingExcludedLabel")}</span>
+                  <strong>
+                    {formatInvoiceMoney(shippingFee, currency)}
+                  </strong>
+                </div>
+              )}
               <div className="cashier-summary-row">
                 <span>{t("offlineInvoicesPage.paidAmount")}</span>
                 <strong>
-                  {formatInvoiceMoney(invoice.paid_amount ?? 0, currency)}
+                  {formatInvoiceMoney(paidAmount, currency)}
                 </strong>
               </div>
               <div className="cashier-summary-row total-row">
@@ -180,7 +191,7 @@ export default function CollectDeliveryPaymentModal({
                 <strong>{formatInvoiceMoney(amountDue, currency)}</strong>
               </div>
               <p className="cashier-summary-note">
-                {t("cashierInvoicesPage.fullCollectionOnlyNote")}
+                {t("cashierInvoicesPage.productsOnlyCollectionNote")}
               </p>
             </div>
 
