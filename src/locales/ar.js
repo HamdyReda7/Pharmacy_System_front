@@ -729,6 +729,7 @@ const ar = {
         "sku": "SKU",
         "category": "الفئة",
         "manufacturer": "الشركة المصنعة",
+        "purchasePrice": "سعر الشراء",
         "sellingPrice": "سعر البيع",
         "discount": "الخصم",
         "finalPrice": "السعر النهائي",

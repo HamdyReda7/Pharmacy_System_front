@@ -15,6 +15,7 @@ import {
 } from "react-icons/fi";
 import useTranslation from "../../../../hooks/useTranslation";
 import { productService } from "../../../../services/productService";
+import { batchService } from "../../../../services/batchService";
 import { resolveLocalizedMessage } from "../../../../services/categoryService";
 
 export default function ProductDetailsModal({
@@ -29,6 +30,7 @@ export default function ProductDetailsModal({
   const modalRef = useRef(null);
 
   const [details, setDetails] = useState(null);
+  const [fallbackBatches, setFallbackBatches] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -81,6 +83,50 @@ export default function ProductDetailsModal({
       loadProductDetails();
     }
   }, [isOpen, loadProductDetails]);
+
+  useEffect(() => {
+    if (!isOpen || !product?.id || !token) return undefined;
+    const targetProduct = details || product;
+    const hasDirectCost =
+      targetProduct.purchase_price !== undefined &&
+      targetProduct.purchase_price !== null &&
+      targetProduct.purchase_price !== "";
+    const hasNestedBatches =
+      Array.isArray(targetProduct.batches) && targetProduct.batches.length > 0;
+    if (hasDirectCost || hasNestedBatches) return undefined;
+
+    let ignore = false;
+    (async () => {
+      try {
+        const firstRes = await batchService.getAdminBatches(1, token, language);
+        const firstItems = Array.isArray(firstRes?.batches) ? firstRes.batches : [];
+        const lastPage = Math.max(1, Number(firstRes?.pagination?.last_page) || 1);
+        let all = [...firstItems];
+        if (lastPage > 1) {
+          const rest = await Promise.all(
+            Array.from({ length: lastPage - 1 }, (_, i) =>
+              batchService.getAdminBatches(i + 2, token, language)
+            )
+          );
+          rest.forEach((r) => {
+            if (Array.isArray(r?.batches)) all = all.concat(r.batches);
+          });
+        }
+        if (!ignore) {
+          const pid = String(product.id);
+          setFallbackBatches(
+            all.filter((b) => String(b?.product_id ?? b?.product?.id ?? "") === pid)
+          );
+        }
+      } catch {
+        // Leave purchase price empty if batches cannot be loaded
+      }
+    })();
+
+    return () => {
+      ignore = true;
+    };
+  }, [isOpen, product, details, token, language]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -149,6 +195,50 @@ export default function ProductDetailsModal({
     if (Number.isNaN(num)) return val;
     return `${num.toFixed(2)} ${t("orders.currency")}`;
   };
+
+  const purchasePriceDisplay = (() => {
+    const direct =
+      currentProduct.purchase_price ??
+      currentProduct.unit_cost ??
+      currentProduct.cost_price;
+    if (direct !== null && direct !== undefined && direct !== "") {
+      const num = Number(direct);
+      if (Number.isFinite(num) && num >= 0) {
+        return formatMoney(num);
+      }
+    }
+
+    const batches =
+      Array.isArray(currentProduct.batches) && currentProduct.batches.length > 0
+        ? currentProduct.batches
+        : fallbackBatches;
+    if (!Array.isArray(batches) || batches.length === 0) return "—";
+
+    const toValidCost = (b) => {
+      if (b?.unit_cost === null || b?.unit_cost === undefined || b?.unit_cost === "") {
+        return null;
+      }
+      const n = Number(b.unit_cost);
+      return Number.isFinite(n) && n >= 0 ? n : null;
+    };
+
+    const inStockCosts = batches
+      .filter((b) => (Number(b?.current_quantity) || 0) > 0)
+      .map(toValidCost)
+      .filter((v) => v !== null);
+    const costs =
+      inStockCosts.length > 0
+        ? inStockCosts
+        : batches.map(toValidCost).filter((v) => v !== null);
+
+    if (costs.length === 0) return "—";
+    const min = Math.min(...costs);
+    const max = Math.max(...costs);
+    if (Math.abs(max - min) < 0.001) {
+      return formatMoney(min);
+    }
+    return `${min.toFixed(2)} - ${max.toFixed(2)} ${t("orders.currency")}`;
+  })();
 
   return createPortal(
     <div
@@ -385,6 +475,16 @@ export default function ProductDetailsModal({
                     </span>
                   </div>
                 )}
+
+                <div className="product-detail-item">
+                  <span className="label">
+                    <FiDollarSign size={13} />
+                    <span>{t("productsPage.purchasePrice")}</span>
+                  </span>
+                  <span className="value amount-cell">
+                    {purchasePriceDisplay}
+                  </span>
+                </div>
 
                 <div className="product-detail-item">
                   <span className="label">

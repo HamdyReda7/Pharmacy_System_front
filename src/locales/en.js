@@ -729,6 +729,7 @@ const en = {
         "sku": "SKU",
         "category": "Category",
         "manufacturer": "Manufacturer",
+        "purchasePrice": "Purchase Price",
         "sellingPrice": "Selling Price",
         "discount": "Discount",
         "finalPrice": "Final Price",
