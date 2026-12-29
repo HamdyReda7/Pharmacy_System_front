@@ -1852,7 +1852,7 @@ const ar = {
         "searchResultsInfo": "عرض {count} نتيجة مطابقة من {total} طلب",
         "prevPage": "السابق",
         "nextPage": "التالي",
-        "customerOrdersTab": "طلبات العملاء",
+        "customerOrdersTab": "طلبات المتجر",
         "deliveryOrdersTab": "طلبات التوصيل",
         "deliverySubtitle": "إنشاء ومتابعة طلبات التوصيل اليدوية للعملاء وعرض تفاصيلها وتعديلها أو إلغائها.",
         "createDeliveryOrder": "إنشاء طلب توصيل",

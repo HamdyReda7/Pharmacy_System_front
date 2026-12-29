@@ -9,6 +9,7 @@ import {
   getDeliveryOrderStatusMeta,
   getPaymentMethodLabel,
 } from "../../admin/DeliveryOrders/deliveryOrderHelpers";
+import { canUpdateOrderStatus } from "./orderStatusHelpers";
 
 function OrderRow({ order, isRTL, t, onViewDetails, onUpdateStatus }) {
   const [showDropdown, setShowDropdown] = useState(false);
@@ -17,6 +18,7 @@ function OrderRow({ order, isRTL, t, onViewDetails, onUpdateStatus }) {
   const currency = t("orders.currency");
   const statusMeta = getDeliveryOrderStatusMeta(order.status, t);
   const paymentMeta = getPaymentStatusMeta(order.payment_status, t);
+  const allowStatusUpdate = canUpdateOrderStatus(order);
 
   return (
     <tr>
@@ -112,17 +114,19 @@ function OrderRow({ order, isRTL, t, onViewDetails, onUpdateStatus }) {
               <span>{t("pharmacistOrdersPage.viewDetails")}</span>
             </button>
 
-            <button
-              type="button"
-              className="actions-dropdown-item"
-              onClick={() => {
-                setShowDropdown(false);
-                onUpdateStatus(order);
-              }}
-            >
-              <FiEdit size={15} />
-              <span>{t("pharmacistOrdersPage.updateStatus")}</span>
-            </button>
+            {allowStatusUpdate && (
+              <button
+                type="button"
+                className="actions-dropdown-item"
+                onClick={() => {
+                  setShowDropdown(false);
+                  onUpdateStatus(order);
+                }}
+              >
+                <FiEdit size={15} />
+                <span>{t("pharmacistOrdersPage.updateStatus")}</span>
+              </button>
+            )}
           </FloatingDropdown>
         </div>
       </td>

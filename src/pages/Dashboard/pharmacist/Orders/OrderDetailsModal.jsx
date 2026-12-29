@@ -15,6 +15,7 @@ import {
 import useTranslation from "../../../../hooks/useTranslation";
 import { pharmacistOrderService } from "../../../../services/pharmacistOrderService";
 import { getPaymentStatusMeta } from "../../admin/OfflineInvoices/invoiceHelpers";
+import { canUpdateOrderStatus } from "./orderStatusHelpers";
 import {
   formatDeliveryOrderDate,
   formatDeliveryOrderMoney,
@@ -605,7 +606,7 @@ export default function OrderDetailsModal({
 
         {/* Footer */}
         <div className="delivery-modal-footer">
-          {!loading && !error && onOpenUpdateStatus && (
+          {!loading && !error && onOpenUpdateStatus && canUpdateOrderStatus(current) && (
             <button
               type="button"
               className="order-modal-footer-update-btn"

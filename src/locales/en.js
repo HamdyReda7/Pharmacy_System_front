@@ -1856,7 +1856,7 @@ const en = {
         "searchResultsInfo": "Showing {count} matching results out of {total} orders",
         "prevPage": "Previous",
         "nextPage": "Next",
-        "customerOrdersTab": "Customer Orders",
+        "customerOrdersTab": "Store Orders",
         "deliveryOrdersTab": "Delivery Orders",
         "deliverySubtitle": "Create, browse, inspect, edit, or cancel manual pharmacy delivery orders.",
         "createDeliveryOrder": "Create Delivery Order",

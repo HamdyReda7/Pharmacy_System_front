@@ -7,6 +7,7 @@ import {
   getDeliveryOrderStatusMeta,
   getPaymentMethodLabel,
 } from "../../admin/DeliveryOrders/deliveryOrderHelpers";
+import { canUpdateOrderStatus } from "./orderStatusHelpers";
 
 export default function OrderCardMobile({
   orders,
@@ -23,6 +24,7 @@ export default function OrderCardMobile({
       {orders.map((order) => {
         const statusMeta = getDeliveryOrderStatusMeta(order.status, t);
         const paymentMeta = getPaymentStatusMeta(order.payment_status, t);
+        const allowStatusUpdate = canUpdateOrderStatus(order);
 
         return (
           <div key={order.id} className="delivery-mobile-card">
@@ -109,14 +111,16 @@ export default function OrderCardMobile({
                 <span>{t("pharmacistOrdersPage.viewDetails")}</span>
               </button>
 
-              <button
-                type="button"
-                className="order-mobile-action-btn"
-                onClick={() => onUpdateStatus(order)}
-              >
-                <FiEdit size={14} />
-                <span>{t("pharmacistOrdersPage.updateStatus")}</span>
-              </button>
+              {allowStatusUpdate && (
+                <button
+                  type="button"
+                  className="order-mobile-action-btn"
+                  onClick={() => onUpdateStatus(order)}
+                >
+                  <FiEdit size={14} />
+                  <span>{t("pharmacistOrdersPage.updateStatus")}</span>
+                </button>
+              )}
             </div>
           </div>
         );

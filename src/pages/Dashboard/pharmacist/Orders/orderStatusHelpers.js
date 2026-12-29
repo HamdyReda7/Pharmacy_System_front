@@ -42,3 +42,10 @@ export const sanitizeOrderStatusPatchPayload = (payload) => {
 
   return cleanPayload;
 };
+
+export const canUpdateOrderStatus = (order) => {
+  if (!order || typeof order !== "object") return false;
+  const status = normalizeOrderFieldValue(order.status);
+  const paymentStatus = normalizeOrderFieldValue(order.payment_status);
+  return !(status === "delivered" && paymentStatus === "paid");
+};
