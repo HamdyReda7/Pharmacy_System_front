@@ -21,10 +21,12 @@ import {
   applyScannedSalesReturnProduct,
   buildCreateSalesReturnPayload,
   buildSalesReturnCreationSnapshotItems,
+  getCashierProductPrice,
   getLocalizedCatalogProductName,
   normalizeCashierProduct,
   saveSalesReturnPriceSnapshot,
 } from "./cashierSalesReturnHelpers";
+import { formatInvoiceMoney } from "../Invoices/cashierInvoiceHelpers";
 
 let nextSalesReturnRowCounter = 1;
 const createEmptyReturnItem = () => ({
@@ -164,21 +166,28 @@ export default function CreateSalesReturnModal({
   const returnSummary = useMemo(() => {
     const validIds = new Set();
     let totalQty = 0;
+    let totalRefundAmount = 0;
 
     items.forEach((it) => {
       const pid = it?.product_id ? String(it.product_id) : "";
       const qty = Number(it?.quantity);
+      const validQty = Number.isInteger(qty) && qty > 0 ? qty : 0;
       if (pid) validIds.add(pid);
-      if (Number.isInteger(qty) && qty > 0) {
-        totalQty += qty;
+      totalQty += validQty;
+      const prod = pid ? productsById[pid] || it?.productFallback : null;
+      if (prod && validQty > 0) {
+        totalRefundAmount += getCashierProductPrice(prod) * validQty;
       }
     });
 
     return {
       itemsCount: validIds.size,
       totalReturnedQuantity: totalQty,
+      totalRefundAmount,
     };
-  }, [items]);
+  }, [items, productsById]);
+
+  const currency = t("orders.currency");
 
   if (!isOpen) return null;
 
@@ -639,29 +648,47 @@ export default function CreateSalesReturnModal({
                         </button>
                       </div>
 
-                      {selectedProd && (
-                        <div className="cashier-item-meta-strip">
-                          <span>
-                            {t("salesReturnsPage.productName")}:{" "}
-                            <strong>
-                              {getLocalizedCatalogProductName(
-                                selectedProd,
-                                isRTL
-                              )}
-                            </strong>
-                          </span>
-                          <span>
-                            {t("salesReturnsPage.barcode")}:{" "}
-                            <strong dir="ltr">
-                              {selectedProd.barcode || item.barcode || "—"}
-                            </strong>
-                          </span>
-                          <span>
-                            {t("salesReturnsPage.quantity")}:{" "}
-                            <strong>{validQty}</strong>
-                          </span>
-                        </div>
-                      )}
+                      {selectedProd && (() => {
+                        const unitPrice = getCashierProductPrice(selectedProd);
+                        return (
+                          <div className="cashier-item-meta-strip">
+                            <span>
+                              {t("salesReturnsPage.productName")}:{" "}
+                              <strong>
+                                {getLocalizedCatalogProductName(
+                                  selectedProd,
+                                  isRTL
+                                )}
+                              </strong>
+                            </span>
+                            <span>
+                              {t("salesReturnsPage.barcode")}:{" "}
+                              <strong dir="ltr">
+                                {selectedProd.barcode || item.barcode || "—"}
+                              </strong>
+                            </span>
+                            <span>
+                              {t("cashierSalesReturnsPage.unitPriceLabel")}:{" "}
+                              <strong>
+                                {formatInvoiceMoney(unitPrice, currency)}
+                              </strong>
+                            </span>
+                            <span>
+                              {t("salesReturnsPage.quantity")}:{" "}
+                              <strong>{validQty}</strong>
+                            </span>
+                            <span>
+                              {t("cashierSalesReturnsPage.lineRefundLabel")}:{" "}
+                              <strong>
+                                {formatInvoiceMoney(
+                                  unitPrice * validQty,
+                                  currency
+                                )}
+                              </strong>
+                            </span>
+                          </div>
+                        );
+                      })()}
                     </div>
                   );
                 })}
@@ -701,7 +728,7 @@ export default function CreateSalesReturnModal({
               </div>
             </div>
 
-            {/* 3. Summary (Counts only — no financial amounts per contract) */}
+            {/* 3. Summary */}
             <div className="cashier-summary-box">
               <h4 className="cashier-form-section-title">
                 <span>{t("cashierSalesReturnsPage.summaryTitle")}</span>
@@ -710,9 +737,15 @@ export default function CreateSalesReturnModal({
                 <span>{t("salesReturnsPage.itemsCount")}</span>
                 <strong>{returnSummary.itemsCount}</strong>
               </div>
-              <div className="cashier-summary-row total-row">
+              <div className="cashier-summary-row">
                 <span>{t("salesReturnsPage.totalReturnedQty")}</span>
                 <strong>{returnSummary.totalReturnedQuantity}</strong>
+              </div>
+              <div className="cashier-summary-row total-row">
+                <span>{t("cashierSalesReturnsPage.refundAmountLabel")}</span>
+                <strong>
+                  {formatInvoiceMoney(returnSummary.totalRefundAmount, currency)}
+                </strong>
               </div>
             </div>
           </div>
