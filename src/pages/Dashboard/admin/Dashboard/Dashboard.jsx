@@ -50,6 +50,7 @@ export default function Dashboard() {
       prescriptions: 0,
     },
     orders: [],
+    storeOrders: [],
     prescriptions: [],
     invoices: [],
     purchases: [],
@@ -152,9 +153,17 @@ export default function Dashboard() {
 
   const activeSalesInvoices = financialMetrics.activeInvoices;
 
+  const filteredStoreOrders = useMemo(
+    () =>
+      (data.storeOrders || []).filter((ord) =>
+        isWithinRange(ord.created_at, start, end)
+      ),
+    [data.storeOrders, start, end]
+  );
+
   const orderStats = useMemo(
-    () => computeOrderStats(data.orders),
-    [data.orders]
+    () => computeOrderStats(filteredStoreOrders),
+    [filteredStoreOrders]
   );
 
   const prescriptionStats = useMemo(
@@ -648,6 +657,7 @@ export default function Dashboard() {
         orderStats={orderStats}
         prescriptionStats={prescriptionStats}
         isRTL={isRTL}
+        ordersDistributionTitle={t("dashboardPage.storeOrdersDistributionTitle")}
       />
 
       {/* Period Breakdown Tabs (Purchases / Sales / Returns) */}

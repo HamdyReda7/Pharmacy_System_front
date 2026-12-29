@@ -180,6 +180,7 @@ export const dashboardService = {
       storeUsers,
       directCustomers,
       deliveryOrdersRes,
+      storeOrdersRes,
       prescriptionsRes,
       rawInvoices,
       purchases,
@@ -205,6 +206,12 @@ export const dashboardService = {
       ),
       fetchAllPagesWithTotal(
         deliveryOrderService.getAdminDeliveryOrders,
+        "orders",
+        token,
+        language
+      ),
+      fetchAllPagesWithTotal(
+        deliveryOrderService.getAdminStoreOrders,
         "orders",
         token,
         language
@@ -244,6 +251,7 @@ export const dashboardService = {
     ]);
 
     const pharmacistOrders = deduplicateById(deliveryOrdersRes.items || []);
+    const storeOrders = deduplicateById(storeOrdersRes.items || []);
     const allPrescriptions = prescriptionsRes.items || [];
 
     return {
@@ -255,6 +263,7 @@ export const dashboardService = {
         prescriptions: Number(prescriptionsRes.total || 0),
       },
       orders: pharmacistOrders,
+      storeOrders,
       prescriptions: allPrescriptions,
       invoices,
       purchases,

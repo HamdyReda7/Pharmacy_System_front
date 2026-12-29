@@ -1178,6 +1178,7 @@ const en = {
         "thisMonth": "This Month",
         "financialOverview": "Financial Overview",
         "systemOverview": "System Overview",
+        "storeOrdersDistributionTitle": "Store Orders by Status",
         "totalSales": "Total Sales",
         "totalPurchases": "Total Purchases",
         "estimatedProfit": "Net Profit (Sales - COGS)",

@@ -1174,6 +1174,7 @@ const ar = {
         "thisMonth": "هذا الشهر",
         "financialOverview": "الملخص المالي",
         "systemOverview": "إحصائيات النظام",
+        "storeOrdersDistributionTitle": "توزيع حالات طلبات المتجر",
         "totalSales": "إجمالي المبيعات",
         "totalPurchases": "إجمالي المشتريات",
         "estimatedProfit": "صافي الربح (المبيعات - تكلفة المباع)",

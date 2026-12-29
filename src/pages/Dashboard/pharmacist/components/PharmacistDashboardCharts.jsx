@@ -103,6 +103,7 @@ export default function PharmacistDashboardCharts({
   orderStats,
   prescriptionStats,
   isRTL,
+  ordersDistributionTitle,
 }) {
   const { t } = useTranslation();
   const [trendDays, setTrendDays] = useState(7);
@@ -339,7 +340,10 @@ export default function PharmacistDashboardCharts({
 
         {/* 2. Orders Status Distribution */}
         <DonutChartCard
-          title={t("pharmacistDashboardOverview.ordersDistributionTitle")}
+          title={
+            ordersDistributionTitle ||
+            t("pharmacistDashboardOverview.ordersDistributionTitle")
+          }
           total={orderStats.total}
           totalLabel={t("pharmacistDashboardOverview.totalOrders")}
           segments={orderSegments}
