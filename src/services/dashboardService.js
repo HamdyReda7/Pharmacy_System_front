@@ -261,9 +261,7 @@ export const dashboardService = {
         products,
         categories,
         customers: Number(storeUsers || 0) + Number(directCustomers || 0),
-        orders:
-          Number(deliveryOrdersRes.total || 0) +
-          Number(storeOrdersRes.total || 0),
+        orders: Number(deliveryOrdersRes.total || 0),
         prescriptions: Number(prescriptionsRes.total || 0),
       },
       orders: allOrders,
