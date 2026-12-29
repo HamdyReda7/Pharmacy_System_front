@@ -1196,6 +1196,7 @@ const en = {
         "totalCategories": "Total Categories",
         "totalCustomers": "Total Customers",
         "totalEmployees": "Total Employees",
+        "totalSuppliers": "Total Suppliers",
         "totalOrders": "Total Orders",
         "totalPrescriptions": "Total Prescriptions",
         "totalAdmins": "Total Admins",
