@@ -6,6 +6,7 @@ import {
   getInvoiceStatusMeta,
   getInvoiceTypeLabel,
 } from "./invoiceHelpers";
+import { resolveInvoiceNetSales } from "../Dashboard/dashboardProfitHelpers";
 
 export default function OfflineInvoiceCardMobile({
   invoices,
@@ -69,7 +70,7 @@ export default function OfflineInvoiceCardMobile({
                   {t("offlineInvoicesPage.totalAmount")}
                 </span>
                 <span className="value total-amount-cell">
-                  {formatInvoiceMoney(invoice.total_amount, currency)}
+                  {formatInvoiceMoney(resolveInvoiceNetSales(invoice), currency)}
                 </span>
               </div>
               <div className="invoice-mobile-field">

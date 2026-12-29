@@ -8,6 +8,7 @@ import {
   getInvoiceStatusMeta,
   getInvoiceTypeLabel,
 } from "./invoiceHelpers";
+import { resolveInvoiceNetSales } from "../Dashboard/dashboardProfitHelpers";
 
 function OfflineInvoiceRow({ invoice, isRTL, t, onViewDetails }) {
   const [showDropdown, setShowDropdown] = useState(false);
@@ -64,9 +65,9 @@ function OfflineInvoiceRow({ invoice, isRTL, t, onViewDetails }) {
         </span>
       </td>
 
-      {/* 6. Total Amount */}
+      {/* 6. Total Amount (Products only, excluding shipping) */}
       <td className="amount-cell total-amount-cell">
-        {formatInvoiceMoney(invoice.total_amount, currency)}
+        {formatInvoiceMoney(resolveInvoiceNetSales(invoice), currency)}
       </td>
 
       {/* 7. Paid Amount */}

@@ -24,6 +24,7 @@ import {
   getInvoiceTypeLabel,
   getPaymentStatusMeta,
 } from "./cashierInvoiceHelpers";
+import { resolveInvoiceNetSales } from "../../admin/Dashboard/dashboardProfitHelpers";
 
 export default function CashierInvoiceDetailsModal({
   invoice,
@@ -621,16 +622,27 @@ export default function CashierInvoiceDetailsModal({
                       {formatInvoiceMoney(current.discount_amount, currency)}
                     </span>
                   </div>
-                  {hasShippingFee && (
+                  {(hasShippingFee || isDelivery) && (
                     <div className="invoice-detail-item">
                       <span className="label">
                         {t("offlineInvoicesPage.shippingFee")}
                       </span>
                       <span className="value">
-                        {formatInvoiceMoney(current.shipping_fee, currency)}
+                        {formatInvoiceMoney(
+                          current.shipping_fee ?? current.delivery_order?.shipping_fee ?? 0,
+                          currency
+                        )}
                       </span>
                     </div>
                   )}
+                  <div className="invoice-detail-item">
+                    <span className="label">
+                      {t("cashierDeliveryOrdersPage.productsTotalLabel")}
+                    </span>
+                    <span className="value total-amount-cell">
+                      {formatInvoiceMoney(resolveInvoiceNetSales(current), currency)}
+                    </span>
+                  </div>
                   <div className="invoice-detail-item">
                     <span className="label">
                       {t("offlineInvoicesPage.taxAmount")}
@@ -641,7 +653,7 @@ export default function CashierInvoiceDetailsModal({
                   </div>
                   <div className="invoice-detail-item">
                     <span className="label">
-                      {t("offlineInvoicesPage.totalAmount")}
+                      {t("cashierDeliveryOrdersPage.grandTotalLabel")}
                     </span>
                     <span className="value total-amount-cell">
                       {formatInvoiceMoney(current.total_amount, currency)}
