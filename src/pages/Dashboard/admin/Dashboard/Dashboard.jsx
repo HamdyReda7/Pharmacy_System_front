@@ -61,10 +61,10 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
-  // Period Filter States
+  // Period Filter States (defaults to Today)
   const [selectedMonth, setSelectedMonth] = useState("");
-  const [fromDate, setFromDate] = useState("");
-  const [toDate, setToDate] = useState("");
+  const [fromDate, setFromDate] = useState(() => getLocalTodayValue());
+  const [toDate, setToDate] = useState(() => getLocalTodayValue());
   const [activeTab, setActiveTab] = useState("purchases"); // "purchases" | "sales" | "returns"
 
   const userRole = user?.role;
