@@ -55,6 +55,28 @@ export default function IssueDeliveryInvoiceModal({
   const itemsCount = Array.isArray(order.items)
     ? order.items.length
     : order.items_count ?? 0;
+  const shippingFee =
+    order.shipping_fee !== undefined && order.shipping_fee !== null && order.shipping_fee !== ""
+      ? Number(order.shipping_fee)
+      : 0;
+  const productsTotal = (() => {
+    if (order.subtotal !== undefined && order.subtotal !== null && order.subtotal !== "") {
+      return Number(order.subtotal);
+    }
+    if (Array.isArray(order.items) && order.items.length > 0) {
+      return order.items.reduce(
+        (sum, item) =>
+          sum +
+          (Number(item.line_total) ||
+            (Number(item.unit_price) || 0) * (Number(item.quantity) || 0)),
+        0
+      );
+    }
+    if (order.total_amount !== undefined && order.total_amount !== null) {
+      return Math.max(0, (Number(order.total_amount) || 0) - (Number(shippingFee) || 0));
+    }
+    return null;
+  })();
 
   const handleConfirm = async () => {
     if (submitting || submittingRef.current) return;
@@ -165,8 +187,20 @@ export default function IssueDeliveryInvoiceModal({
               <span>{t("cashierDeliveryOrdersPage.itemsCountCol")}</span>
               <strong>{itemsCount}</strong>
             </div>
+            <div className="cashier-summary-row">
+              <span>{t("cashierDeliveryOrdersPage.productsTotalLabel")}</span>
+              <strong>
+                {formatDeliveryOrderMoney(productsTotal, currency)}
+              </strong>
+            </div>
+            <div className="cashier-summary-row">
+              <span>{t("offlineInvoicesPage.shippingFee")}</span>
+              <strong>
+                {formatDeliveryOrderMoney(shippingFee, currency)}
+              </strong>
+            </div>
             <div className="cashier-summary-row total-row">
-              <span>{t("cashierDeliveryOrdersPage.totalAmountCol")}</span>
+              <span>{t("cashierDeliveryOrdersPage.grandTotalLabel")}</span>
               <strong>
                 {formatDeliveryOrderMoney(order.total_amount, currency)}
               </strong>

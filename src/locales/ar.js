@@ -2143,6 +2143,8 @@ const ar = {
         "customerPhoneCol": "رقم الهاتف",
         "deliveryAddressCol": "عنوان التوصيل",
         "itemsCountCol": "عدد المنتجات",
+        "productsTotalLabel": "إجمالي المنتجات",
+        "grandTotalLabel": "الإجمالي الكلي",
         "totalAmountCol": "الإجمالي",
         "statusCol": "الحالة",
         "invoiceCol": "الفاتورة",

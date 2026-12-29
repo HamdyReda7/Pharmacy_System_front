@@ -2147,6 +2147,8 @@ const en = {
         "customerPhoneCol": "Phone",
         "deliveryAddressCol": "Delivery Address",
         "itemsCountCol": "Items",
+        "productsTotalLabel": "Products Total",
+        "grandTotalLabel": "Grand Total",
         "totalAmountCol": "Total Amount",
         "statusCol": "Status",
         "invoiceCol": "Invoice",
