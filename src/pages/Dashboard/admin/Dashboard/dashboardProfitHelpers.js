@@ -144,8 +144,13 @@ export function indexSalesReturnMovements(stockMovements = []) {
     const isReturnMovement =
       type === "sales_return" ||
       type === "return" ||
+      type === "return_in" ||
+      type === "sales_return_in" ||
+      type === "customer_return" ||
+      type.includes("sales_return") ||
       refType.includes("sales_return") ||
-      refType.includes("salesreturn");
+      refType.includes("salesreturn") ||
+      refType.includes("return");
     if (!isReturnMovement) return;
     if (mov.reference_id === undefined || mov.reference_id === null) return;
 
@@ -181,9 +186,16 @@ export function buildBatchesCostLookup(batches = []) {
   const byProductAndNumber = new Map();
   const byNumber = new Map();
   const unambiguousCostByProductId = new Map();
+  const singleKnownCostByProductId = new Map();
 
   if (!Array.isArray(batches)) {
-    return { byId, byProductAndNumber, byNumber, unambiguousCostByProductId };
+    return {
+      byId,
+      byProductAndNumber,
+      byNumber,
+      unambiguousCostByProductId,
+      singleKnownCostByProductId,
+    };
   }
 
   batches.forEach((batch) => {
@@ -199,11 +211,19 @@ export function buildBatchesCostLookup(batches = []) {
       const pidKey = String(productId);
       if (cost === null) {
         unambiguousCostByProductId.set(pidKey, null);
-      } else if (!unambiguousCostByProductId.has(pidKey)) {
-        unambiguousCostByProductId.set(pidKey, cost);
-      } else if (unambiguousCostByProductId.get(pidKey) !== cost) {
-        // Multiple batches with different unit_cost values => ambiguous without batch allocation
-        unambiguousCostByProductId.set(pidKey, null);
+      } else {
+        if (!unambiguousCostByProductId.has(pidKey)) {
+          unambiguousCostByProductId.set(pidKey, cost);
+        } else if (unambiguousCostByProductId.get(pidKey) !== cost) {
+          // Multiple batches with different unit_cost values => ambiguous without batch allocation
+          unambiguousCostByProductId.set(pidKey, null);
+        }
+
+        if (!singleKnownCostByProductId.has(pidKey)) {
+          singleKnownCostByProductId.set(pidKey, cost);
+        } else if (singleKnownCostByProductId.get(pidKey) !== cost) {
+          singleKnownCostByProductId.set(pidKey, null);
+        }
       }
     }
 
@@ -379,7 +399,8 @@ function resolveReturnFinancialAdjustments(
   batchesLookup,
   returnMovementsByReturnId,
   snapshotOverrideMap,
-  storage
+  storage,
+  soldCostByProductId = null
 ) {
   const returnStatus = String(salesReturn?.status || "").trim().toLowerCase();
   if (!APPROVED_RETURN_STATUSES.has(returnStatus)) {
@@ -545,22 +566,26 @@ function resolveReturnFinancialAdjustments(
         return;
       }
 
-      // Fallback ONLY when ALL ProductBatch records for this product share one exact unambiguous unit_cost
-      if (
-        productId !== undefined &&
-        productId !== null &&
-        batchesLookup?.unambiguousCostByProductId?.has(String(productId))
-      ) {
-        const unambiguousCost = batchesLookup.unambiguousCostByProductId.get(
-          String(productId)
-        );
+      // Fallback when all priced ProductBatch records for this product share one exact unit_cost
+      if (productId !== undefined && productId !== null) {
+        const pidKey = String(productId);
+        const unambiguousCost =
+          batchesLookup?.unambiguousCostByProductId?.get(pidKey) ??
+          batchesLookup?.singleKnownCostByProductId?.get(pidKey);
         if (unambiguousCost !== null && unambiguousCost !== undefined) {
           returnedCost += qty * unambiguousCost;
           return;
         }
+
+        // Fallback to actual known sold batch cost (weighted average) for this product in the period
+        const soldStats = soldCostByProductId?.get(pidKey);
+        if (soldStats && soldStats.qty > 0 && soldStats.cost >= 0) {
+          returnedCost += qty * (soldStats.cost / soldStats.qty);
+          return;
+        }
       }
 
-      // Never assume cost = 0 when return cost is unknown or ambiguous
+      // Never assume cost = 0 when return cost is truly unknown
       if (hasFinancialLink) {
         unknownCostUnits += qty;
       }
@@ -624,6 +649,19 @@ export function computeDashboardFinancialMetrics({
   let knownCostUnits = 0;
   let unknownCostUnits = 0;
   let unknownCostInvoicesCount = 0;
+  const soldCostByProductId = new Map();
+
+  const recordSoldProductCost = (productId, qty, costTotal) => {
+    if (productId === undefined || productId === null || productId === "" || qty <= 0) {
+      return;
+    }
+    const pidKey = String(productId);
+    const prev = soldCostByProductId.get(pidKey) || { qty: 0, cost: 0 };
+    soldCostByProductId.set(pidKey, {
+      qty: prev.qty + qty,
+      cost: prev.cost + costTotal,
+    });
+  };
 
   activeInvoices.forEach((inv) => {
     const invoiceSales = resolveInvoiceNetSales(inv);
@@ -664,8 +702,10 @@ export function computeDashboardFinancialMetrics({
           : null;
 
         if (directBatchCost !== null) {
-          totalKnownCogs += soldQty * directBatchCost;
+          const lineCost = soldQty * directBatchCost;
+          totalKnownCogs += lineCost;
           knownCostUnits += soldQty;
+          recordSoldProductCost(productId, soldQty, lineCost);
         } else {
           unknownCostUnits += soldQty;
           invoiceHasUnknown = true;
@@ -686,8 +726,10 @@ export function computeDashboardFinancialMetrics({
           unknownCostUnits += pulledQty;
           invoiceHasUnknown = true;
         } else {
-          totalKnownCogs += pulledQty * unitCost;
+          const lineCost = pulledQty * unitCost;
+          totalKnownCogs += lineCost;
           knownCostUnits += pulledQty;
+          recordSoldProductCost(productId, pulledQty, lineCost);
         }
       });
 
@@ -734,7 +776,8 @@ export function computeDashboardFinancialMetrics({
       lookup,
       returnMovementsByReturnId,
       returnSnapshotsMap,
-      storage
+      storage,
+      soldCostByProductId
     );
     if (!adj.isApproved) return;
 
