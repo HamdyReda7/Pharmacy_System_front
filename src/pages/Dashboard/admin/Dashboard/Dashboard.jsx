@@ -28,6 +28,7 @@ import {
   getDateRangeBounds,
   getLocalTodayValue,
   isWithinRange,
+  resolveInvoiceNetSales,
 } from "./dashboardProfitHelpers";
 import {
   computeOrderStats,
@@ -853,7 +854,7 @@ export default function Dashboard() {
                             </span>
                           </td>
                           <td className="amount-highlight">
-                            {formatMoney(inv.total_amount)}
+                            {formatMoney(resolveInvoiceNetSales(inv))}
                           </td>
                           <td>{inv.status || "—"}</td>
                           <td>{formatDate(inv.issued_at || inv.created_at)}</td>

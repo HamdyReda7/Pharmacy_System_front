@@ -281,11 +281,11 @@ function resolveBatchUnitCost(alloc, itemProductId, batchesLookup) {
   return null;
 }
 
-function resolveInvoiceNetSales(invoice) {
-  const explicitTotal = toStrictNonNegativeNumber(invoice?.total_amount);
-  if (explicitTotal !== null) {
-    return explicitTotal;
-  }
+export function resolveInvoiceNetSales(invoice) {
+  const shipping =
+    toStrictNonNegativeNumber(invoice?.shipping_fee) ??
+    toStrictNonNegativeNumber(invoice?.delivery_order?.shipping_fee) ??
+    0;
 
   const items = Array.isArray(invoice?.items) ? invoice.items : [];
   const itemsSubtotal = items.reduce((sum, item) => {
@@ -297,12 +297,20 @@ function resolveInvoiceNetSales(invoice) {
     return sum + Math.max(0, unitPrice * qty - itemDiscount);
   }, 0);
 
-  const subtotal = toStrictNonNegativeNumber(invoice?.subtotal) ?? itemsSubtotal;
-  const discount = toStrictNonNegativeNumber(invoice?.discount_amount) ?? 0;
-  const tax = toStrictNonNegativeNumber(invoice?.tax_amount) ?? 0;
-  const shipping = toStrictNonNegativeNumber(invoice?.shipping_fee) ?? 0;
+  const hasSubtotal = toStrictNonNegativeNumber(invoice?.subtotal) !== null;
+  if (hasSubtotal || items.length > 0) {
+    const subtotal = toStrictNonNegativeNumber(invoice?.subtotal) ?? itemsSubtotal;
+    const discount = toStrictNonNegativeNumber(invoice?.discount_amount) ?? 0;
+    const tax = toStrictNonNegativeNumber(invoice?.tax_amount) ?? 0;
+    return Math.max(0, subtotal - discount) + tax;
+  }
 
-  return Math.max(0, subtotal - discount) + tax + shipping;
+  const explicitTotal = toStrictNonNegativeNumber(invoice?.total_amount);
+  if (explicitTotal !== null) {
+    return Math.max(0, explicitTotal - shipping);
+  }
+
+  return 0;
 }
 
 function resolveSavedReturnItemLineTotal(item, snapshotPricesByProductId = null) {
