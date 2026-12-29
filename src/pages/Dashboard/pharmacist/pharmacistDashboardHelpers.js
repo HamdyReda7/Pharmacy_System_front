@@ -24,7 +24,12 @@ export const computeOrderStats = (orders = []) => {
     const st = String(order?.status || "").trim().toLowerCase();
     if (st === "pending") {
       stats.pending += 1;
-    } else if (st === "confirmed" || st === "processing" || st === "shipped") {
+    } else if (
+      st === "invoiced" ||
+      st === "confirmed" ||
+      st === "processing" ||
+      st === "shipped"
+    ) {
       stats.inProgress += 1;
     } else if (st === "delivered") {
       stats.delivered += 1;
