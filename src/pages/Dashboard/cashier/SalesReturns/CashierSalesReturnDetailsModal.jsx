@@ -14,7 +14,9 @@ import { resolveLocalizedMessage } from "../../../../services/categoryService";
 import {
   formatSalesReturnDate,
   getSalesReturnStatusMeta,
+  resolveSalesReturnPricing,
 } from "./cashierSalesReturnHelpers";
+import { formatInvoiceMoney } from "../Invoices/cashierInvoiceHelpers";
 
 export default function CashierSalesReturnDetailsModal({
   salesReturn,
@@ -124,6 +126,8 @@ export default function CashierSalesReturnDetailsModal({
   const current = details || salesReturn || {};
   const statusMeta = getSalesReturnStatusMeta(current.status, t);
   const items = Array.isArray(current.items) ? current.items : [];
+  const currency = t("orders.currency");
+  const pricing = resolveSalesReturnPricing(current);
 
   return createPortal(
     <div
@@ -225,6 +229,16 @@ export default function CashierSalesReturnDetailsModal({
                   </div>
                   <div className="return-detail-item">
                     <span className="label">
+                      {t("cashierSalesReturnsPage.refundAmountLabel")}
+                    </span>
+                    <span className="value total-amount-cell">
+                      {pricing.totalRefund !== null
+                        ? formatInvoiceMoney(pricing.totalRefund, currency)
+                        : "—"}
+                    </span>
+                  </div>
+                  <div className="return-detail-item">
+                    <span className="label">
                       {t("salesReturnsPage.createdAt")}
                     </span>
                     <span className="value">
@@ -298,6 +312,8 @@ export default function CashierSalesReturnDetailsModal({
                           <th>{t("salesReturnsPage.productName")}</th>
                           <th>{t("salesReturnsPage.barcode")}</th>
                           <th>{t("salesReturnsPage.quantity")}</th>
+                          <th>{t("cashierSalesReturnsPage.unitPriceLabel")}</th>
+                          <th>{t("cashierSalesReturnsPage.lineRefundLabel")}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -313,6 +329,7 @@ export default function CashierSalesReturnDetailsModal({
                               "—";
                           const barcode =
                             item.barcode || item.product?.barcode || "—";
+                          const priceMeta = pricing.itemPrices[idx] || {};
 
                           return (
                             <tr key={item.id ?? idx}>
@@ -326,6 +343,24 @@ export default function CashierSalesReturnDetailsModal({
                                 <span className="returned-qty-badge">
                                   {item.quantity ?? 0}
                                 </span>
+                              </td>
+                              <td>
+                                {priceMeta.unitPrice !== null &&
+                                priceMeta.unitPrice !== undefined
+                                  ? formatInvoiceMoney(
+                                      priceMeta.unitPrice,
+                                      currency
+                                    )
+                                  : "—"}
+                              </td>
+                              <td className="amount-cell total-amount-cell">
+                                {priceMeta.lineTotal !== null &&
+                                priceMeta.lineTotal !== undefined
+                                  ? formatInvoiceMoney(
+                                      priceMeta.lineTotal,
+                                      currency
+                                    )
+                                  : "—"}
                               </td>
                             </tr>
                           );

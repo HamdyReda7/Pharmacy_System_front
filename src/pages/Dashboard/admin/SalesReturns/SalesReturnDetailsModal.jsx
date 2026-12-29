@@ -15,6 +15,8 @@ import {
   formatSalesReturnDate,
   getSalesReturnStatusMeta,
 } from "./salesReturnHelpers";
+import { resolveSalesReturnPricing } from "../../cashier/SalesReturns/cashierSalesReturnHelpers";
+import { formatInvoiceMoney } from "../OfflineInvoices/invoiceHelpers";
 
 export default function SalesReturnDetailsModal({
   salesReturn,
@@ -105,6 +107,8 @@ export default function SalesReturnDetailsModal({
   const current = details || salesReturn || {};
   const statusMeta = getSalesReturnStatusMeta(current.status, t);
   const items = Array.isArray(current.items) ? current.items : [];
+  const currency = t("orders.currency");
+  const pricing = resolveSalesReturnPricing(current);
 
   const modalContent = (
     <div
@@ -206,6 +210,16 @@ export default function SalesReturnDetailsModal({
                   </div>
                   <div className="return-detail-item">
                     <span className="label">
+                      {t("cashierSalesReturnsPage.refundAmountLabel")}
+                    </span>
+                    <span className="value total-amount-cell">
+                      {pricing.totalRefund !== null
+                        ? formatInvoiceMoney(pricing.totalRefund, currency)
+                        : "—"}
+                    </span>
+                  </div>
+                  <div className="return-detail-item">
+                    <span className="label">
                       {t("salesReturnsPage.createdAt")}
                     </span>
                     <span className="value">
@@ -279,6 +293,8 @@ export default function SalesReturnDetailsModal({
                           <th>{t("salesReturnsPage.productName")}</th>
                           <th>{t("salesReturnsPage.barcode")}</th>
                           <th>{t("salesReturnsPage.quantity")}</th>
+                          <th>{t("cashierSalesReturnsPage.unitPriceLabel")}</th>
+                          <th>{t("cashierSalesReturnsPage.lineRefundLabel")}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -294,6 +310,7 @@ export default function SalesReturnDetailsModal({
                               "—";
                           const barcode =
                             item.barcode || item.product?.barcode || "—";
+                          const priceMeta = pricing.itemPrices[idx] || {};
 
                           return (
                             <tr key={item.id ?? idx}>
@@ -307,6 +324,24 @@ export default function SalesReturnDetailsModal({
                                 <span className="returned-qty-badge">
                                   {item.quantity ?? 0}
                                 </span>
+                              </td>
+                              <td>
+                                {priceMeta.unitPrice !== null &&
+                                priceMeta.unitPrice !== undefined
+                                  ? formatInvoiceMoney(
+                                      priceMeta.unitPrice,
+                                      currency
+                                    )
+                                  : "—"}
+                              </td>
+                              <td className="amount-cell total-amount-cell">
+                                {priceMeta.lineTotal !== null &&
+                                priceMeta.lineTotal !== undefined
+                                  ? formatInvoiceMoney(
+                                      priceMeta.lineTotal,
+                                      currency
+                                    )
+                                  : "—"}
                               </td>
                             </tr>
                           );

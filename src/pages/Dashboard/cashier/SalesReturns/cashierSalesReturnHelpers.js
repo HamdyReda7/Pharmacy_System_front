@@ -282,3 +282,86 @@ export const applyScannedSalesReturnProduct = ({
     quantity: 1,
   };
 };
+
+const toNonNegNumber = (val) => {
+  if (val === undefined || val === null || val === "") return null;
+  if (typeof val === "boolean") return null;
+  const num = Number(val);
+  return Number.isFinite(num) && num >= 0 ? num : null;
+};
+
+/**
+ * Resolves per-item unit price, line refund total, and overall refund amount
+ * for sales return details modals using API fields, creation snapshots, or nested product price.
+ */
+export function resolveSalesReturnPricing(salesReturn) {
+  const items = Array.isArray(salesReturn?.items) ? salesReturn.items : [];
+  const snapshot = getSalesReturnPriceSnapshot(salesReturn);
+  const snapshotPriceMap = new Map();
+  if (Array.isArray(snapshot?.items)) {
+    snapshot.items.forEach((snapIt) => {
+      const p = toNonNegNumber(snapIt?.final_price);
+      if (snapIt?.product_id !== undefined && snapIt?.product_id !== null && p !== null) {
+        snapshotPriceMap.set(String(snapIt.product_id), p);
+      }
+    });
+  }
+
+  let computedTotal = 0;
+  let hasAnyPricedItem = false;
+
+  const itemPrices = items.map((item) => {
+    const qty = Number(item?.quantity) || 0;
+    const explicitLine =
+      toNonNegNumber(item?.refund_amount) ??
+      toNonNegNumber(item?.line_total) ??
+      toNonNegNumber(item?.total_amount);
+
+    let unitPrice =
+      toNonNegNumber(item?.final_price) ??
+      toNonNegNumber(item?.final_unit_price) ??
+      toNonNegNumber(item?.unit_price_after_discount) ??
+      toNonNegNumber(item?.selling_price_at_return) ??
+      toNonNegNumber(item?.unit_price_at_return) ??
+      toNonNegNumber(item?.unit_price);
+
+    if (unitPrice === null && explicitLine !== null && qty > 0) {
+      unitPrice = explicitLine / qty;
+    }
+
+    const pid = item?.product_id ?? item?.product?.id;
+    if (unitPrice === null && pid !== undefined && pid !== null && snapshotPriceMap.has(String(pid))) {
+      unitPrice = snapshotPriceMap.get(String(pid));
+    }
+
+    if (unitPrice === null && item?.product && typeof item.product === "object") {
+      unitPrice =
+        toNonNegNumber(item.product.final_price) ??
+        toNonNegNumber(item.product.selling_price) ??
+        toNonNegNumber(item.product.price);
+    }
+
+    const lineTotal =
+      explicitLine !== null
+        ? explicitLine
+        : unitPrice !== null && qty > 0
+        ? unitPrice * qty
+        : null;
+
+    if (lineTotal !== null) {
+      computedTotal += lineTotal;
+      hasAnyPricedItem = true;
+    }
+
+    return { unitPrice, lineTotal };
+  });
+
+  const explicitTotal =
+    toNonNegNumber(salesReturn?.refund_amount) ??
+    toNonNegNumber(salesReturn?.total_amount);
+
+  return {
+    itemPrices,
+    totalRefund: explicitTotal !== null ? explicitTotal : hasAnyPricedItem ? computedTotal : null,
+  };
+}
