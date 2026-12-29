@@ -8,6 +8,7 @@ import {
   getInvoiceTypeLabel,
   getPaymentStatusMeta,
 } from "./cashierInvoiceHelpers";
+import { resolveInvoiceNetSales } from "../../admin/Dashboard/dashboardProfitHelpers";
 
 export default function CashierInvoiceCardMobile({
   invoices,
@@ -80,7 +81,7 @@ export default function CashierInvoiceCardMobile({
                   {t("offlineInvoicesPage.totalAmount")}
                 </span>
                 <span className="value total-amount-cell">
-                  {formatInvoiceMoney(invoice.total_amount, currency)}
+                  {formatInvoiceMoney(resolveInvoiceNetSales(invoice), currency)}
                 </span>
               </div>
               <div className="invoice-mobile-field">

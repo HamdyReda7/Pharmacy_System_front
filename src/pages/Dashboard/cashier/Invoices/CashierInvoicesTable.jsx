@@ -10,6 +10,7 @@ import {
   getInvoiceTypeLabel,
   getPaymentStatusMeta,
 } from "./cashierInvoiceHelpers";
+import { resolveInvoiceNetSales } from "../../admin/Dashboard/dashboardProfitHelpers";
 
 function CashierInvoiceRow({
   invoice,
@@ -71,9 +72,9 @@ function CashierInvoiceRow({
         </span>
       </td>
 
-      {/* 5. Total Amount */}
+      {/* 5. Total Amount (Products only, excluding shipping) */}
       <td className="amount-cell total-amount-cell">
-        {formatInvoiceMoney(invoice.total_amount, currency)}
+        {formatInvoiceMoney(resolveInvoiceNetSales(invoice), currency)}
       </td>
 
       {/* 6. Paid Amount */}
